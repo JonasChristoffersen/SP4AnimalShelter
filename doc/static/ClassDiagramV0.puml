@@ -1,0 +1,103 @@
+@startuml
+!pragma layout smetana
+class Main {
+    {static} void main()
+}
+
+class Controller{
+}
+
+class GUI {
+}
+
+
+class AnimalShelter {
+
+    + void showMenuList()
+}
+
+package Util {
+
+    class API {
+    }
+
+    class DataParser{
+    }
+
+    class JDBC{
+    }
+}
+abstract class Animal {
+    - int animalID
+    - String name
+    - int age
+    - double weight
+    - LocalDate submissionDate
+    - boolean isChildFriendly
+    - Journal journal
+    (Image image)?
+}
+
+class Dog {
+    - String sizeCategory
+    - String activity
+
+    + Dog (String name, int age, double weight, LocalDate submissionDate, boolean isChildFriendly,
+               String sizeCategory, String activity)
+}
+
+
+class Cage {
+    - int number
+    - boolean isAvailable
+
+    + Cage (int number, boolean isAvailable)
+    + availableChange()
+}
+
+class Journal {
+    - List<JournalEntry> entries
+
+    + void addEntry(JournalEntry entry)
+    + List<JournalEntry> getEntriesFromDate(LocalDate date)
+
+}
+
+class JournalEntry {
+    - LocalDate notationDate
+    - String text
+    - Employee employeeID
+    - Animal animalID
+
+    + JournalEntry (LocalDate notationDate, String text, Employee name)
+}
+
+class Employee {
+    - String username
+    - String password
+    - String name
+    - String title
+    - String birthday
+    - String address
+    - int employeeID
+
+    + viewEmployeeProfile()
+}
+
+
+AnimalShelter *-- "*" Animal
+AnimalShelter *-- "1..*" Employee
+AnimalShelter *-- "1..*" Cage
+AnimalShelter *-- API
+AnimalShelter *-- JDBC
+AnimalShelter *-- DataParser
+Cage *-- "1" Animal
+Animal <|-- Dog
+Animal *-- "1" Journal
+Journal *-- "0..*" JournalEntry
+Controller *-- AnimalShelter
+Controller *-- GUI
+Main *-- Controller
+
+
+@enduml

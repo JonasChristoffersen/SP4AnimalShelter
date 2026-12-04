@@ -1,0 +1,23 @@
+
+@startuml
+!pragma layout smetana
+
+User --> (Login)
+
+(Login) --> (Animal management)
+(Animal management) --> (Journal entry)
+(Animal management) --> (Create animal)
+(Animal management) --> (Search animal)
+(Animal management) --> (Delete animal)
+(Animal management) --> (Assign cage)
+
+(Login) --> (Employee management)
+(Employee management) --> (Logout)
+(Logout) --> (Login)
+(Employee management) --> (See profile)
+(Login) --> (Cage management)
+(Cage management) --> (Create cage)
+(Cage management) --> (Check status)
+(Cage management) --> (Remove animal)
+
+@enduml

@@ -1,0 +1,13 @@
+@startuml
+
+
+User --> (Login)
+
+(Login) --> (Animal management)
+(Animal management) --> (Journal entry)
+(Login) --> (Employee management)
+(Employee management) --> (Logout)
+(Login) --> (Cage management)
+(Logout) --> (Login)
+
+@enduml

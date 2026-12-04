@@ -1,0 +1,33 @@
+@startuml
+'https://plantuml.com/object-diagram
+
+object AnimalShelter
+object Calendar
+object ShiftSchedule
+object Employee
+object Animal
+object Cage
+object Journal
+object Appointment
+object Reminder
+object FosterFamily
+object Storage
+object Item
+
+AnimalShelter *-- "1" Calendar
+Calendar <|-- "1" ShiftSchedule
+AnimalShelter *-- "1..*" Employee
+ShiftSchedule *-- "1..*" Employee
+AnimalShelter *-- "1..*" Animal
+AnimalShelter *-- "1..*" Cage
+Cage *-- "0..1" Animal
+Animal *-- "*" Appointment
+Appointment *-- "1" Reminder
+Animal *-- "1" Journal
+AnimalShelter *-- "*" FosterFamily
+FosterFamily *-- "*" Appointment
+AnimalShelter *-- "1" Storage
+Storage *-- "*" Item
+
+
+@enduml
