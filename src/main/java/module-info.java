@@ -9,6 +9,6 @@ module org.example.sp4javafx {
     requires org.kordamp.ikonli.javafx;
     requires eu.hansolo.tilesfx;
 
-    opens org.example.sp4javafx to javafx.fxml;
-    exports org.example.sp4javafx;
+    opens org.animalshelter.sp4javafx to javafx.fxml;
+    exports org.animalshelter.sp4javafx;
 }
