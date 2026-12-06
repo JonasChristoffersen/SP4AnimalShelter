@@ -4,7 +4,6 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.paint.*?>
 <?import javafx.scene.shape.*?>
-<?import javafx.scene.text.*?>
 
 <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.animalshelter.sp4javafx.SceneController">
    <children>
@@ -60,21 +59,212 @@
                            </fill>
                         </Circle>
                         <TextField editable="false" layoutX="55.0" layoutY="7.0" prefHeight="25.0" prefWidth="285.0" text="Molly               Hund             info1             info2" />
-                        <Button layoutX="361.0" layoutY="7.0" mnemonicParsing="false" onAction="#onSeeProfile" text="Se dyrets profil" />
+                        <Button layoutX="352.0" layoutY="7.0" mnemonicParsing="false" onAction="#onSeeProfile" text="See animal profile" />
                      </children></Pane>
-                  <Pane prefHeight="200.0" prefWidth="200.0" GridPane.rowIndex="1" />
-                  <Pane prefHeight="200.0" prefWidth="200.0" GridPane.rowIndex="2" />
-                  <Pane prefHeight="200.0" prefWidth="200.0" GridPane.rowIndex="3" />
-                  <Pane prefHeight="200.0" prefWidth="200.0" GridPane.rowIndex="4" />
-                  <Pane prefHeight="200.0" prefWidth="200.0" GridPane.rowIndex="5" />
-                  <Pane prefHeight="200.0" prefWidth="200.0" GridPane.rowIndex="6" />
-                  <Pane prefHeight="200.0" prefWidth="200.0" GridPane.rowIndex="7" />
+                  <Pane prefHeight="200.0" prefWidth="200.0" GridPane.rowIndex="1">
+                      <children>
+                          <Circle layoutX="29.0" layoutY="20.0" radius="15.0" stroke="BLACK" strokeType="INSIDE">
+                              <fill>
+                                  <LinearGradient endX="1.0" endY="1.0">
+                                      <stops>
+                                          <Stop>
+                                              <color>
+                                                  <Color red="0.9169103503227234" green="0.9197937250137329" blue="0.9342105388641357" />
+                                              </color>
+                                          </Stop>
+                                          <Stop offset="1.0">
+                                              <color>
+                                                  <Color red="0.6973684430122375" green="0.23245614767074585" blue="0.23245614767074585" />
+                                              </color>
+                                          </Stop>
+                                      </stops>
+                                  </LinearGradient>
+                              </fill>
+                          </Circle>
+                          <TextField editable="false" layoutX="55.0" layoutY="7.0" prefHeight="25.0" prefWidth="285.0" text="Eddy               Hund             info1             info2" />
+                          <Button layoutX="352.0" layoutY="7.0" mnemonicParsing="false" onAction="#onSeeProfile" text="See animal profile" />
+                      </children></Pane>
+                  <Pane prefHeight="200.0" prefWidth="200.0" GridPane.rowIndex="2">
+                      <children>
+                          <Circle layoutX="29.0" layoutY="20.0" radius="15.0" stroke="BLACK" strokeType="INSIDE">
+                              <fill>
+                                  <LinearGradient endX="1.0" endY="1.0">
+                                      <stops>
+                                          <Stop>
+                                              <color>
+                                                  <Color red="0.8833333253860474" green="1.0" blue="0.2222222238779068" />
+                                              </color>
+                                          </Stop>
+                                          <Stop offset="0.007662835249042145">
+                                              <color>
+                                                  <Color red="0.8833333253860474" green="1.0" blue="0.2222222238779068" />
+                                              </color>
+                                          </Stop>
+                                    <Stop offset="1.0">
+                                       <color>
+                                          <Color red="0.2808000147342682" green="0.7799999713897705" blue="0.4783251881599426" />
+                                       </color>
+                                    </Stop>
+                                      </stops>
+                                  </LinearGradient>
+                              </fill>
+                          </Circle>
+                          <TextField editable="false" layoutX="55.0" layoutY="7.0" prefHeight="25.0" prefWidth="285.0" text="Bastian            Hund             info1             info2" />
+                          <Button layoutX="352.0" layoutY="7.0" mnemonicParsing="false" onAction="#onSeeProfile" text="See animal profile" />
+                      </children></Pane>
+                  <Pane prefHeight="200.0" prefWidth="200.0" GridPane.rowIndex="3">
+                      <children>
+                          <Circle layoutX="29.0" layoutY="20.0" radius="15.0" stroke="BLACK" strokeType="INSIDE">
+                              <fill>
+                                  <LinearGradient endX="1.0" endY="1.0">
+                                      <stops>
+                                          <Stop>
+                                              <color>
+                                                  <Color red="0.33528265357017517" green="0.3495776355266571" blue="0.42105263471603394" />
+                                              </color>
+                                          </Stop>
+                                          <Stop offset="1.0">
+                                              <color>
+                                                  <Color red="0.1289999932050705" green="0.3130647540092468" blue="0.4300000071525574" />
+                                              </color>
+                                          </Stop>
+                                      </stops>
+                                  </LinearGradient>
+                              </fill>
+                          </Circle>
+                          <TextField editable="false" layoutX="55.0" layoutY="7.0" prefHeight="25.0" prefWidth="285.0" text="Navn4             Hund             info1             info2" />
+                          <Button layoutX="352.0" layoutY="7.0" mnemonicParsing="false" onAction="#onSeeProfile" text="See animal profile" />
+                      </children></Pane>
+                  <Pane prefHeight="200.0" prefWidth="200.0" GridPane.rowIndex="4">
+                      <children>
+                          <Circle layoutX="29.0" layoutY="20.0" radius="15.0" stroke="BLACK" strokeType="INSIDE">
+                              <fill>
+                                  <LinearGradient endX="1.0" endY="1.0">
+                                      <stops>
+                                          <Stop>
+                                              <color>
+                                                  <Color green="0.158273383975029" blue="1.0" />
+                                              </color>
+                                          </Stop>
+                                          <Stop offset="1.0">
+                                              <color>
+                                                  <Color red="0.7833333611488342" green="1.0" />
+                                              </color>
+                                          </Stop>
+                                      </stops>
+                                  </LinearGradient>
+                              </fill>
+                          </Circle>
+                          <TextField editable="false" layoutX="55.0" layoutY="7.0" prefHeight="25.0" prefWidth="285.0" text="Navn5             Hund             info1             info2" />
+                          <Button layoutX="352.0" layoutY="7.0" mnemonicParsing="false" onAction="#onSeeProfile" text="See animal profile" />
+                      </children></Pane>
+                  <Pane prefHeight="200.0" prefWidth="200.0" GridPane.rowIndex="5">
+                      <children>
+                          <Circle layoutX="29.0" layoutY="20.0" radius="15.0" stroke="BLACK" strokeType="INSIDE">
+                              <fill>
+                                  <LinearGradient endX="1.0" endY="1.0">
+                                      <stops>
+                                          <Stop>
+                                              <color>
+                                                  <Color red="0.8289473652839661" green="0.6186403632164001" blue="0.3031798303127289" />
+                                              </color>
+                                          </Stop>
+                                          <Stop offset="1.0">
+                                              <color>
+                                                  <Color green="0.03333333507180214" blue="1.0" />
+                                              </color>
+                                          </Stop>
+                                      </stops>
+                                  </LinearGradient>
+                              </fill>
+                          </Circle>
+                          <TextField editable="false" layoutX="55.0" layoutY="7.0" prefHeight="25.0" prefWidth="285.0" text="Navn6             Hund             info1             info2" />
+                          <Button layoutX="352.0" layoutY="7.0" mnemonicParsing="false" onAction="#onSeeProfile" text="See animal profile" />
+                      </children></Pane>
+                  <Pane prefHeight="200.0" prefWidth="200.0" GridPane.rowIndex="6">
+                      <children>
+                          <Circle layoutX="29.0" layoutY="20.0" radius="15.0" stroke="BLACK" strokeType="INSIDE">
+                              <fill>
+                                  <LinearGradient endX="1.0" endY="1.0">
+                                      <stops>
+                                          <Stop>
+                                              <color>
+                                                  <Color green="0.158273383975029" blue="1.0" />
+                                              </color>
+                                          </Stop>
+                                          <Stop offset="0.6151597740648576">
+                                              <color>
+                                                  <Color red="0.6597033143043518" green="0.46059998869895935" blue="0.9800000190734863" />
+                                              </color>
+                                          </Stop>
+                                    <Stop offset="1.0">
+                                       <color>
+                                          <Color red="0.5263158082962036" green="0.5570175647735596" blue="0.7105262875556946" />
+                                       </color>
+                                    </Stop>
+                                      </stops>
+                                  </LinearGradient>
+                              </fill>
+                          </Circle>
+                          <TextField editable="false" layoutX="55.0" layoutY="7.0" prefHeight="25.0" prefWidth="285.0" text="Navn7             Hund             info1             info2" />
+                          <Button layoutX="352.0" layoutY="7.0" mnemonicParsing="false" onAction="#onSeeProfile" text="See animal profile" />
+                      </children></Pane>
+                  <Pane prefHeight="200.0" prefWidth="200.0" GridPane.rowIndex="7">
+                      <children>
+                          <Circle layoutX="29.0" layoutY="20.0" radius="15.0" stroke="BLACK" strokeType="INSIDE">
+                              <fill>
+                                  <LinearGradient endX="1.0" endY="1.0">
+                                      <stops>
+                                          <Stop>
+                                              <color>
+                                                  <Color green="0.158273383975029" blue="1.0" />
+                                              </color>
+                                          </Stop>
+                                          <Stop offset="1.0">
+                                              <color>
+                                                  <Color red="0.9473684430122375" green="0.6456140279769897" blue="0.19298245012760162" />
+                                              </color>
+                                          </Stop>
+                                      </stops>
+                                  </LinearGradient>
+                              </fill>
+                          </Circle>
+                          <TextField editable="false" layoutX="55.0" layoutY="7.0" prefHeight="25.0" prefWidth="285.0" text="Navn8             Hund             info1             info2" />
+                          <Button layoutX="352.0" layoutY="7.0" mnemonicParsing="false" onAction="#onSeeProfile" text="See animal profile" />
+                      </children></Pane>
                   <Pane prefHeight="200.0" prefWidth="200.0" GridPane.rowIndex="8">
-                     <children>
-                        <TextFlow prefHeight="30.0" prefWidth="324.0" />
-                     </children></Pane>
+                      <children>
+                          <Circle layoutX="29.0" layoutY="20.0" radius="15.0" stroke="BLACK" strokeType="INSIDE">
+                              <fill>
+                                  <LinearGradient endX="1.0" endY="1.0">
+                                      <stops>
+                                          <Stop>
+                                              <color>
+                                                  <Color green="0.158273383975029" blue="1.0" />
+                                              </color>
+                                          </Stop>
+                                          <Stop offset="1.0">
+                                              <color>
+                                                  <Color red="1.0" />
+                                              </color>
+                                          </Stop>
+                                      </stops>
+                                  </LinearGradient>
+                              </fill>
+                          </Circle>
+                          <TextField editable="false" layoutX="55.0" layoutY="7.0" prefHeight="25.0" prefWidth="285.0" text="Navn9             Hund             info1             info2" />
+                          <Button layoutX="352.0" layoutY="7.0" mnemonicParsing="false" onAction="#onSeeProfile" text="See animal profile" />
+                      </children></Pane>
                </children>
             </GridPane>
+            <Pane prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="1">
+               <children>
+                  <Label layoutX="14.0" layoutY="16.0" text="EmployeeID: xxx" />
+                  <Label layoutX="130.0" layoutY="16.0" text="Title: Supervisor" />
+                  <Label layoutX="250.0" layoutY="16.0" text="Todays shift: 08-16" />
+                  <Button layoutX="387.0" layoutY="12.0" mnemonicParsing="false" text="Logout" />
+               </children></Pane>
+            <Pane prefHeight="200.0" prefWidth="200.0" />
          </children>
       </GridPane>
    </children>
