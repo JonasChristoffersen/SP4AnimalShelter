@@ -28,7 +28,7 @@ Mathias, Selina, Andreas & Jonas
   - Different user permissions based on title
     - Change shift schedule if right premission
 - Menu list
-  - org.animalshelter.sp4javafx.Main menu
+  - Main menu
   - Animal list
     - Filtering
   - Cage list
