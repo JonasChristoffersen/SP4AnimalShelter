@@ -16,6 +16,10 @@ public class AnimalShelter {
         employeeHashMap = dataParser.makeEmployeeMap();
     }
 
+    public void setCurrentUser(Employee currentUser) {
+        this.currentUser = currentUser;
+    }
+
     public HashMap<String, Employee> getEmployeeHashMap() {
         return employeeHashMap;
     }

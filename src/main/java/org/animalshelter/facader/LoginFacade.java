@@ -9,9 +9,11 @@ public class LoginFacade {
     private DataParser dataParser = new DataParser();
     public boolean logInUser(String username, String password) {
         Employee employee = animalShelter.getEmployeeHashMap().get(username);
-        return employee != null && dataParser.correct(password,employee.getPassword());
-
-
+        if (employee != null && dataParser.correct(password, employee.getPassword())) {
+           animalShelter.setCurrentUser(employee);
+           return true;
+        }
+        return false;
     }
 }
 
