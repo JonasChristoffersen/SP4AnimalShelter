@@ -3,7 +3,7 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.animalshelter.controllers.MainViewController">
    <top>
       <Pane prefHeight="80.0" prefWidth="1000.0" BorderPane.alignment="CENTER">
          <children>
@@ -14,7 +14,7 @@
    <left>
       <Pane prefHeight="520.0" prefWidth="200.0" BorderPane.alignment="CENTER">
          <children>
-            <Button layoutX="74.0" layoutY="35.0" mnemonicParsing="false" text="Button" />
+            <Button layoutX="74.0" layoutY="35.0" mnemonicParsing="false" onAction="#seeAnimalList" text="Button" />
             <Button layoutX="74.0" layoutY="106.0" mnemonicParsing="false" text="Button" />
             <Button layoutX="74.0" layoutY="196.0" mnemonicParsing="false" text="Button" />
          </children>
