@@ -15,7 +15,7 @@ public class AnimalShelter {
 
     public AnimalShelter() {
         animals = FXCollections.observableArrayList();
-        Animal dog1 = new Dog("navn1", "breed1", "/images/animalTest.jpg");
+        Animal dog1 = new Dog("navn1", "breed1", "/images/animalTest.jpp");
         Animal dog2 = new Dog("navn2", "breed2", "/images/animalTest.jpg");
         Animal dog3 = new Dog("navn3", "breed3", "/images/animalTest.jpg");
         animals.add(dog1);

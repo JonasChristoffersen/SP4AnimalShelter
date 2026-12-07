@@ -46,12 +46,16 @@ public class AnimalViewController {
                 if (empty || path == null) {
                     setGraphic(null);
                 } else {
-                    ImageView imageView = new ImageView(
-                            new Image(getClass().getResourceAsStream(path)));
-                    imageView.setFitWidth(40);
-                    imageView.setFitHeight(40);
-                    imageView.setPreserveRatio(true);
-                    setGraphic(imageView);
+                    try {
+                        ImageView imageView = new ImageView(
+                                new Image(getClass().getResourceAsStream(path)));
+                        imageView.setFitWidth(40);
+                        imageView.setFitHeight(40);
+                        imageView.setPreserveRatio(true);
+                        setGraphic(imageView);
+                    } catch (NullPointerException e) {
+                        setGraphic(null);
+                    }
                 }
             }
         });
