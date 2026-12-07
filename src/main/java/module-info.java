@@ -8,6 +8,7 @@ module org.example.sp4javafx {
     requires net.synedra.validatorfx;
     requires org.kordamp.ikonli.javafx;
     requires eu.hansolo.tilesfx;
+    requires java.sql;
 
     opens org.example.sp4javafx to javafx.fxml;
     exports org.example.sp4javafx;
