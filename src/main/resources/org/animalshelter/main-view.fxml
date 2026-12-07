@@ -23,7 +23,7 @@
    <center>
       <Pane prefHeight="520.0" prefWidth="800.0" BorderPane.alignment="CENTER">
          <children>
-            <Label layoutX="325.0" layoutY="243.0" text="This is the dashboard" />
+            <Label fx:id="dashBoardText" layoutX="325.0" layoutY="243.0" text="Temp text" />
          </children></Pane>
    </center>
 </BorderPane>

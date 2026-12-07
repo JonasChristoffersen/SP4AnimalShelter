@@ -5,6 +5,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Label;
 import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
 
@@ -16,11 +17,19 @@ public class MainViewController {
     private Parent root;
     @FXML
     private BorderPane borderPane;
+    @FXML
+    private Label dashBoardText;
 
     @FXML
-    public void seeAnimalList(ActionEvent event) throws IOException {
+    public void seeAnimalList() throws IOException {
         Parent animal = FXMLLoader.load(getClass().getResource("/org/animalshelter/animal-list.fxml"));
         borderPane.setCenter(animal);
+
+    }
+
+    @FXML
+    public void initialize() {
+        dashBoardText.setText("Andreas sætter data ind her :)");
 
     }
 }
