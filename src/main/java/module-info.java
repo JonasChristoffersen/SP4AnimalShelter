@@ -10,6 +10,7 @@ module org.animalshelter {
     requires eu.hansolo.tilesfx;
     requires java.net.http;
     requires org.json;
+    requires java.sql;
 
     opens org.animalshelter to javafx.fxml;
     exports org.animalshelter;
