@@ -9,11 +9,17 @@
    <top>
       <Pane prefHeight="80.0" prefWidth="1000.0" BorderPane.alignment="CENTER">
          <children>
-            <ImageView fitHeight="80.0" fitWidth="200.0" layoutX="6.0" layoutY="2.0" pickOnBounds="true" preserveRatio="true" />
+            <ImageView fitHeight="64.0" fitWidth="60.0" layoutX="29.0" layoutY="11.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@Poteposten_logo.png" />
+               </image></ImageView>
             <Label layoutX="216.0" layoutY="32.0" text="Employee ID:" />
             <Label layoutX="292.0" layoutY="32.0" text="&quot;ID&quot;" />
             <Button layoutX="909.0" layoutY="28.0" mnemonicParsing="false" text="Log out" />
-            <ImageView fitHeight="80.0" fitWidth="200.0" layoutX="400.0" layoutY="2.0" pickOnBounds="true" preserveRatio="true" />
+            <ImageView fitHeight="80.0" fitWidth="200.0" layoutX="440.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@Poteposten_text.png" />
+               </image></ImageView>
          </children>
       </Pane>
    </top>
@@ -22,24 +28,24 @@
          <children>
             <VBox prefHeight="520.0" prefWidth="200.0" spacing="20.0">
                <children>
-                  <Button mnemonicParsing="false" onAction="#seeAnimalList" text="Animals">
+                  <Button alignment="BOTTOM_LEFT" mnemonicParsing="false" onAction="#seeAnimalList" prefWidth="180.0" text="Animals">
                      <graphic>
                         <ImageView fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true" />
                      </graphic>
                   </Button>
-                  <Button mnemonicParsing="false" text="Cages">
+                  <Button alignment="BOTTOM_LEFT" mnemonicParsing="false" prefWidth="180.0" text="Cages">
                      <graphic>
                         <ImageView fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true" />
                      </graphic>
                   </Button>
-                  <Button mnemonicParsing="false" onAction="#seeEmployeeList" text="Employees">
+                  <Button alignment="BOTTOM_LEFT" mnemonicParsing="false" onAction="#seeEmployeeList" prefWidth="180.0" text="Employees">
                      <graphic>
                         <ImageView fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true" />
                      </graphic>
                   </Button>
                </children>
                <padding>
-                  <Insets bottom="10.0" left="10.0" top="10.0" />
+                  <Insets bottom="10.0" left="10.0" top="20.0" />
                </padding>
             </VBox>
          </children>
