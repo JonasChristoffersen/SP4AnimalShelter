@@ -14,4 +14,6 @@ module org.animalshelter {
 
     opens org.animalshelter to javafx.fxml;
     exports org.animalshelter;
+    exports org.animalshelter.controllers;
+    opens org.animalshelter.controllers to javafx.fxml;
 }
