@@ -21,5 +21,20 @@ public abstract class Animal {
         count++;
     }
 
+    public String getName() {
+        return name;
+    }
+
+    public int getAnimalID() {
+        return animalID;
+    }
+
+    public String getBreed() {
+        return breed;
+    }
+
+    public String getImagePath() {
+        return imagePath;
+    }
 
 }

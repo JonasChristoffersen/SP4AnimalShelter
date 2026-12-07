@@ -19,8 +19,6 @@ public class Main extends Application {
 
     @Override
     public void start(Stage stage) {
-        AnimalShelter animalShelter = new AnimalShelter();
-        new AnimalViewController(animalShelter);
 
         try {
             //Parent root = FXMLLoader.load(getClass().getResource("animal-profile.fxml"));

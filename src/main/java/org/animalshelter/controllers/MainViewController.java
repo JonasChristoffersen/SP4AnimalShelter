@@ -8,6 +8,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
+import org.animalshelter.AnimalShelter;
 
 import java.io.IOException;
 
@@ -22,8 +23,12 @@ public class MainViewController {
 
     @FXML
     public void seeAnimalList() throws IOException {
-        Parent animal = FXMLLoader.load(getClass().getResource("/org/animalshelter/animal-list.fxml"));
-        borderPane.setCenter(animal);
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/org/animalshelter/animal-list.fxml"));
+        Parent animalRoot = loader.load();
+        AnimalViewController controller = loader.getController();
+        controller.setModel(new AnimalShelter());
+        controller.loadData();
+        borderPane.setCenter(animalRoot);
 
     }
 

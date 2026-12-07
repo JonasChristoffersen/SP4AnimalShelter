@@ -7,8 +7,10 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import org.animalshelter.Animal;
 import org.animalshelter.AnimalShelter;
+import org.animalshelter.Animal;
+
+import java.util.Objects;
 
 
 public class AnimalViewController {
@@ -25,10 +27,6 @@ public class AnimalViewController {
     private TableColumn<Animal, String> breedColumn;
     @FXML
     private TableColumn<Animal, Integer> profileButtonColumn;
-
-    public AnimalViewController(AnimalShelter model) {
-        this.model = model;
-    }
 
     public AnimalViewController() {
     }
@@ -57,14 +55,15 @@ public class AnimalViewController {
                 }
             }
         });
-
-        loadData();
-
     }
 
 
     public void loadData() {
         animalTable.setItems(model.getAnimals());
+    }
+
+    public void setModel(AnimalShelter model) {
+        this.model = model;
     }
 
 
