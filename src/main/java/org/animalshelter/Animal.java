@@ -1,3 +1,5 @@
+package org.animalshelter;
+
 import java.time.LocalDateTime;
 
 public abstract class Animal {

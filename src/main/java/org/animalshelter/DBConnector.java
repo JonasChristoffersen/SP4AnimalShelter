@@ -1,3 +1,5 @@
+package org.animalshelter;
+
 import java.sql.Connection;
 import java.sql.Statement;
 

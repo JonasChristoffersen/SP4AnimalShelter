@@ -1,3 +1,5 @@
+package org.animalshelter;
+
 public class UserAuthenticator {
     DBConnector dbConnector;
 

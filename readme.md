@@ -9,12 +9,12 @@ Mathias, Selina, Andreas & Jonas
 ### MVP ###
 
 - GUI (JavaFX)
-- Animal
+- org.animalshelter.Animal
   - Create profile
   - View profile
   - See list of animals/cages
-  - Journal
-- Employee
+  - org.animalshelter.Journal
+- org.animalshelter.Employee
   - See profile
     - Log out
 - Login
@@ -24,14 +24,14 @@ Mathias, Selina, Andreas & Jonas
 ---
 ### Features ###
 
-- Employee
+- org.animalshelter.Employee
   - Different user permissions based on title
     - Change shift schedule if right premission
 - Menu list
   - Main menu
-  - Animal list
+  - org.animalshelter.Animal list
     - Filtering
-  - Cage list
+  - org.animalshelter.Cage list
     - Filtering
   - Shift schedule
     - Calendar view
