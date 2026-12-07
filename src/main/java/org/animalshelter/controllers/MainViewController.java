@@ -28,6 +28,13 @@ public class MainViewController {
     }
 
     @FXML
+    public void seeEmployeeList() throws IOException {
+        Parent employee = FXMLLoader.load(getClass().getResource("/org/animalshelter/employee-list.fxml"));
+        borderPane.setCenter(employee);
+
+    }
+
+    @FXML
     public void initialize() {
         dashBoardText.setText("Andreas sætter data ind her :)");
 
