@@ -5,9 +5,11 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
+import org.animalshelter.controllers.AnimalViewController;
 
 public class Main extends Application {
     public static void main(String[] args) {
+
 /*        DogAPIClient api = new DogAPIClient();
         for (String breed : api.getBreeds()) {
             System.out.println(breed);
@@ -17,6 +19,9 @@ public class Main extends Application {
 
     @Override
     public void start(Stage stage) {
+        AnimalShelter animalShelter = new AnimalShelter();
+        new AnimalViewController(animalShelter);
+
         try {
             //Parent root = FXMLLoader.load(getClass().getResource("animal-profile.fxml"));
             Parent root = FXMLLoader.load(getClass().getResource("main-view.fxml"));

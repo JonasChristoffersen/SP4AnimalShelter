@@ -9,6 +9,17 @@ public abstract class Animal {
     private int animalID;
     private double weight;
     private boolean isChildFriendly;
+    private String breed;
+    private String imagePath;
+    private static int count;
+
+    public Animal(String name, String breed, String imagePath) {
+        this.name = name;
+        this.breed = breed;
+        this.imagePath = imagePath;
+        this.animalID = count;
+        count++;
+    }
 
 
 }
