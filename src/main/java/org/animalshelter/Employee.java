@@ -13,6 +13,13 @@ public class Employee {
     private String address;
     private int phoneNumber;
 
+    public Employee(String name,int empoyeeID, String username, String password) {
+        this.name = name;
+        this.employeeID = empoyeeID;
+        this. username= username;
+        this.password = password;
+    }
+
     public String getPassword() {
         return password;
     }

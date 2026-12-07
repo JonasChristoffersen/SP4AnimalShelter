@@ -30,7 +30,7 @@ public class MainViewController {
         Parent animal = FXMLLoader.load(getClass().getResource("/org/animalshelter/animal-list.fxml"));
         borderPane.setCenter(animal);
         dataParser = new DataParser();
-        dataParser.createEmployee("Andreas","Det her er en test", "KOasdadsad");
+        dataParser.createEmployee("Andreas","Simonsen", "KOasdadsad");
 
     }
 

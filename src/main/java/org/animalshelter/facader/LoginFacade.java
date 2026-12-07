@@ -6,9 +6,11 @@ public class LoginFacade {
 
     private AuthenticateService authenticateService = new AuthenticateService();
     private AnimalShelter animalShelter = new AnimalShelter();
-
+    private DataParser dataParser = new DataParser();
     public boolean logInUser(String username, String password) {
-        if(animalShelter.)
+        Employee employee = animalShelter.getEmployeeHashMap().get(username);
+        password = dataParser.hashPassword(password);
+        return employee != null && employee.getPassword().equals(password);
 
 
     }

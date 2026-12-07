@@ -44,5 +44,19 @@ public class DBConnector {
             throw new RuntimeException(e);
         }
     }
+    public ResultSet loadEmployee(String sql) {
+        ResultSet rs = null;
+        try {
+            statement.executeQuery(sql);
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+        try {
+             rs = statement.getResultSet();
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+        return rs;
+    }
 }
 

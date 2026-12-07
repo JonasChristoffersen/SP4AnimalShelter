@@ -15,18 +15,19 @@ public class LoginViewController {
 
         @FXML
         protected void onLoginClick() {
-            if(loginFacade.logInUser(textField.getText(),passwordField.getText())) {
+            if (loginFacade.logInUser(textField.getText(), passwordField.getText())) {
                 System.out.println("Det her er login");
             } else {
                 System.out.println("Det fejlede");
             }
 
 
-
         }
-
-
-
-
-
     }
+}
+
+
+
+
+
+
