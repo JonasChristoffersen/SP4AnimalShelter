@@ -7,6 +7,7 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 
 public class Main extends Application {
+    DataParser dataParser = new DataParser();
     public static void main(String[] args) {
 /*        DogAPIClient api = new DogAPIClient();
         for (String breed : api.getBreeds()) {
@@ -19,7 +20,7 @@ public class Main extends Application {
     public void start(Stage stage) {
         try {
             //Parent root = FXMLLoader.load(getClass().getResource("animal-profile.fxml"));
-            Parent root = FXMLLoader.load(getClass().getResource("main-view.fxml"));
+            Parent root = FXMLLoader.load(getClass().getResource("Login-view.fxml"));
             Scene scene = new Scene(root);
             stage.setScene(scene);
             stage.show();

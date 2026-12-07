@@ -9,7 +9,6 @@ import java.util.HashMap;
 
 public class DataParser {
     DBConnector dbConnector;
-    BCrypt bCrypt;
     BCryptPasswordEncoder encoder;
 
     public DataParser() {
@@ -19,6 +18,10 @@ public class DataParser {
 
     public String hashPassword(String password) {
         return encoder.encode(password);
+    }
+
+    public Boolean correct(String password1, String password2) {
+        return encoder.matches(password1,password2);
     }
 
 

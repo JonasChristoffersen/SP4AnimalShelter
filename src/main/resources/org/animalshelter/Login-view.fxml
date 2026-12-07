@@ -6,8 +6,7 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<Scene fill="#683838" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.sp4javafx.HelloController">
-    <AnchorPane>
+    <AnchorPane  xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.animalshelter.controllers.LoginViewController">
         <children>
             <Button fx:id="button" layoutX="241.0" layoutY="249.0" mnemonicParsing="false" onAction="#onLoginClick" prefHeight="32.0" prefWidth="135.0" text="Button" />
             <PasswordField fx:id="passwordField" layoutX="228.0" layoutY="192.0" />
@@ -27,4 +26,3 @@
             <Label layoutX="461.0" layoutY="350.0" prefHeight="20.0" prefWidth="141.0" text="Version Number 0.0.1" />
             <Button layoutX="37.0" layoutY="324.0" mnemonicParsing="false" text="Support" />
         </children></AnchorPane>
-</Scene>
