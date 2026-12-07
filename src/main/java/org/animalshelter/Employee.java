@@ -12,4 +12,8 @@ public class Employee {
     private LocalDateTime birthDay;
     private String address;
     private int phoneNumber;
+
+    public String getPassword() {
+        return password;
+    }
 }

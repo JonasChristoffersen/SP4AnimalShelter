@@ -12,6 +12,9 @@ public class DataParser {
         String pas = password; //TODO: ENCRYPT WITH BCCRYPT
         String sql = "INSERT INTO employees(name,username,password) values('"+name+ "','" + username + "','" + pas + "')";
         dbConnector.executeStatement(sql);
+    }
+
+    public Employee getEmployee(String username) {
 
     }
 }
