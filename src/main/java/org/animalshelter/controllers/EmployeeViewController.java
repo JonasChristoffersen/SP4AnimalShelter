@@ -11,11 +11,12 @@ public class EmployeeViewController {
         addressText.setText(employee.getAddress());
         phoneNumberText.setText(String.valueOf(employee.getPhoneNumber()));
         genderText.setText(employee.getGender());
-        birthdayText.setText(employee.getAddress());
+        birthdayText.setText(String.valueOf(employee.getBirthDay()));
         employmentText.setText(String.valueOf(employee.getFirstDay()));
         titleText.setText(employee.getTitle());
         employeeIDText.setText(String.valueOf(employee.getEmployeeID()));
         usernameText.setText(employee.getUsername());
+        salaryText.setText(employee.getSalary() + " DKK");
     }
 
     @FXML
@@ -44,4 +45,7 @@ public class EmployeeViewController {
 
     @FXML
     private Label nameText;
+
+    @FXML
+    private Label salaryText;
 }

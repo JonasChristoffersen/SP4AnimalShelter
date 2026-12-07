@@ -13,19 +13,19 @@ public class Employee {
     private String address;
     private int phoneNumber;
     private String gender;
+    private int salary;
 
     private static int empCounter = 0;
 
-    public Employee(String name, String username, String password, String title, LocalDateTime firstDay, LocalDateTime birthday, String address, int phoneNumber, String gender) {
+    public Employee(String name, String username, String password, String title, String address, int phoneNumber, String gender, int salary) {
         this.name = name;
         this.username = username;
         this.password = password;
         this.title = title;
-        this.firstDay = firstDay;
-        this.birthDay = birthday;
         this.address = address;
         this.phoneNumber = phoneNumber;
         this.gender = gender;
+        this.salary = salary;
         this.employeeID += 1;
         empCounter++;
     }
@@ -36,14 +36,6 @@ public class Employee {
 
     public String getAddress() {
         return address;
-    }
-
-    public LocalDateTime getBirthDay() {
-        return birthDay;
-    }
-
-    public LocalDateTime getFirstDay() {
-        return firstDay;
     }
 
     public String getTitle() {
@@ -64,5 +56,17 @@ public class Employee {
 
     public String getGender() {
         return gender;
+    }
+
+    public LocalDateTime getBirthDay() {
+        return birthDay;
+    }
+
+    public LocalDateTime getFirstDay() {
+        return firstDay;
+    }
+
+    public int getSalary() {
+        return salary;
     }
 }
