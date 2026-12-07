@@ -1,6 +1,7 @@
 package org.animalshelter.controllers;
 
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
 import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
@@ -9,8 +10,6 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import org.animalshelter.AnimalShelter;
 import org.animalshelter.Animal;
-
-import java.util.Objects;
 
 
 public class AnimalViewController {
@@ -26,17 +25,14 @@ public class AnimalViewController {
     @FXML
     private TableColumn<Animal, String> breedColumn;
     @FXML
-    private TableColumn<Animal, Integer> profileButtonColumn;
+    private TableColumn<Animal, Void> profileButtonColumn;
 
-    public AnimalViewController() {
-    }
 
     public void initialize() {
         imageColumn.setCellValueFactory(new PropertyValueFactory<>("imagePath"));
         nameColumn.setCellValueFactory(new PropertyValueFactory<>("name"));
         idColumn.setCellValueFactory(new PropertyValueFactory<>("animalID"));
         breedColumn.setCellValueFactory(new PropertyValueFactory<>("breed"));
-        //profileButtonColumn.setCellValueFactory(new PropertyValueFactory<>(""));
 
         imageColumn.setCellFactory(column -> new TableCell<Animal, String>() {
             @Override
@@ -59,8 +55,29 @@ public class AnimalViewController {
                 }
             }
         });
-    }
 
+        profileButtonColumn.setCellFactory(column -> new TableCell<Animal, Void>() {
+            private final Button button = new Button("Profile");
+            {
+                button.setOnAction(event -> {
+                    Animal animal = getTableView().getItems().get(getIndex());
+                    System.out.println("Opening profile: " + animal.getName());
+                });
+            }
+
+            @Override
+            protected void updateItem(Void item, boolean empty) {
+                super.updateItem(item, empty);
+
+                if (empty) {
+                    setGraphic(null);
+                } else {
+                    setGraphic(button);
+                }
+            }
+        });
+        profileButtonColumn.setSortable(false);
+    }
 
     public void loadData() {
         animalTable.setItems(model.getAnimals());
@@ -69,8 +86,6 @@ public class AnimalViewController {
     public void setModel(AnimalShelter model) {
         this.model = model;
     }
-
-
 
 }
 
