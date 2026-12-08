@@ -10,22 +10,21 @@ import org.animalshelter.DataParser;
 
 import java.io.IOException;
 
-
 public class SceneController {
 
-    private static FXMLLoader loader = new FXMLLoader();
+    private static FXMLLoader loader;
+    private static Parent root;
+    private static Scene scene;
+
     private static DBConnector dbConnector = new DBConnector();
     private static DataParser dataParser = new DataParser(dbConnector);
     private static AnimalShelter animalShelter = new AnimalShelter(dataParser);
-    private static Parent root = null;
-    private static Scene scene = null;
-
-    private static LoginViewController loginViewController = new LoginViewController();
     private static LoginFacade loginFacade = new LoginFacade(animalShelter, dataParser);
 
     private static void setRoot(String path) {
         try {
-            root = loader.load(SceneController.class.getResource(path));
+            loader = new FXMLLoader(SceneController.class.getResource(path));
+            root = loader.load();
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -37,29 +36,22 @@ public class SceneController {
         stage.show();
     }
 
+    public static void startProgram(String path, Stage stage) {
+        setRoot(path);
+        LoginViewController controller = loader.getController();
+        controller.setLoginFacade(loginFacade);
+        setScene(root, stage);
+    }
 
     protected static void changeSceneToMainView(String path, Stage stage) {
         setRoot(path);
-        MainViewController mainViewController = new MainViewController();
-        loader.setController(mainViewController);
-        mainViewController.setModel(animalShelter);
+        MainViewController controller = loader.getController();
+        controller.setModel(animalShelter);
         setScene(root, stage);
     }
 
     protected static void changeCenterPanel(String path) {
         MainViewController controller = loader.getController();
         controller.setBorderPane(path);
-    }
-
-    public static void startProgram(String path, Stage stage) {
-        loginViewController.setLoginFacade(loginFacade);
-        setRoot(path);
-
-        /*loginViewController.setLoginFacade(new LoginFacade(animalShelter, dataParser));*/
-        //loader.setController(loginViewController);
-
-        Scene scene = new Scene(root);
-        stage.setScene(scene);
-        stage.show();
     }
 }

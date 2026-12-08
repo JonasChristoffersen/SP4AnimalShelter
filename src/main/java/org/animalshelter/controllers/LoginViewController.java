@@ -1,7 +1,6 @@
 package org.animalshelter.controllers;
 
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
@@ -15,8 +14,9 @@ public class LoginViewController {
     private LoginFacade loginFacade;
 
 
-    public void setLoginFacade(LoginFacade loginFacade) {
+    public LoginViewController setLoginFacade(LoginFacade loginFacade) {
         this.loginFacade = loginFacade;
+        return this;
     }
 
     @FXML
