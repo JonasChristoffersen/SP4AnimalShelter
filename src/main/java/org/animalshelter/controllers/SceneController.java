@@ -40,7 +40,8 @@ public class SceneController {
 
     protected static void changeSceneToMainView(String path, Stage stage) {
         setRoot(path);
-        MainViewController mainViewController = loader.getController();
+        MainViewController mainViewController = new MainViewController();
+        loader.setController(mainViewController);
         mainViewController.setModel(animalShelter);
         setScene(root, stage);
     }
@@ -48,14 +49,6 @@ public class SceneController {
     protected static void changeCenterPanel(String path) {
         MainViewController controller = loader.getController();
         controller.setBorderPane(path);
-    }
-
-    protected static void changeLoginView(String path, Stage stage) {
-        setRoot(path);
-        LoginViewController loginViewController = new LoginViewController();
-        loader.setController(loginViewController);
-        loginViewController.setLoginFacade(new LoginFacade(animalShelter, dataParser));
-        setScene(root, stage);
     }
 
     public static void startProgram(String path, Stage stage) {
