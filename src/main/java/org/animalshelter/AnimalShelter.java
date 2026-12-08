@@ -7,14 +7,15 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 public class AnimalShelter {
-    private DataParser dataParser = new DataParser();
+    private DataParser dataParser;
     private String name;
     //private ArrayList<Animal> animals;
     private HashMap<String,Employee> employeeHashMap;
     private ObservableList<Animal> animals;
     private ArrayList<Cage> cages;
 
-    public AnimalShelter() {
+    public AnimalShelter(DataParser dataParser) {
+        this.dataParser = dataParser;
         animals = FXCollections.observableArrayList();
         Animal dog1 = new Dog("navn1", "breed1", "/images/animalTest.jpp");
         Animal dog2 = new Dog("navn2", "breed2", "/images/animalTest.jpg");
