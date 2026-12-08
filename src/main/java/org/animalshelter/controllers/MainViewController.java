@@ -12,6 +12,9 @@ import org.animalshelter.DBConnector;
 import org.animalshelter.DataParser;
 import org.animalshelter.Dog;
 
+import org.animalshelter.Employee;
+import org.animalshelter.Session;
+
 import java.io.IOException;
 
 public class MainViewController {
@@ -21,6 +24,7 @@ public class MainViewController {
     private DataParser dataParser;
     @FXML
     private BorderPane borderPane;
+
     @FXML
     private Label dashBoardText;
 
@@ -32,11 +36,21 @@ public class MainViewController {
         dataParser = new DataParser();
         dataParser.createEmployee("Andreas","Simonsen", "KOasdadsad");
 
+    @FXML
+    public void seeEmployeeProfile() throws IOException {
+        Employee currentEmployee = Session.getCurrentEmployee();
+
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/org/animalshelter/employee-profile.fxml"));
+        Parent employeeView = loader.load();
+
+        EmployeeViewController controller = loader.getController();
+        controller.setEmployee(currentEmployee);
+
+        borderPane.setCenter(employeeView);
     }
 
     @FXML
     public void initialize() {
         dashBoardText.setText("Andreas sætter data ind her :)");
-
     }
 }
