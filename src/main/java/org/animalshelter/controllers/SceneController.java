@@ -1,65 +1,83 @@
 package org.animalshelter.controllers;
 
 import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
 import org.animalshelter.AnimalShelter;
-import org.animalshelter.DBConnector;
-import org.animalshelter.DataParser;
-
 import java.io.IOException;
-
+import java.io.UncheckedIOException;
+import java.net.URL;
 
 public class SceneController {
 
-    private static FXMLLoader loader = new FXMLLoader();
-    private static DBConnector dbConnector = new DBConnector();
-    private static DataParser dataParser = new DataParser(dbConnector);
-    private static AnimalShelter animalShelter = new AnimalShelter(dataParser);
-    private static Parent root = null;
-    private static Scene scene = null;
+    private static BorderPane borderPane;
+    private static Stage stage;
+    private static AnimalShelter animalShelter;
+    private static LoginFacade loginFacade;
 
-    private static LoginViewController loginViewController = new LoginViewController();
-    private static LoginFacade loginFacade = new LoginFacade(animalShelter, dataParser);
+    public static FXMLLoader loadView(String path) {
+        URL location = SceneController.class.getResource(path);
+        if (location == null) {
+            throw new IllegalArgumentException("FXML file not found: " + path);
+        }
 
-    private static void setRoot(String path) {
         try {
-            root = loader.load(SceneController.class.getResource(path));
+            FXMLLoader loader = new FXMLLoader(location);
+            loader.load();
+            return loader;
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            System.out.println(e.getMessage());
+            throw new UncheckedIOException("Failed to load " + path, e);
         }
     }
 
-    private static void setScene(Parent root, Stage stage) {
-        scene = new Scene(root);
+    public static void showLoginScreen() {
+        FXMLLoader loader = loadView("/org/animalshelter/Login-view.fxml");
+        LoginViewController controller = loader.getController();
+        controller.setLoginFacade(loginFacade);
+        Scene scene = new Scene(loader.getRoot());
         stage.setScene(scene);
         stage.show();
     }
 
-
-    protected static void changeSceneToMainView(String path, Stage stage) {
-        setRoot(path);
-        MainViewController mainViewController = new MainViewController();
-        loader.setController(mainViewController);
-        mainViewController.setModel(animalShelter);
-        setScene(root, stage);
-    }
-
-    protected static void changeCenterPanel(String path) {
+    public static void showMainView() {
+        FXMLLoader loader = loadView("/org/animalshelter/main-view.fxml");
         MainViewController controller = loader.getController();
-        controller.setBorderPane(path);
-    }
-
-    public static void startProgram(String path, Stage stage) {
-        loginViewController.setLoginFacade(loginFacade);
-        setRoot(path);
-
-        /*loginViewController.setLoginFacade(new LoginFacade(animalShelter, dataParser));*/
-        //loader.setController(loginViewController);
-
-        Scene scene = new Scene(root);
+        controller.setModel(animalShelter);
+        Scene scene = new Scene(loader.getRoot());
         stage.setScene(scene);
         stage.show();
+    }
+
+    public static void showAnimalList() {
+        FXMLLoader loader = loadView("/org/animalshelter/animal-list.fxml");
+        AnimalViewController controller = loader.getController();
+        controller.setModel(animalShelter);
+        controller.loadData();
+        borderPane.setCenter(loader.getRoot());
+    }
+
+    public static void showEmployeeProfile() {
+        FXMLLoader loader = loadView("/org/animalshelter/employee-profile.fxml");
+        EmployeeViewController controller = loader.getController();
+        controller.setEmployee(Session.getCurrentEmployee());
+        borderPane.setCenter(loader.getRoot());
+    }
+
+    public static void setStage(Stage s) {
+        stage = s;
+    }
+
+    public static void setBorderPane(BorderPane b) {
+        borderPane = b;
+    }
+
+    public static void setAnimalShelter(AnimalShelter a) {
+        animalShelter = a;
+    }
+
+    public static void setLoginFacade(LoginFacade l) {
+        loginFacade = l;
     }
 }

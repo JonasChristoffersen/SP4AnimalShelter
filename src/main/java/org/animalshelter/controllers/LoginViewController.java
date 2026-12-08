@@ -1,10 +1,8 @@
 package org.animalshelter.controllers;
 
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
-import javafx.stage.Stage;
 
 public class LoginViewController {
     @FXML
@@ -14,7 +12,6 @@ public class LoginViewController {
 
     private LoginFacade loginFacade;
 
-
     public void setLoginFacade(LoginFacade loginFacade) {
         this.loginFacade = loginFacade;
     }
@@ -22,7 +19,7 @@ public class LoginViewController {
     @FXML
     public void onLoginClick() {
         if (loginFacade.logInUser(textField.getText(), passwordField.getText())) {
-            SceneController.changeSceneToMainView("/org/animalshelter/main-view.fxml", (Stage) textField.getScene().getWindow());
+            SceneController.showMainView();
         } else{
             textField.setText("");
             passwordField.setText("");
