@@ -33,6 +33,7 @@ public class MainViewController {
     @FXML
     public void seeEmployeeProfile() throws IOException {
         Employee currentEmployee = Session.getCurrentEmployee();
+
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/org/animalshelter/employee-profile.fxml"));
         Parent employeeView = loader.load();
 
@@ -46,5 +47,4 @@ public class MainViewController {
     public void initialize() {
         dashBoardText.setText("Andreas sætter data ind her :)");
     }
-
 }
