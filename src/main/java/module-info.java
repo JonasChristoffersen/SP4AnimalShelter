@@ -11,6 +11,7 @@ module org.animalshelter {
     requires java.net.http;
     requires org.json;
     requires java.sql;
+    requires spring.security.crypto;
 
     opens org.animalshelter to javafx.fxml;
     exports org.animalshelter;
