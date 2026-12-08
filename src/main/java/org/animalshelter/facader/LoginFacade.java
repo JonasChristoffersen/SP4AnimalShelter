@@ -1,6 +1,7 @@
 package org.animalshelter.facader;
 
 import org.animalshelter.*;
+import org.animalshelter.controllers.Session;
 
 public class LoginFacade {
 
@@ -10,7 +11,7 @@ public class LoginFacade {
     public boolean logInUser(String username, String password) {
         Employee employee = animalShelter.getEmployeeHashMap().get(username);
         if (employee != null && dataParser.correct(password, employee.getPassword())) {
-           animalShelter.setCurrentUser(employee);
+           Session.setCurrentUser(employee);
            return true;
         }
         return false;

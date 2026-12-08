@@ -13,7 +13,6 @@ public class AnimalShelter {
     private HashMap<String,Employee> employeeHashMap;
     private ObservableList<Animal> animals;
     private ArrayList<Cage> cages;
-    private Employee currentUser;
 
     public AnimalShelter() {
         animals = FXCollections.observableArrayList();
@@ -51,9 +50,6 @@ public class AnimalShelter {
 
 
 
-    public void setCurrentUser(Employee currentUser) {
-        this.currentUser = currentUser;
-    }
 
     public HashMap<String, Employee> getEmployeeHashMap() {
         return employeeHashMap;
