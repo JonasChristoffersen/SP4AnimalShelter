@@ -23,6 +23,11 @@ public class MainViewController {
         SceneController.showEmployeeProfile();
     }
 
+    @FXML
+    public void showCageList() {
+        SceneController.showCageList();
+    }
+
     /*
     @FXML
     public void seeEmployeeList() throws IOException {
