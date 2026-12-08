@@ -21,6 +21,22 @@ public class AnimalShelter {
         animals.add(dog1);
         animals.add(dog2);
         animals.add(dog3);
+        animals.add(dog3);
+        animals.add(dog3);
+        animals.add(dog3);
+        animals.add(dog2);
+        animals.add(dog2);
+        animals.add(dog2);
+        animals.add(dog2);
+        animals.add(dog1);
+        animals.add(dog1);
+        animals.add(dog1);
+        animals.add(dog2);
+        animals.add(dog2);
+        animals.add(dog2);
+        animals.add(dog3);
+        animals.add(dog3);
+        animals.add(dog3);
     }
 
 

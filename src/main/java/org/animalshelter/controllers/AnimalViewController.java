@@ -1,6 +1,8 @@
 package org.animalshelter.controllers;
 
 import javafx.fxml.FXML;
+import javafx.scene.Node;
+import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
@@ -8,6 +10,7 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.layout.BorderPane;
 import org.animalshelter.AnimalShelter;
 import org.animalshelter.Animal;
 
@@ -62,6 +65,7 @@ public class AnimalViewController {
                 button.setOnAction(event -> {
                     Animal animal = getTableView().getItems().get(getIndex());
                     System.out.println("Opening profile: " + animal.getName());
+                    BorderPane borderPane = (BorderPane) button.getScene().getRoot();
                 });
             }
 
