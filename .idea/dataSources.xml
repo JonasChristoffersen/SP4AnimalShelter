@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="DataSourceManagerImpl" format="xml" multifile-model="true">
-    <data-source source="LOCAL" name="neondb@ep-mute-poetry-bhjjmjnp-pooler.c-10.eu-central-1.aws.neon.tech" uuid="f33c97eb-40cb-40e1-9186-76c547f845b5">
+    <data-source source="LOCAL" name="neondb@ep-mute-poetry-bhjjmjnp-pooler.c-10.eu-central-1.aws.neon.tech" uuid="2233cb95-40a4-4dd0-9598-2078439bb1f7">
       <driver-ref>postgresql</driver-ref>
       <synchronize>true</synchronize>
       <jdbc-driver>org.postgresql.Driver</jdbc-driver>
