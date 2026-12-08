@@ -1,7 +1,6 @@
-package org.animalshelter.facader;
+package org.animalshelter.controllers;
 
 import org.animalshelter.*;
-import org.animalshelter.controllers.Session;
 
 public class LoginFacade {
     private AuthenticateService authenticateService = new AuthenticateService();

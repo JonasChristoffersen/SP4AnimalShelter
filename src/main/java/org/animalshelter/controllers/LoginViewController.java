@@ -5,16 +5,14 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
-import org.animalshelter.facader.LoginFacade;
 
 public class LoginViewController {
     @FXML
     private PasswordField passwordField;
     @FXML
     private TextField textField;
-    private FXMLLoader loader;
 
-    private LoginFacade loginFacade = null;
+    private LoginFacade loginFacade;
 
 
     public void setLoginFacade(LoginFacade loginFacade) {
@@ -29,10 +27,6 @@ public class LoginViewController {
             textField.setText("");
             passwordField.setText("");
         }
-    }
-
-    public void setLoader(FXMLLoader loader) {
-        this.loader = loader;
     }
 }
 

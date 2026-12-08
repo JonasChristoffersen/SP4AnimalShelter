@@ -1,17 +1,14 @@
 package org.animalshelter.controllers;
 
 import javafx.fxml.FXMLLoader;
-import javafx.fxml.LoadException;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 import org.animalshelter.AnimalShelter;
 import org.animalshelter.DBConnector;
 import org.animalshelter.DataParser;
-import org.animalshelter.facader.LoginFacade;
 
 import java.io.IOException;
-import java.util.Objects;
 
 
 public class SceneController {
@@ -22,6 +19,9 @@ public class SceneController {
     private static AnimalShelter animalShelter = new AnimalShelter(dataParser);
     private static Parent root = null;
     private static Scene scene = null;
+
+    private static LoginViewController loginViewController = new LoginViewController();
+    private static LoginFacade loginFacade = new LoginFacade(animalShelter, dataParser);
 
     private static void setRoot(String path) {
         try {
@@ -52,10 +52,11 @@ public class SceneController {
     }
 
     public static void startProgram(String path, Stage stage) {
+        loginViewController.setLoginFacade(loginFacade);
         setRoot(path);
-        LoginViewController loginViewController = new LoginViewController();
-        loader.setController(loginViewController);
-        loginViewController.setLoginFacade(new LoginFacade(animalShelter, dataParser));
+
+        /*loginViewController.setLoginFacade(new LoginFacade(animalShelter, dataParser));*/
+        //loader.setController(loginViewController);
 
         Scene scene = new Scene(root);
         stage.setScene(scene);
