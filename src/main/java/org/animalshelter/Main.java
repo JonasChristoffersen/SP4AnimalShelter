@@ -8,6 +8,7 @@ import javafx.stage.Stage;
 import org.animalshelter.controllers.AnimalViewController;
 
 public class Main extends Application {
+    DataParser dataParser = new DataParser();
     public static void main(String[] args) {
 
 /*        DogAPIClient api = new DogAPIClient();
@@ -22,7 +23,7 @@ public class Main extends Application {
 
         try {
             //Parent root = FXMLLoader.load(getClass().getResource("animal-profile.fxml"));
-            Parent root = FXMLLoader.load(getClass().getResource("main-view.fxml"));
+            Parent root = FXMLLoader.load(getClass().getResource("Login-view.fxml"));
             Scene scene = new Scene(root);
             stage.setScene(scene);
             stage.show();
