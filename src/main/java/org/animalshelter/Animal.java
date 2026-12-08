@@ -9,6 +9,5 @@ public abstract class Animal {
     private int animalID;
     private double weight;
     private boolean isChildFriendly;
-
-
 }
+

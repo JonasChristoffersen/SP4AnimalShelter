@@ -70,3 +70,15 @@ public class Employee {
         return salary;
     }
 }
+
+    public Employee(String name,int empoyeeID, String username, String password) {
+        this.name = name;
+        this.employeeID = empoyeeID;
+        this. username= username;
+        this.password = password;
+    }
+
+    public String getPassword() {
+        return password;
+    }
+}
