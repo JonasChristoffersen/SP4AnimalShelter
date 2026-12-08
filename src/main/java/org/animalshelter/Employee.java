@@ -69,7 +69,7 @@ public class Employee {
     public int getSalary() {
         return salary;
     }
-}
+
 
     public Employee(String name,int empoyeeID, String username, String password) {
         this.name = name;

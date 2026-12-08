@@ -10,8 +10,8 @@ public class AnimalShelter {
     private DataParser dataParser = new DataParser();
     private String name;
     //private ArrayList<Animal> animals;
+    private HashMap<String,Employee> employeeHashMap;
     private ObservableList<Animal> animals;
-    private ArrayList<Employee> employees;
     private ArrayList<Cage> cages;
     private Employee currentUser;
 
@@ -20,6 +20,7 @@ public class AnimalShelter {
         Animal dog1 = new Dog("navn1", "breed1", "/images/animalTest.jpp");
         Animal dog2 = new Dog("navn2", "breed2", "/images/animalTest.jpg");
         Animal dog3 = new Dog("navn3", "breed3", "/images/animalTest.jpg");
+        employeeHashMap = dataParser.makeEmployeeMap();
         animals.add(dog1);
         animals.add(dog2);
         animals.add(dog3);
@@ -47,15 +48,8 @@ public class AnimalShelter {
         return animals;
     }
 
-    private ArrayList<Animal> animals;
-    private HashMap<String, Employee> employeeHashMap;
-    private ArrayList<Cage> cages;
-    private Employee currentUser;
 
 
-    public AnimalShelter() {
-        employeeHashMap = dataParser.makeEmployeeMap();
-    }
 
     public void setCurrentUser(Employee currentUser) {
         this.currentUser = currentUser;

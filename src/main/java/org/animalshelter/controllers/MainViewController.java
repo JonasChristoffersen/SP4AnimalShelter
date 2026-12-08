@@ -38,10 +38,7 @@ public class MainViewController {
         controller.setModel(new AnimalShelter());
         controller.loadData();
         borderPane.setCenter(animalRoot);
-        Parent animal = FXMLLoader.load(getClass().getResource("/org/animalshelter/animal-list.fxml"));
-        borderPane.setCenter(animal);
-        dataParser = new DataParser();
-        dataParser.createEmployee("Andreas","Simonsen", "KOasdadsad");
+    }
 
     @FXML
     public void seeEmployeeProfile() throws IOException {
