@@ -28,4 +28,26 @@ public class DataParser {
         return employeeMap;
     }
 
+    //cageSize, cageType, cageID, isAvailable, occupiedBy
+
+    public HashMap<Integer, Cage> makeCageMap(ResultSet rs) {
+        HashMap<Integer, Cage> cageHashMap = new HashMap<>();
+
+        while (true) {
+            try {
+                if (!rs.next()) break;
+
+                String cageSize = rs.getString("cageSize");
+                String cageType = rs.getString("cageType");
+                int cageID = rs.getInt("cageID");
+                Boolean isAvailable = rs.getBoolean("isAvailable");
+
+                cageHashMap.put(cageID, new Cage(cageID,cageSize,cageType,isAvailable));
+            } catch (SQLException e) {
+                throw new RuntimeException(e);
+            }
+        }
+        return cageHashMap;
+    }
+
 }
