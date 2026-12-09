@@ -1,19 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.chart.CategoryAxis?>
-<?import javafx.scene.chart.LineChart?>
-<?import javafx.scene.chart.NumberAxis?>
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.image.Image?>
-<?import javafx.scene.image.ImageView?>
-<?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.layout.BorderPane?>
-<?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.Pane?>
-<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="520.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.animalshelter.controllers.EmployeeViewController">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="520.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.animalshelter.controllers.EmployeeProfileViewController">
    <children>
       <BorderPane prefHeight="520.0" prefWidth="800.0">
          <top>
@@ -27,7 +19,7 @@
                   <Label layoutX="190.0" layoutY="110.0" text="Employee ID:" />
                   <Label fx:id="nameText" layoutX="294.0" layoutY="41.0" text="XXXXXXXXXXXX" />
                   <Label fx:id="employeeIDText" layoutX="294.0" layoutY="110.0" text="XXXXXXXXXXXX" />
-                  <Button layoutX="721.0" layoutY="24.0" mnemonicParsing="false" text="Go back" />
+                  <Button layoutX="721.0" layoutY="24.0" mnemonicParsing="false" onAction="#seeEmployeeList" text="Go back" />
                   <Label layoutX="190.0" layoutY="75.0" text="Username:" />
                   <Label fx:id="usernameText" layoutX="294.0" layoutY="75.0" text="XXXXXXXXXXXX" />
                </children>

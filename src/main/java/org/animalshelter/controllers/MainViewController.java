@@ -19,9 +19,14 @@ public class MainViewController {
     }
 
     @FXML
+    public void seeEmployeeList() {
+        SceneController.showEmployeeList();
+    }
+
+/*    @FXML
     public void seeEmployeeProfile() {
         SceneController.showEmployeeProfile();
-    }
+    }*/
 
     @FXML
     public void showCageList() {

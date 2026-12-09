@@ -3,7 +3,7 @@ package org.animalshelter.controllers;
 import org.animalshelter.*;
 
 public class LoginFacade {
-    private AuthenticateService authenticateService = new AuthenticateService();
+    /*private AuthenticateService authenticateService = new AuthenticateService();*/
     private AnimalShelter animalShelter;
     private DataParser dataParser;
 
