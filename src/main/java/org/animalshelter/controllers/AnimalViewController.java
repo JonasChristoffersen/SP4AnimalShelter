@@ -62,6 +62,7 @@ public class AnimalViewController {
                 button.setOnAction(event -> {
                     Animal animal = getTableView().getItems().get(getIndex());
                     System.out.println("Opening profile: " + animal.getName());
+                     SceneController.showAnimalProfile(animal);
                     //SceneController.showAnimalProfile(animal); //TODO: uncomment when animal profile view is done
                 });
             }

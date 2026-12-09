@@ -48,9 +48,6 @@ public abstract class Animal {
         return imagePath;
     }
 
-    public void setAnimalID(int animalID) {
-        this.animalID = animalID;
-    }
 
     public String getSpecies() {
         return species;
@@ -71,6 +68,7 @@ public abstract class Animal {
     public boolean getIsChildFriendly() {
         return isChildFriendly;
     }
+
 
 }
 

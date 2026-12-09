@@ -4,6 +4,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
+import org.animalshelter.Animal;
 import org.animalshelter.AnimalShelter;
 import org.animalshelter.DataManager;
 
@@ -78,6 +79,15 @@ public class SceneController {
         EmployeeViewController controller = loader.getController();
         controller.setEmployee(session.getCurrentEmployee());
         borderPane.setCenter(loader.getRoot());
+    }
+
+    public static void showAnimalProfile(Animal animal) {
+        FXMLLoader loader = loadView("/org/animalshelter/animal-profile.fxml");
+        AnimalProfileViewController controller = loader.getController();
+        controller.setAnimal(animal);
+        borderPane.setCenter(loader.getRoot());
+
+
     }
 
     public static void showCreateAnimal() {
