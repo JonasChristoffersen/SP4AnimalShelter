@@ -18,5 +18,10 @@ public class DataManager {
         return dataParser.makeEmployeeMap(rs);
     }
 
+    public void saveAnimal(Animal animal) {
+        String[] animalData = dataParser.animalToStringArrays(animal);
+        dbConnector.insertAnimal(animalData);
+    }
+
 
 }
