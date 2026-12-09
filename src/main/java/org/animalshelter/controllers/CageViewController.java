@@ -32,8 +32,9 @@ public class CageViewController {
         typeColumn.setCellValueFactory(new PropertyValueFactory<>("cageType"));
         sizeColumn.setCellValueFactory(new PropertyValueFactory<>("cageSize"));
         isAvailableColumn.setCellValueFactory(new PropertyValueFactory<>("available"));
+        occupiedByColumn.setCellValueFactory(new PropertyValueFactory<>("occupiedBy"));
 
-        occupiedByColumn.setCellFactory(column -> new TableCell<Cage, Animal>() {
+/*        occupiedByColumn.setCellFactory(column -> new TableCell<Cage, Animal>() {
             @Override
             protected void updateItem(Animal animal, boolean empty) {
                 super.updateItem(animal, empty);
@@ -46,17 +47,20 @@ public class CageViewController {
                     setText(animal.getName());
                 }
             }
-        });
+        });*/
 
         assignAnimalColumn.setCellFactory(column -> new TableCell<Cage, Void>() {
             private final ChoiceBox<Animal> dropDownAnimal = new ChoiceBox<>(); {
-                dropDownAnimal.setMinWidth(150);
+                dropDownAnimal.setMinWidth(125);
                 assignAnimalColumn.setText("Assign animal");
                 dropDownAnimal.setItems(model.getAnimals());
-                model.getCages().get(
                 dropDownAnimal.getSelectionModel().selectedItemProperty().addListener(
                         (observable, oldValue, newValue) -> {
-                            model.getCages().get()
+                            Cage cage = getTableView().getItems().get(getIndex());
+                            cage.toggleAvailable();
+                            cage.setOccupiedBy(newValue);
+                            //setOccupiedByText(cage, newValue);
+                            getTableView().refresh();
                         }
                 );
             }
@@ -74,7 +78,10 @@ public class CageViewController {
         });
         assignAnimalColumn.setSortable(false);
         occupiedByColumn.setSortable(false);
-        cageTable.refresh();
+    }
+
+    public void setOccupiedByText(Cage cage, Animal animal) {
+        System.out.println(occupiedByColumn.getCellValueFactory());
     }
 
     public void loadData() {
