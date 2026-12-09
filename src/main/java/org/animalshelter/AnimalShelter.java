@@ -4,6 +4,7 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 
 import java.util.HashMap;
+import java.util.Map;
 
 public class AnimalShelter {
     private String name;
@@ -73,6 +74,10 @@ public class AnimalShelter {
 
     public HashMap<String, Employee> getEmployeeHashMap() {
         return employeeHashMap;
+    }
+
+    public Map<Integer, Cage> getCageHashMap() {
+        return cageHashMap;
     }
 }
 

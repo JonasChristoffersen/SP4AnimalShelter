@@ -37,10 +37,10 @@ public class DataParser {
             try {
                 if (!rs.next()) break;
 
-                String cageSize = rs.getString("cageSize");
-                String cageType = rs.getString("cageType");
-                int cageID = rs.getInt("cageID");
-                Boolean isAvailable = rs.getBoolean("isAvailable");
+                int cageID = rs.getInt("cageid");
+                String cageSize = rs.getString("cagesize");
+                String cageType = rs.getString("cagetype");
+                Boolean isAvailable = rs.getBoolean("isavailable");
 
                 cageHashMap.put(cageID, new Cage(cageID,cageSize,cageType,isAvailable));
             } catch (SQLException e) {

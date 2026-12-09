@@ -62,7 +62,7 @@ public class DBConnector {
     }
 
     public ResultSet loadCage() {
-        String sql = "SELECT cageSize, cageType, cageID, isAvailable, occupiedBy FROM cages";
+        String sql = "SELECT cageSize, cageType, cageID, isAvailable FROM cages";
         ResultSet rs = null;
         try {
             statement.executeQuery(sql);

@@ -1,14 +1,17 @@
 package org.animalshelter.controllers;
 
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
-import javafx.scene.control.TableCell;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
+import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.image.Image;
 import org.animalshelter.Animal;
 import org.animalshelter.AnimalShelter;
 import org.animalshelter.Cage;
+import org.animalshelter.Employee;
+
+import java.util.ArrayList;
 
 public class CageViewController {
     AnimalShelter model;
@@ -36,7 +39,22 @@ public class CageViewController {
         occupiedByColumn.setCellValueFactory(new PropertyValueFactory<>("occupiedBy"));
 
         assignAnimalColumn.setCellFactory(column -> new TableCell<Cage, Void>() {
-            private final Button button = new Button("Assign animal"); {
+            private final ChoiceBox<String> dropDownAnimal = new ChoiceBox<>(); {
+                assignAnimalColumn.setText("Assign animal");
+                dropDownAnimal.getItems().add(model.getAnimals());
+            }
+
+/*              dogBreed.getItems().addAll(dogAPI.getBreeds());
+                dogBreed.getSelectionModel().selectedItemProperty().addListener(
+                (observable, oldValue, newValue) -> {
+                String image = dogAPI.getImageUrl(newValue);
+                profilePicture.setImage(new Image(image));
+            }
+        );*/
+
+
+
+/*            private final Button button = new Button("Assign animal"); {
                 button.setOnAction(event -> {
                     Cage cage = getTableView().getItems().get(getIndex());
                     System.out.println("Clicked cageID:  " + cage.getCageID());
@@ -44,7 +62,7 @@ public class CageViewController {
                     cage.toggleAvailable();
                     getTableView().refresh();
                 });
-            }
+            }*/
             @Override
             protected void updateItem(Void item, boolean empty) {
                 super.updateItem(item, empty);
@@ -52,7 +70,7 @@ public class CageViewController {
                 if (empty) {
                     setGraphic(null);
                 } else {
-                    setGraphic(button);
+                    setGraphic(dropDownAnimal);
                 }
             }
         });
@@ -60,8 +78,13 @@ public class CageViewController {
         occupiedByColumn.setSortable(false);
     }
 
-    public void loadData() {
+/*    public void loadData() {
         cageTable.setItems(model.getCages());
+    }*/
+
+    public void loadData() {
+        ObservableList<Cage> cageList = FXCollections.observableArrayList(model.getCageHashMap().values());
+        cageTable.setItems(cageList);
     }
 
     public void setModel(AnimalShelter model) {
