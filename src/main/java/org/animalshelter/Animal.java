@@ -21,7 +21,7 @@ public abstract class Animal {
         this.animalID = count;
         count++;
     }
-    public Animal(String name, String breed, int age, boolean isChildFriendly, double weight, LocalDate checkIn, String species) {
+    public Animal(String name, String breed, int age, boolean isChildFriendly, double weight, LocalDate checkIn, String species, int animalID) {
         this.name = name;
         this.breed = breed;
         this.age = age;
@@ -29,6 +29,7 @@ public abstract class Animal {
         this.weight = weight;
         this.checkIn = checkIn;
         this.species = species;
+        this.animalID = animalID;
     }
 
     public String getName() {
@@ -58,5 +59,18 @@ public abstract class Animal {
     public LocalDate getCheckIn() {
         return checkIn;
     }
+
+    public double getWeight() {
+        return weight;
+    }
+
+    public int getAge() {
+        return age;
+    }
+
+    public boolean getIsChildFriendly() {
+        return isChildFriendly;
+    }
+
 }
 

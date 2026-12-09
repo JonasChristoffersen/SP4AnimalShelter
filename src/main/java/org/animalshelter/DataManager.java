@@ -1,6 +1,9 @@
 package org.animalshelter;
 
+import javafx.collections.ObservableList;
+
 import java.sql.ResultSet;
+import java.util.ArrayList;
 import java.util.HashMap;
 
 public class DataManager {
@@ -21,6 +24,16 @@ public class DataManager {
     public void saveAnimal(Animal animal) {
         String[] animalData = dataParser.animalToStringArrays(animal);
         dbConnector.insertAnimal(animalData);
+    }
+
+    public ArrayList<Animal> loadAnimal() {
+        ResultSet rs = dbConnector.loadAnimal();
+        return dataParser.RsToAnimal(rs);
+    }
+
+    public int getNextID() {
+        ResultSet rs = dbConnector.getMaxAnimalId();
+        return dataParser.getMaxId(rs) + 1;
     }
 
 

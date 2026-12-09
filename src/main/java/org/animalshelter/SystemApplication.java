@@ -35,7 +35,7 @@ public class SystemApplication {
         session = new Session();
         dataManager = new DataManager(dbConnector,dataParser);
         encoder = new BCryptPasswordEncoder(5);
-        animalShelter = new AnimalShelter(dataManager.loadEmployees());
+        animalShelter = new AnimalShelter(dataManager.loadEmployees(), dataManager.loadAnimal());
         loginFacade = new LoginFacade(animalShelter, encoder,session);
     }
 
