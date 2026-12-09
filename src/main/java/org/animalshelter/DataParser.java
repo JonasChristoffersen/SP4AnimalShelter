@@ -11,8 +11,8 @@ public class DataParser {
     DBConnector dbConnector;
     BCryptPasswordEncoder encoder;
 
-    public DataParser() {
-        dbConnector = new DBConnector();
+    public DataParser(DBConnector dbConnector) {
+       this.dbConnector = dbConnector;
         encoder = new BCryptPasswordEncoder(5);
     }
 

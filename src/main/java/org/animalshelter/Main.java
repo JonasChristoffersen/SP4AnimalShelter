@@ -1,14 +1,16 @@
 package org.animalshelter;
 
 import javafx.application.Application;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.stage.Stage;
-import org.animalshelter.controllers.AnimalViewController;
+import org.animalshelter.controllers.LoginFacade;
+import org.animalshelter.controllers.SceneController;
 
 public class Main extends Application {
-    DataParser dataParser = new DataParser();
+    private static DBConnector dbConnector;
+    private static DataParser dataParser;
+    private static AnimalShelter animalShelter;
+    private static LoginFacade loginFacade;
+
     public static void main(String[] args) {
 
 /*        DogAPIClient api = new DogAPIClient();
@@ -17,18 +19,19 @@ public class Main extends Application {
         }*/
         launch(args);
     }
-
     @Override
     public void start(Stage stage) {
+        createObjects();
+        SceneController.setStage(stage);
+        SceneController.setAnimalShelter(animalShelter);
+        SceneController.setLoginFacade(loginFacade);
+        SceneController.showLoginScreen();
+    }
 
-        try {
-            //Parent root = FXMLLoader.load(getClass().getResource("animal-profile.fxml"));
-            Parent root = FXMLLoader.load(getClass().getResource("Login-view.fxml"));
-            Scene scene = new Scene(root);
-            stage.setScene(scene);
-            stage.show();
-        } catch(Exception e) {
-            System.out.println(e);
-        }
+    public void createObjects() {
+        dbConnector = new DBConnector();
+        dataParser = new DataParser(dbConnector);
+        animalShelter = new AnimalShelter(dataParser);
+        loginFacade = new LoginFacade(animalShelter, dataParser);
     }
 }

@@ -1,13 +1,20 @@
-package org.animalshelter.facader;
+package org.animalshelter.controllers;
 
 import org.animalshelter.*;
-import org.animalshelter.controllers.Session;
 
 public class LoginFacade {
-
     private AuthenticateService authenticateService = new AuthenticateService();
-    private AnimalShelter animalShelter = new AnimalShelter();
-    private DataParser dataParser = new DataParser();
+    private AnimalShelter animalShelter;
+    private DataParser dataParser;
+
+    public LoginFacade(AnimalShelter animalShelter, DataParser dataParser) {
+        this.animalShelter = animalShelter;
+        this.dataParser = dataParser;
+    }
+
+
+
+
     public boolean logInUser(String username, String password) {
         Employee employee = animalShelter.getEmployeeHashMap().get(username);
         if (employee != null && dataParser.correct(password, employee.getPassword())) {
