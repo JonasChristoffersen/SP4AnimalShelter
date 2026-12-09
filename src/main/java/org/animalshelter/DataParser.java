@@ -28,4 +28,8 @@ public class DataParser {
         return employeeMap;
     }
 
+    public String[] animalToStringArrays(Animal animal) {
+        return new String[]{animal.getName(), animal.getBreed(), animal.getImagePath(), animal.getSpecies, String.valueOf(animal.getAnimalID())};
+    }
+
 }
