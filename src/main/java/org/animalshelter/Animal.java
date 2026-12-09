@@ -1,15 +1,16 @@
 package org.animalshelter;
 
-import java.time.LocalDateTime;
+import java.time.LocalDate;
 
 public abstract class Animal {
     private String name;
     private int age;
-    private LocalDateTime checkIn;
+    private LocalDate checkIn;
     private int animalID;
     private double weight;
     private boolean isChildFriendly;
     private String breed;
+    private String species;
     private String imagePath;
     private static int count = 1;
 
@@ -19,6 +20,15 @@ public abstract class Animal {
         this.imagePath = imagePath;
         this.animalID = count;
         count++;
+    }
+    public Animal(String name, String breed, int age, boolean isChildFriendly, double weight, LocalDate checkIn, String species) {
+        this.name = name;
+        this.breed = breed;
+        this.age = age;
+        this.isChildFriendly = isChildFriendly;
+        this.weight = weight;
+        this.checkIn = checkIn;
+        this.species = species;
     }
 
     public String getName() {
@@ -37,5 +47,12 @@ public abstract class Animal {
         return imagePath;
     }
 
+    public void setAnimalID(int animalID) {
+        this.animalID = animalID;
+    }
+
+    public String getSpecies() {
+        return species;
+    }
 }
 

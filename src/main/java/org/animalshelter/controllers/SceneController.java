@@ -5,6 +5,8 @@ import javafx.scene.Scene;
 import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
 import org.animalshelter.AnimalShelter;
+import org.animalshelter.DataManager;
+
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.net.URL;
@@ -16,6 +18,7 @@ public class SceneController {
     private static AnimalShelter animalShelter;
     private static LoginFacade loginFacade;
     private static Session session;
+    private static DataManager dataManager;
 
 
     public static FXMLLoader loadView(String path) {
@@ -81,6 +84,7 @@ public class SceneController {
         FXMLLoader loader = loadView("/org/animalshelter/create-animal-view.fxml");
         CreateAnimalViewController controller = loader.getController();
         controller.setModel(animalShelter);
+        controller.setDataManager(dataManager);
         borderPane.setCenter(loader.getRoot());
     }
 
@@ -103,5 +107,9 @@ public class SceneController {
     public static void setSession(Session s) {
         session = s;
 
+    }
+
+    public static void setDataManager(DataManager dataManager) {
+        SceneController.dataManager = dataManager;
     }
 }

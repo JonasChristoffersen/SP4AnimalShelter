@@ -26,6 +26,7 @@ public class SystemApplication {
         SceneController.setAnimalShelter(animalShelter);
         SceneController.setLoginFacade(loginFacade);
         SceneController.setSession(session);
+        SceneController.setDataManager(dataManager);
     }
 
     public void createObjects() {
