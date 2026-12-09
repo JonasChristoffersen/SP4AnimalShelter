@@ -9,10 +9,9 @@ import java.util.HashMap;
 public class AnimalShelter {
     private DataParser dataParser;
     private String name;
-    //private ArrayList<Animal> animals;
     private HashMap<String,Employee> employeeHashMap;
     private ObservableList<Animal> animals;
-    private ArrayList<Cage> cages;
+    private ObservableList<Cage> cages;
 
     public AnimalShelter(DataParser dataParser) {
         this.dataParser = dataParser;
@@ -40,17 +39,36 @@ public class AnimalShelter {
         animals.add(dog3);
         animals.add(dog3);
         animals.add(dog3);
+
+        cages = FXCollections.observableArrayList();
+        Cage cage1 = new Cage("Large", "Outdoor");
+        Cage cage2 = new Cage("Large", "Indoor");
+        Cage cage3 = new Cage("Small", "Outdoor");
+        Cage cage4 = new Cage("Medium", "Indoor");
+        cages.add(cage3);
+        cages.add(cage1);
+        cages.add(cage2);
+        cages.add(cage1);
+        cages.add(cage3);
+        cages.add(cage4);
+        cages.add(cage4);
+        cages.add(cage1);
+        cages.add(cage3);
+        cages.add(cage2);
+        cages.add(cage1);
+        cages.add(cage2);
+        cages.add(cage4);
+        cages.add(cage4);
+        cages.add(cage3);
     }
-
-
 
     public ObservableList<Animal> getAnimals() {
         return animals;
     }
 
-
-
-
+    public ObservableList<Cage> getCages() {
+        return cages;
+    }
 
     public HashMap<String, Employee> getEmployeeHashMap() {
         return employeeHashMap;

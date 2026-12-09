@@ -58,6 +58,14 @@ public class SceneController {
         borderPane.setCenter(loader.getRoot());
     }
 
+    public static void showCageList() {
+        FXMLLoader loader = loadView("/org/animalshelter/cage-list.fxml");
+        CageViewController controller = loader.getController();
+        controller.setModel(animalShelter);
+        controller.loadData();
+        borderPane.setCenter(loader.getRoot());
+    }
+
     public static void showEmployeeProfile() {
         FXMLLoader loader = loadView("/org/animalshelter/employee-profile.fxml");
         EmployeeViewController controller = loader.getController();

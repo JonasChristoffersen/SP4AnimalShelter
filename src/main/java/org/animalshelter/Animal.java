@@ -11,7 +11,7 @@ public abstract class Animal {
     private boolean isChildFriendly;
     private String breed;
     private String imagePath;
-    private static int count;
+    private static int count = 1;
 
     public Animal(String name, String breed, String imagePath) {
         this.name = name;
