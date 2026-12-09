@@ -30,6 +30,14 @@ public class MainViewController {
 
     /*
     @FXML
+    public void seeCreateAnimal() throws IOException {
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/org/animalshelter/create-animal-view.fxml"));
+        Parent createAnimalView = loader.load();
+        borderPane.setCenter(createAnimalView);
+    }
+
+/*
+    @FXML
     public void seeEmployeeList() throws IOException {
         Parent employee = FXMLLoader.load(getClass().getResource("/org/animalshelter/employee-list.fxml"));
         borderPane.setCenter(employee);
