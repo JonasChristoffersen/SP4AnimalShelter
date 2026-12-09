@@ -28,12 +28,10 @@ public class MainViewController {
         SceneController.showCageList();
     }
 
-    /*
+
     @FXML
-    public void seeCreateAnimal() throws IOException {
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/org/animalshelter/create-animal-view.fxml"));
-        Parent createAnimalView = loader.load();
-        borderPane.setCenter(createAnimalView);
+    public void seeCreateAnimal() {
+        SceneController.showCreateAnimal();
     }
 
 /*

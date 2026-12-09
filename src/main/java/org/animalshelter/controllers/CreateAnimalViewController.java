@@ -7,6 +7,7 @@ import javafx.scene.control.DatePicker;
 import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import org.animalshelter.AnimalShelter;
 import org.animalshelter.DogAPIClient;
 
 import java.time.LocalDate;
@@ -14,6 +15,7 @@ import java.time.LocalDate;
 public class CreateAnimalViewController {
 
     private DogAPIClient dogAPI = new DogAPIClient();
+    private AnimalShelter model;
 
     @FXML
     private ChoiceBox<String> animalType;
@@ -36,9 +38,6 @@ public class CreateAnimalViewController {
     @FXML
     private Button saveAnimal;
 
-
-
-
     @FXML
     public void initialize() {
         animalType.getItems().addAll("Dog");
@@ -57,11 +56,9 @@ public class CreateAnimalViewController {
                     profilePicture.setImage(new Image(image));
                 }
         );
-
-
     }
 
-
-
-
+    public void setModel(AnimalShelter model) {
+        this.model = model;
+    }
 }

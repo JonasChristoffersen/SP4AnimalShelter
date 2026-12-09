@@ -73,6 +73,13 @@ public class SceneController {
         borderPane.setCenter(loader.getRoot());
     }
 
+    public static void showCreateAnimal() {
+        FXMLLoader loader = loadView("/org/animalshelter/create-animal-view.fxml");
+        CreateAnimalViewController controller = loader.getController();
+        controller.setModel(animalShelter);
+        borderPane.setCenter(loader.getRoot());
+    }
+
     public static void setStage(Stage s) {
         stage = s;
     }
