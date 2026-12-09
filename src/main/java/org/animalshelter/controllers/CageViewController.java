@@ -5,13 +5,9 @@ import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
-import javafx.scene.image.Image;
 import org.animalshelter.Animal;
 import org.animalshelter.AnimalShelter;
 import org.animalshelter.Cage;
-import org.animalshelter.Employee;
-
-import java.util.ArrayList;
 
 public class CageViewController {
     AnimalShelter model;
@@ -36,33 +32,35 @@ public class CageViewController {
         typeColumn.setCellValueFactory(new PropertyValueFactory<>("cageType"));
         sizeColumn.setCellValueFactory(new PropertyValueFactory<>("cageSize"));
         isAvailableColumn.setCellValueFactory(new PropertyValueFactory<>("available"));
-        occupiedByColumn.setCellValueFactory(new PropertyValueFactory<>("occupiedBy"));
+
+        occupiedByColumn.setCellFactory(column -> new TableCell<Cage, Animal>() {
+            @Override
+            protected void updateItem(Animal animal, boolean empty) {
+                super.updateItem(animal, empty);
+
+                if (empty) {
+                    setText(null);
+                } else if (animal == null) {
+                    setText("No animal assigned");
+                } else {
+                    setText(animal.getName());
+                }
+            }
+        });
 
         assignAnimalColumn.setCellFactory(column -> new TableCell<Cage, Void>() {
-            private final ChoiceBox<String> dropDownAnimal = new ChoiceBox<>(); {
+            private final ChoiceBox<Animal> dropDownAnimal = new ChoiceBox<>(); {
+                dropDownAnimal.setMinWidth(150);
                 assignAnimalColumn.setText("Assign animal");
-                dropDownAnimal.getItems().add(model.getAnimals());
+                dropDownAnimal.setItems(model.getAnimals());
+                model.getCages().get(
+                dropDownAnimal.getSelectionModel().selectedItemProperty().addListener(
+                        (observable, oldValue, newValue) -> {
+                            model.getCages().get()
+                        }
+                );
             }
 
-/*              dogBreed.getItems().addAll(dogAPI.getBreeds());
-                dogBreed.getSelectionModel().selectedItemProperty().addListener(
-                (observable, oldValue, newValue) -> {
-                String image = dogAPI.getImageUrl(newValue);
-                profilePicture.setImage(new Image(image));
-            }
-        );*/
-
-
-
-/*            private final Button button = new Button("Assign animal"); {
-                button.setOnAction(event -> {
-                    Cage cage = getTableView().getItems().get(getIndex());
-                    System.out.println("Clicked cageID:  " + cage.getCageID());
-                    //Add a method here to perform assign of cage!
-                    cage.toggleAvailable();
-                    getTableView().refresh();
-                });
-            }*/
             @Override
             protected void updateItem(Void item, boolean empty) {
                 super.updateItem(item, empty);
@@ -76,11 +74,8 @@ public class CageViewController {
         });
         assignAnimalColumn.setSortable(false);
         occupiedByColumn.setSortable(false);
+        cageTable.refresh();
     }
-
-/*    public void loadData() {
-        cageTable.setItems(model.getCages());
-    }*/
 
     public void loadData() {
         ObservableList<Cage> cageList = FXCollections.observableArrayList(model.getCageHashMap().values());

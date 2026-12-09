@@ -17,7 +17,6 @@ public class Cage {
         this.cageSize = cageSize;
         this.cageType = cageType;
         this.isAvailable = isAvailable;
-        this.occupiedBy = null;
     }
 
     public int getCageID() {
@@ -42,5 +41,9 @@ public class Cage {
 
     public Animal getOccupiedBy() {
         return occupiedBy;
+    }
+
+    public void setOccupiedBy(Animal occupiedBy) {
+        this.occupiedBy = occupiedBy;
     }
 }
