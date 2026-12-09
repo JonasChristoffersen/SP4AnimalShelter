@@ -61,12 +61,11 @@ public class CreateAnimalViewController {
 
     @FXML
     public void saveButtonClick() {
-        String dogName = name.getText();
-
         Animal dog = new Dog(name.getText(), Integer.parseInt(age.getText()), checkInDateTime.getValue(), Double.parseDouble(weight.getText()), childFriendly.getValue(), dogBreed.getValue(), animalType.getValue());
+        System.out.println("Hej");
         model.getAnimals().add(dog);
 
-        DataManager.saveAnimal(dog);
+        dataManager.saveAnimal(dog);
 
     }
 

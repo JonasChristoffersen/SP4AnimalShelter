@@ -29,7 +29,7 @@ public class DataParser {
     }
 
     public String[] animalToStringArrays(Animal animal) {
-        return new String[]{animal.getName(), animal.getBreed(), animal.getImagePath(), animal.getSpecies, String.valueOf(animal.getAnimalID())};
+        return new String[]{animal.getName(), animal.getBreed(), animal.getImagePath(), animal.getSpecies(), String.valueOf(animal.getAnimalID()), String.valueOf(animal.getCheckIn())};
     }
 
 }

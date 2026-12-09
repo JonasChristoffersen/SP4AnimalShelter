@@ -54,5 +54,9 @@ public abstract class Animal {
     public String getSpecies() {
         return species;
     }
+
+    public LocalDate getCheckIn() {
+        return checkIn;
+    }
 }
 

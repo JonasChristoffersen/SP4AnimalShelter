@@ -1,6 +1,7 @@
 package org.animalshelter;
 
 import java.sql.*;
+import java.time.LocalDate;
 
 public class DBConnector {
     Connection connection;
@@ -61,8 +62,8 @@ public class DBConnector {
     }
 
     public void insertAnimal(String[] animalData) {
-        String sql = "INSERT INTO animals (name, breed, imagepath, species, animal_id) " +
-                "VALUES ('" + animalData[0] + "', '" + animalData[1] + "', '" + animalData[2] + "', + '" + animalData[3] + "' + '" + animalData[4] + "');";
+        String sql = "INSERT INTO animals (name, breed, imagepath, species, animal_id, check_in_date) " +
+                "VALUES ('" + animalData[0] + "', '" + animalData[1] + "', '" + animalData[2] + "', '" + animalData[3] + "', '" + Integer.parseInt(animalData[4]) + "', '" + LocalDate.parse(animalData[5]) + "');";
         try {
             statement.executeUpdate(sql);
 
