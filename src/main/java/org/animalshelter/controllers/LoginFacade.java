@@ -1,24 +1,23 @@
 package org.animalshelter.controllers;
 
 import org.animalshelter.*;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 
 public class LoginFacade {
-    private AuthenticateService authenticateService = new AuthenticateService();
+    private Session session;
     private AnimalShelter animalShelter;
-    private DataParser dataParser;
+    private BCryptPasswordEncoder encoder;
 
-    public LoginFacade(AnimalShelter animalShelter, DataParser dataParser) {
+    public LoginFacade(AnimalShelter animalShelter, BCryptPasswordEncoder encoder, Session session) {
         this.animalShelter = animalShelter;
-        this.dataParser = dataParser;
+        this.encoder = encoder;
+        this.session = session;
     }
-
-
-
 
     public boolean logInUser(String username, String password) {
         Employee employee = animalShelter.getEmployeeHashMap().get(username);
-        if (employee != null && dataParser.correct(password, employee.getPassword())) {
-           Session.setCurrentUser(employee);
+        if (employee != null && encoder.matches(password, employee.getPassword())) {
+           session.setCurrentUser(employee);
            return true;
         }
         return false;

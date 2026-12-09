@@ -8,32 +8,7 @@ import java.sql.SQLException;
 import java.util.HashMap;
 
 public class DataParser {
-    DBConnector dbConnector;
-    BCryptPasswordEncoder encoder;
-
-    public DataParser(DBConnector dbConnector) {
-       this.dbConnector = dbConnector;
-        encoder = new BCryptPasswordEncoder(5);
-    }
-
-    public String hashPassword(String password) {
-        return encoder.encode(password);
-    }
-
-    public Boolean correct(String password1, String password2) {
-        return encoder.matches(password1,password2);
-    }
-
-
-    public void createEmployee(String name, String username, String password) {
-        String pas = encoder.encode(password); //TODO: ENCRYPT WITH BCCRYPT
-        String sql = "INSERT INTO employees(name,username,password) values('"+name+ "','" + username + "','" + pas + "')";
-        dbConnector.executeStatement(sql);
-    }
-
-    public HashMap<String, Employee> makeEmployeeMap() {
-        String sql = "SELECT name, username, password,employee_id FROM employees";
-        ResultSet rs = dbConnector.loadEmployee(sql);
+    public HashMap<String, Employee> makeEmployeeMap(ResultSet rs) {
         HashMap<String, Employee> employeeMap = new HashMap<>();
 
         while (true) {

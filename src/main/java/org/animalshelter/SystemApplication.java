@@ -1,0 +1,48 @@
+package org.animalshelter;
+
+import javafx.stage.Stage;
+import org.animalshelter.controllers.LoginFacade;
+import org.animalshelter.controllers.SceneController;
+import org.animalshelter.controllers.Session;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+
+public class SystemApplication {
+    private DBConnector dbConnector;
+    private DataParser dataParser;
+    private DataManager dataManager;
+    private AnimalShelter animalShelter;
+    private LoginFacade loginFacade;
+    private BCryptPasswordEncoder encoder;
+    private Session session;
+
+    public void start(Stage stage) {
+        createObjects();
+        initializeSceneController(stage);
+        SceneController.showLoginScreen();
+    }
+
+    public void initializeSceneController(Stage stage) {
+        SceneController.setStage(stage);
+        SceneController.setAnimalShelter(animalShelter);
+        SceneController.setLoginFacade(loginFacade);
+        SceneController.setSession(session);
+    }
+
+    public void createObjects() {
+        dbConnector = new DBConnector();
+        dataParser = new DataParser();
+        session = new Session();
+        dataManager = new DataManager(dbConnector,dataParser);
+        encoder = new BCryptPasswordEncoder(5);
+        animalShelter = new AnimalShelter(dataManager.loadEmployees());
+        loginFacade = new LoginFacade(animalShelter, encoder,session);
+    }
+
+
+
+
+
+
+
+
+}

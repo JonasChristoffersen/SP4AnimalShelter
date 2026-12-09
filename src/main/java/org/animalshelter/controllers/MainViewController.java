@@ -12,6 +12,7 @@ public class MainViewController {
     @FXML
     private Label userID;
     private AnimalShelter model;
+    private Session session;
 
     @FXML
     public void seeAnimalList() {
@@ -46,11 +47,18 @@ public class MainViewController {
     @FXML
     public void initialize() {
         SceneController.setBorderPane(borderPane);
-        userID.setText(String.valueOf(Session.getCurrentEmployee().getEmployeeID()));
     }
 
     public void setModel(AnimalShelter animalShelter) {
         this.model = animalShelter;
     }
 
+    public void setSession(Session session) {
+        this.session = session;
+    }
+
+    public void setUserID() {
+        userID.setText(String.valueOf(session.getCurrentEmployee().getEmployeeID()));
+
+    }
 }

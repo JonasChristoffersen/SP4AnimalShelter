@@ -44,7 +44,8 @@ public class DBConnector {
             throw new RuntimeException(e);
         }
     }
-    public ResultSet loadEmployee(String sql) {
+    public ResultSet loadEmployee() {
+        String sql = "SELECT name, username, password,employee_id FROM employees";
         ResultSet rs = null;
         try {
             statement.executeQuery(sql);

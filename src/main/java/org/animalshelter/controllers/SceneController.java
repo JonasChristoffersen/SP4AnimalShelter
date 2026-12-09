@@ -15,6 +15,8 @@ public class SceneController {
     private static Stage stage;
     private static AnimalShelter animalShelter;
     private static LoginFacade loginFacade;
+    private static Session session;
+
 
     public static FXMLLoader loadView(String path) {
         URL location = SceneController.class.getResource(path);
@@ -45,6 +47,8 @@ public class SceneController {
         FXMLLoader loader = loadView("/org/animalshelter/main-view.fxml");
         MainViewController controller = loader.getController();
         controller.setModel(animalShelter);
+        controller.setSession(session);
+        controller.setUserID();
         Scene scene = new Scene(loader.getRoot());
         stage.setScene(scene);
         stage.show();
@@ -69,7 +73,7 @@ public class SceneController {
     public static void showEmployeeProfile() {
         FXMLLoader loader = loadView("/org/animalshelter/employee-profile.fxml");
         EmployeeViewController controller = loader.getController();
-        controller.setEmployee(Session.getCurrentEmployee());
+        controller.setEmployee(session.getCurrentEmployee());
         borderPane.setCenter(loader.getRoot());
     }
 
@@ -94,5 +98,10 @@ public class SceneController {
 
     public static void setLoginFacade(LoginFacade l) {
         loginFacade = l;
+    }
+
+    public static void setSession(Session s) {
+        session = s;
+
     }
 }
