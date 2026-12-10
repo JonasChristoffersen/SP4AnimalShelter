@@ -12,14 +12,14 @@
             <Pane prefHeight="150.0" prefWidth="800.0" BorderPane.alignment="CENTER">
                <children>
                   <Label layoutX="190.0" layoutY="41.0" text="name:" />
-                  <ImageView fitHeight="125.0" fitWidth="125.0" layoutX="14.0" layoutY="13.0" pickOnBounds="true" preserveRatio="true" fx:id="profilePicture">
+                  <ImageView fx:id="profilePicture" fitHeight="125.0" fitWidth="125.0" layoutX="14.0" layoutY="13.0" pickOnBounds="true" preserveRatio="true">
                      <image>
                         <Image url="@../../images/unknown-profile.png" />
                      </image></ImageView>
                   <Label layoutX="190.0" layoutY="110.0" text="Breed:" />
                   <Label fx:id="nameText" layoutX="294.0" layoutY="41.0" text="XXXXXXXXXXXX" />
                   <Label fx:id="breedText" layoutX="294.0" layoutY="110.0" text="XXXXXXXXXXXX" />
-                  <Button layoutX="721.0" layoutY="24.0" mnemonicParsing="false" text="Go back" />
+                  <Button layoutX="721.0" layoutY="24.0" mnemonicParsing="false" onAction="#goBack" text="Go back" />
                   <Label layoutX="190.0" layoutY="75.0" text="Spiece:" />
                   <Label fx:id="spiecesText" layoutX="294.0" layoutY="75.0" text="XXXXXXXXXXXX" />
                </children>
