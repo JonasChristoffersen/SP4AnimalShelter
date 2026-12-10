@@ -153,6 +153,6 @@
          </children></VBox>
       <Label layoutX="68.0" layoutY="434.0" text="ID: " />
       <Label layoutX="97.0" layoutY="434.0" text="XX" />
-      <Button fx:id="saveAnimal" layoutX="265.0" layoutY="51.0" mnemonicParsing="false" text="Save animal" />
+      <Button fx:id="saveAnimal" layoutX="265.0" layoutY="51.0" mnemonicParsing="false" onAction="#saveButtonClick" text="Save animal" />
    </children>
 </AnchorPane>

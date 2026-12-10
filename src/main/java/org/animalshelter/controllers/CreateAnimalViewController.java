@@ -7,8 +7,7 @@ import javafx.scene.control.DatePicker;
 import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import org.animalshelter.AnimalShelter;
-import org.animalshelter.DogAPIClient;
+import org.animalshelter.*;
 
 import java.time.LocalDate;
 
@@ -16,6 +15,7 @@ public class CreateAnimalViewController {
 
     private DogAPIClient dogAPI = new DogAPIClient();
     private AnimalShelter model;
+    private DataManager dataManager;
 
     @FXML
     private ChoiceBox<String> animalType;
@@ -28,7 +28,8 @@ public class CreateAnimalViewController {
     @FXML
     private TextField weight;
     @FXML
-    private ChoiceBox<String> childFriendly;
+    private ChoiceBox<Boolean> childFriendly;
+    private boolean isChildFriendly;
     @FXML
     private DatePicker checkInDateTime;
     @FXML
@@ -42,7 +43,7 @@ public class CreateAnimalViewController {
     public void initialize() {
         animalType.getItems().addAll("Dog");
 
-        childFriendly.getItems().addAll("True", "False");
+        childFriendly.getItems().addAll(true,false);
 
         checkInDateTime.setOnAction(e  -> {
             LocalDate date = checkInDateTime.getValue();
@@ -58,7 +59,23 @@ public class CreateAnimalViewController {
         );
     }
 
+    @FXML
+    public void saveButtonClick() {
+        int animal_id = dataManager.getNextID();
+        Animal dog = new Dog(name.getText(), Integer.parseInt(age.getText()), checkInDateTime.getValue(), Double.parseDouble(weight.getText()), childFriendly.getValue(), dogBreed.getValue(), animalType.getValue(), animal_id);
+        model.getAnimals().add(dog);
+
+        dataManager.saveAnimal(dog);
+
+    }
+
+
+
     public void setModel(AnimalShelter model) {
         this.model = model;
+    }
+
+    public void setDataManager(DataManager dataManager) {
+        this.dataManager = dataManager;
     }
 }

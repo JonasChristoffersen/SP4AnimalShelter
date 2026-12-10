@@ -1,6 +1,7 @@
 package org.animalshelter;
 
 import java.sql.*;
+import java.time.LocalDate;
 
 public class DBConnector {
     Connection connection;
@@ -47,17 +48,58 @@ public class DBConnector {
     public ResultSet loadEmployee() {
         String sql = "SELECT name, username, password,employee_id FROM employees";
         ResultSet rs = null;
+        rs = exceuteStatement(rs, sql);
+        return rs;
+    }
+    public ResultSet loadAnimal() {
+        String sql = "SELECT * FROM animals";
+        ResultSet rs = null;
+        rs = exceuteStatement(rs, sql);
+        return rs;
+    }
+
+
+    public ResultSet exceuteStatement(ResultSet rs, String sql) {
         try {
             statement.executeQuery(sql);
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }
         try {
-             rs = statement.getResultSet();
+            rs = statement.getResultSet();
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }
         return rs;
+    }
+
+    public ResultSet getMaxAnimalId() {
+        String sql = "SELECT MAX(animal_id) FROM animals;";
+        ResultSet rs = null;
+        rs = exceuteStatement(rs,sql);
+        return rs;
+    }
+
+
+
+    public void insertAnimal(String[] animalData) {
+        String sql = "INSERT INTO animals (name, breed, imagepath, species, animal_id, check_in_date, age, weight,is_child_friendly) " +
+                "VALUES ('" + animalData[0] + "', '"
+                + animalData[1] + "', '"
+                + animalData[2] + "', '"
+                + animalData[3] + "', '"
+                + Integer.parseInt(animalData[4]) + "', '"
+                + LocalDate.parse(animalData[5]) + "', '"
+                + Integer.parseInt(animalData[6]) + "', '"
+                + Double.parseDouble(animalData[7]) + "', '"
+                + Boolean.parseBoolean(animalData[8]) + "');";
+        try {
+            statement.executeUpdate(sql);
+
+        } catch (SQLException e) {
+            System.out.println(e.getMessage());
+        }
+
     }
 }
 

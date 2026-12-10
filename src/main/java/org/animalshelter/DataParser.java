@@ -1,10 +1,11 @@
 package org.animalshelter;
 
-import org.springframework.security.crypto.bcrypt.BCrypt;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import javafx.collections.ObservableList;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.HashMap;
 
 public class DataParser {
@@ -27,5 +28,54 @@ public class DataParser {
         }
         return employeeMap;
     }
+
+    public String[] animalToStringArrays(Animal animal) {
+        return new String[]{animal.getName(),
+                animal.getBreed(),
+                animal.getImagePath(),
+                animal.getSpecies(),
+                String.valueOf(animal.getAnimalID()),
+                String.valueOf(animal.getCheckIn()),
+                String.valueOf(animal.getAge()),
+                String.valueOf(animal.getWeight()),
+                String.valueOf(animal.getIsChildFriendly())};
+    }
+
+    public ArrayList<Animal> RsToAnimal(ResultSet rs) {
+        ArrayList<Animal> animals = new ArrayList<>();
+        while (true) {
+            try {
+                if (!rs.next()) break;
+
+                String name = rs.getString("name");
+                int age = rs.getInt("age");
+                LocalDate date = rs.getDate("check_in_date").toLocalDate();
+                double weight = rs.getFloat("weight");
+                boolean isChildFriendly = rs.getBoolean("is_child_friendly");
+                String breed = rs.getString("breed");
+                String species = rs.getString("species");
+                int animal_id = rs.getInt("animal_id");
+                Animal animal = new Dog(name, age, date, weight, isChildFriendly, breed, species, animal_id);
+                animals.add(animal);
+            } catch (SQLException e) {
+                throw new RuntimeException(e);
+            }
+        }
+        return animals;
+    }
+
+    public int getMaxId(ResultSet rs) {
+        Integer max = 0;
+        try {
+            rs.next();
+            max = rs.getInt("max");
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+        return max;
+
+    }
+
+
 
 }
