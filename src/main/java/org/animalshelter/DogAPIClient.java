@@ -8,6 +8,8 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.HashMap;
+
 import org.json.JSONArray;
 import org.json.JSONObject;
 
@@ -15,8 +17,8 @@ public class DogAPIClient {
     HttpClient http = HttpClient.newHttpClient();
     private static final String DEFAULT_IMAGE = "/org/animalshelter/Poteposten_icon_create_animal.png";
 
-    public ArrayList<String> getBreeds() {
-        ArrayList<String> breeds = new ArrayList<>();
+    public HashMap<String, Animal> getBreeds() {
+        HashMap<String, Animal> breedMap = new HashMap<>();
         HttpRequest request = HttpRequest.newBuilder()
                 .uri(URI.create("https://api.thedogapi.com/v1/breeds"))
                 .header("x-api-key", System.getenv("API_KEY"))
@@ -32,9 +34,12 @@ public class DogAPIClient {
         JSONArray items = new JSONArray(body);
         for(int i = 0; i < items.length(); i++) {
             JSONObject j = items.getJSONObject(i);
-            breeds.add(j.getString("name"));
+            String breed = j.getString("name");
+            String description = j.getString("description");
+            String imageUrl = j.getJSONObject("image").getString("url");
+            breedMap.put(breed, new Dog(breed, imageUrl, description));
         }
-        return breeds;
+        return breedMap;
     }
 
 

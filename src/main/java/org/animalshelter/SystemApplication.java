@@ -14,6 +14,7 @@ public class SystemApplication {
     private LoginFacade loginFacade;
     private BCryptPasswordEncoder encoder;
     private Session session;
+    private DogAPIClient dogApi;
 
     public void start(Stage stage) {
         createObjects();
@@ -33,9 +34,10 @@ public class SystemApplication {
         dbConnector = new DBConnector();
         dataParser = new DataParser();
         session = new Session();
+        dogApi = new DogAPIClient();
         dataManager = new DataManager(dbConnector,dataParser);
         encoder = new BCryptPasswordEncoder(5);
-        animalShelter = new AnimalShelter(dataManager.loadEmployees(), dataManager.loadAnimal(), dataManager.loadCages());
+        animalShelter = new AnimalShelter(dataManager.loadEmployees(), dataManager.loadAnimal(), dataManager.loadCages(), dogApi.getBreeds());
         loginFacade = new LoginFacade(animalShelter, encoder,session);
     }
 

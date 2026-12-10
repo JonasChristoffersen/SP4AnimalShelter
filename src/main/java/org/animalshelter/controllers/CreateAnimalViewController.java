@@ -1,5 +1,6 @@
 package org.animalshelter.controllers;
 
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.ChoiceBox;
@@ -13,7 +14,6 @@ import java.time.LocalDate;
 
 public class CreateAnimalViewController {
 
-    private DogAPIClient dogAPI = new DogAPIClient();
     private AnimalShelter model;
     private DataManager dataManager;
 
@@ -50,13 +50,19 @@ public class CreateAnimalViewController {
             System.err.println("Selected date: " + date);
         });
 
-        dogBreed.getItems().addAll(dogAPI.getBreeds());
-        dogBreed.getSelectionModel().selectedItemProperty().addListener(
-                (observable, oldValue, newValue) -> {
-                    String image = dogAPI.getImageUrl(newValue);
-                    profilePicture.setImage(new Image(image));
-                }
-        );
+        animalType.setOnAction(this::getBreeds);
+    }
+
+    private void getBreeds(ActionEvent event){
+        if (animalType.getValue().equals("Dog")){
+            dogBreed.getItems().addAll(model.getBreedMap().keySet());
+            dogBreed.getSelectionModel().selectedItemProperty().addListener(
+                    (observable, oldValue, newValue) -> {
+                        String image = model.getBreedMap().get(newValue).getImagePath();
+                        profilePicture.setImage(new Image(image));
+                    }
+            );
+        }
     }
 
     @FXML

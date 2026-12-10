@@ -12,14 +12,14 @@ public abstract class Animal {
     private String breed;
     private String species;
     private String imagePath;
+    private String description;
     private static int count = 1;
 
-    public Animal(String name, String breed, String imagePath) {
-        this.name = name;
+    public Animal(String breed, String imagePath, String description) {
         this.breed = breed;
         this.imagePath = imagePath;
-        this.animalID = count;
-        count++;
+        this.description = description;
+
     }
     public Animal(String name, String breed, int age, boolean isChildFriendly, double weight, LocalDate checkIn, String species, int animalID) {
         this.name = name;
@@ -31,6 +31,7 @@ public abstract class Animal {
         this.species = species;
         this.animalID = animalID;
     }
+
 
     public String getName() {
         return name;
