@@ -48,6 +48,11 @@ public abstract class Animal {
         return imagePath;
     }
 
+    @Override
+    public String toString() {
+        return getName();
+    }
+
 
     public String getSpecies() {
         return species;

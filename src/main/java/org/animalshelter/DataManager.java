@@ -15,7 +15,6 @@ public class DataManager {
         this.dataParser = dataParser;
     }
 
-
     public HashMap<String, Employee> loadEmployees() {
         ResultSet rs = dbConnector.loadEmployee();
         return dataParser.makeEmployeeMap(rs);
@@ -37,4 +36,8 @@ public class DataManager {
     }
 
 
+    public HashMap<Integer, Cage> loadCages() {
+        ResultSet rs = dbConnector.loadCage();
+        return dataParser.makeCageMap(rs);
+    }
 }

@@ -10,13 +10,13 @@ public class Cage {
     private Animal occupiedBy;
     private static int count = 1;
 
-    public Cage(String cageSize, String cageType) {
+
+    //cageHashMap.put(cageID, new Cage(cageID,cageSize,cageType,isAvailable));
+    public Cage(int cageID, String cageSize, String cageType, Boolean isAvailable) {
+        this.cageID = cageID;
         this.cageSize = cageSize;
         this.cageType = cageType;
-        cageID = count;
-        count++;
-        this.isAvailable = true;
-        this.occupiedBy = null;
+        this.isAvailable = isAvailable;
     }
 
     public int getCageID() {
@@ -41,5 +41,9 @@ public class Cage {
 
     public Animal getOccupiedBy() {
         return occupiedBy;
+    }
+
+    public void setOccupiedBy(Animal occupiedBy) {
+        this.occupiedBy = occupiedBy;
     }
 }

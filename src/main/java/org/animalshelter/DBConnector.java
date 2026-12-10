@@ -45,6 +45,7 @@ public class DBConnector {
             throw new RuntimeException(e);
         }
     }
+
     public ResultSet loadEmployee() {
         String sql = "SELECT name, username, password,employee_id FROM employees";
         ResultSet rs = null;
@@ -101,5 +102,20 @@ public class DBConnector {
         }
 
     }
-}
 
+    public ResultSet loadCage() {
+        String sql = "SELECT cageSize, cageType, cageID, isAvailable FROM cages";
+        ResultSet rs = null;
+        try {
+            statement.executeQuery(sql);
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+        try {
+            rs = statement.getResultSet();
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+        return rs;
+    }
+}

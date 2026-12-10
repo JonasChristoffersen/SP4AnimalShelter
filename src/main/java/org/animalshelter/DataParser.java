@@ -78,4 +78,26 @@ public class DataParser {
 
 
 
+    //cageSize, cageType, cageID, isAvailable, occupiedBy
+
+    public HashMap<Integer, Cage> makeCageMap(ResultSet rs) {
+        HashMap<Integer, Cage> cageHashMap = new HashMap<>();
+
+        while (true) {
+            try {
+                if (!rs.next()) break;
+
+                int cageID = rs.getInt("cageid");
+                String cageSize = rs.getString("cagesize");
+                String cageType = rs.getString("cagetype");
+                Boolean isAvailable = rs.getBoolean("isavailable");
+
+                cageHashMap.put(cageID, new Cage(cageID,cageSize,cageType,isAvailable));
+            } catch (SQLException e) {
+                throw new RuntimeException(e);
+            }
+        }
+        return cageHashMap;
+    }
+
 }
