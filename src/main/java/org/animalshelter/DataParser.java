@@ -40,9 +40,13 @@ public class DataParser {
     }
 
     public String[] cageToStringArrays(Cage cage) {
+        String occupiedBy = null;
+        if (cage.getOccupiedBy() != null) {
+            occupiedBy = String.valueOf(cage.getOccupiedBy().getAnimalID());
+        }
         return new String[]{String.valueOf(cage.getCageID()),
                 String.valueOf(cage.getIsAvailable()),
-                String.valueOf(cage.getOccupiedBy().getAnimalID())};
+                occupiedBy};
     }
 
     public ArrayList<Animal> RsToAnimal(ResultSet rs) {
