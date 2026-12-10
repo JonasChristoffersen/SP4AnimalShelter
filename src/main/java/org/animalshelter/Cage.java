@@ -24,7 +24,7 @@ public class Cage {
     }
 
     public void toggleAvailable() {
-        isAvailable = !isAvailable;
+        isAvailable = occupiedBy == null;
     }
 
     public String getCageSize() {
@@ -45,5 +45,6 @@ public class Cage {
 
     public void setOccupiedBy(Animal occupiedBy) {
         this.occupiedBy = occupiedBy;
+        toggleAvailable();
     }
 }

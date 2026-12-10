@@ -50,7 +50,7 @@ public abstract class Animal {
 
     @Override
     public String toString() {
-        return getName();
+        return name + " (" +animalID + ")";
     }
 
 

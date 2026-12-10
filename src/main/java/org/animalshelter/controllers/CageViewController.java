@@ -26,6 +26,8 @@ public class CageViewController {
     private TableColumn<Cage, Void> assignAnimalColumn;
     @FXML
     private TableColumn<Cage, Animal> occupiedByColumn;
+    @FXML
+    private TableColumn<Cage, Void> emptyCageColumn;
 
     public void initialize() {
         idColumn.setCellValueFactory(new PropertyValueFactory<>("cageID"));
@@ -35,17 +37,22 @@ public class CageViewController {
         occupiedByColumn.setCellValueFactory(new PropertyValueFactory<>("occupiedBy"));
 
         assignAnimalColumn.setCellFactory(column -> new TableCell<Cage, Void>() {
-            private final ChoiceBox<Animal> dropDownAnimal = new ChoiceBox<>(); {
-                dropDownAnimal.setMinWidth(125);
+            private final ChoiceBox<Animal> dropDownAnimal = new ChoiceBox<>();
+
+            {
+                dropDownAnimal.setMinWidth(100);
                 assignAnimalColumn.setText("Assign animal");
-                dropDownAnimal.setItems(model.getAnimals());
+                dropDownAnimal.setItems(model.getAvailableAnimals());
                 dropDownAnimal.getSelectionModel().selectedItemProperty().addListener(
-                    (observable, oldValue, newValue) -> {
-                        Cage cage = getTableView().getItems().get(getIndex());
-                        cage.toggleAvailable();
-                        cage.setOccupiedBy(newValue);
-                        getTableView().refresh();
-                    }
+                        (observable, oldValue, newValue) -> {
+                            Cage cage = getTableView().getItems().get(getIndex());
+                            if (cage.getOccupiedBy() != null) {
+                                model.getAvailableAnimals().add(cage.getOccupiedBy());
+                            }
+                            cage.setOccupiedBy(newValue);
+                            model.getAvailableAnimals().remove(newValue);
+                            getTableView().refresh();
+                        }
                 );
             }
 
@@ -61,6 +68,31 @@ public class CageViewController {
         });
         assignAnimalColumn.setSortable(false);
         occupiedByColumn.setSortable(false);
+
+        emptyCageColumn.setCellFactory(column -> new TableCell<Cage, Void>() {
+            private final Button button = new Button("Remove");
+
+            {
+                button.setOnAction(event -> {
+                    Cage cage = getTableView().getItems().get(getIndex());
+                    model.getAvailableAnimals().add(cage.getOccupiedBy());
+                    cage.setOccupiedBy(null);
+                    getTableView().refresh();
+                });
+            }
+
+            @Override
+            protected void updateItem(Void item, boolean empty) {
+                super.updateItem(item, empty);
+
+                if (empty) {
+                    setGraphic(null);
+                } else {
+                    setGraphic(button);
+                }
+            }
+        });
+        emptyCageColumn.setSortable(false);
     }
 
     public void setOccupiedByText(Cage cage, Animal animal) {

@@ -13,12 +13,14 @@ public class AnimalShelter {
     private HashMap<Integer, Cage> cageHashMap;
     private ObservableList<Animal> animals;
     private ObservableList<Cage> cages;
+    private ObservableList<Animal> availableAnimals;
 
     public AnimalShelter(HashMap<String, Employee> employeeHashMap, ArrayList<Animal> animals, HashMap<Integer, Cage> cageHashMap) {
         this.animals = FXCollections.observableArrayList();
         this.employeeHashMap = employeeHashMap;
         this.animals.addAll(animals);
         this.cageHashMap = cageHashMap;
+        this.availableAnimals = findAvailableAnimals();
     }
 
     public ObservableList<Animal> getAnimals() {
@@ -35,6 +37,23 @@ public class AnimalShelter {
 
     public Map<Integer, Cage> getCageHashMap() {
         return cageHashMap;
+    }
+
+
+    public ObservableList<Animal> findAvailableAnimals() {
+        availableAnimals = FXCollections.observableArrayList(animals);
+        for (Animal animal : animals) {
+            for (Cage cage : cageHashMap.values()) {
+                if (cage.getOccupiedBy() == animal) {
+                    availableAnimals.remove(animal);
+                }
+            }
+        }
+        return availableAnimals;
+    }
+
+    public ObservableList<Animal> getAvailableAnimals() {
+        return availableAnimals;
     }
 
 
