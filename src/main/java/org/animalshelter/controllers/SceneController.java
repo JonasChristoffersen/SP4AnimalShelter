@@ -71,6 +71,7 @@ public class SceneController {
         FXMLLoader loader = loadView("/org/animalshelter/cage-list.fxml");
         CageViewController controller = loader.getController();
         controller.setModel(animalShelter);
+        controller.setDataManager(dataManager);
         controller.loadData();
         borderPane.setCenter(loader.getRoot());
     }

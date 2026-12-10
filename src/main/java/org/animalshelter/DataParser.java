@@ -1,7 +1,5 @@
 package org.animalshelter;
 
-import javafx.collections.ObservableList;
-
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.time.LocalDate;
@@ -39,6 +37,12 @@ public class DataParser {
                 String.valueOf(animal.getAge()),
                 String.valueOf(animal.getWeight()),
                 String.valueOf(animal.getIsChildFriendly())};
+    }
+
+    public String[] cageToStringArrays(Cage cage) {
+        return new String[]{String.valueOf(cage.getCageID()),
+                String.valueOf(cage.getIsAvailable()),
+                String.valueOf(cage.getOccupiedBy().getAnimalID())};
     }
 
     public ArrayList<Animal> RsToAnimal(ResultSet rs) {
@@ -80,7 +84,7 @@ public class DataParser {
 
     //cageSize, cageType, cageID, isAvailable, occupiedBy
 
-    public HashMap<Integer, Cage> makeCageMap(ResultSet rs) {
+    public HashMap<Integer, Cage> makeCageMap(ResultSet rs, ArrayList<Animal> animals) {
         HashMap<Integer, Cage> cageHashMap = new HashMap<>();
 
         while (true) {
@@ -91,8 +95,18 @@ public class DataParser {
                 String cageSize = rs.getString("cagesize");
                 String cageType = rs.getString("cagetype");
                 Boolean isAvailable = rs.getBoolean("isavailable");
+                Integer animalID = rs.getInt("occupied_by");
+                Animal occupiedBy = null;
 
-                cageHashMap.put(cageID, new Cage(cageID,cageSize,cageType,isAvailable));
+                if (!isAvailable) {
+                    for (Animal animal : animals) {
+                        if (animal.getAnimalID() == animalID) {
+                            occupiedBy = animal;
+                        }
+                    }
+                }
+
+                cageHashMap.put(cageID, new Cage(cageID,cageSize,cageType,isAvailable, occupiedBy));
             } catch (SQLException e) {
                 throw new RuntimeException(e);
             }

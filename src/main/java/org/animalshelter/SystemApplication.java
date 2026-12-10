@@ -6,6 +6,9 @@ import org.animalshelter.controllers.SceneController;
 import org.animalshelter.controllers.Session;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+
 public class SystemApplication {
     private DBConnector dbConnector;
     private DataParser dataParser;
@@ -35,7 +38,9 @@ public class SystemApplication {
         session = new Session();
         dataManager = new DataManager(dbConnector,dataParser);
         encoder = new BCryptPasswordEncoder(5);
-        animalShelter = new AnimalShelter(dataManager.loadEmployees(), dataManager.loadAnimal(), dataManager.loadCages());
+        ArrayList<Animal> animals = dataManager.loadAnimal();
+        HashMap<Integer, Cage> cageHashMap = dataManager.loadCages(animals);
+        animalShelter = new AnimalShelter(dataManager.loadEmployees(), animals, cageHashMap);
         loginFacade = new LoginFacade(animalShelter, encoder,session);
     }
 

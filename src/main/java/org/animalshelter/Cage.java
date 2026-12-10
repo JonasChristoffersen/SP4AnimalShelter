@@ -1,22 +1,20 @@
 package org.animalshelter;
 
-import java.time.LocalDateTime;
-
 public class Cage {
     private String cageSize;
     private String cageType;
-    private int cageID = 0;
+    private int cageID;
     private boolean isAvailable;
     private Animal occupiedBy;
-    private static int count = 1;
 
 
     //cageHashMap.put(cageID, new Cage(cageID,cageSize,cageType,isAvailable));
-    public Cage(int cageID, String cageSize, String cageType, Boolean isAvailable) {
+    public Cage(int cageID, String cageSize, String cageType, Boolean isAvailable, Animal occupiedBy) {
         this.cageID = cageID;
         this.cageSize = cageSize;
         this.cageType = cageType;
         this.isAvailable = isAvailable;
+        this.occupiedBy = occupiedBy;
     }
 
     public int getCageID() {
@@ -35,7 +33,7 @@ public class Cage {
         return cageType;
     }
 
-    public boolean isAvailable() {
+    public boolean getIsAvailable() {
         return isAvailable;
     }
 

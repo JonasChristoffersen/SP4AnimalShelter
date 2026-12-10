@@ -104,7 +104,7 @@ public class DBConnector {
     }
 
     public ResultSet loadCage() {
-        String sql = "SELECT cageSize, cageType, cageID, isAvailable FROM cages";
+        String sql = "SELECT cageSize, cageType, cageID, isAvailable, occupied_by FROM cages";
         ResultSet rs = null;
         try {
             statement.executeQuery(sql);
@@ -117,5 +117,20 @@ public class DBConnector {
             throw new RuntimeException(e);
         }
         return rs;
+    }
+
+    public void updateCage(String[] cageData) {
+        String sql = "UPDATE cages "
+                + "SET isavailable = " + Boolean.parseBoolean(cageData[1]) + ", "
+                + "occupied_by = " + Integer.parseInt(cageData[2])
+                + " WHERE cageid = " + Integer.parseInt(cageData[0]) + ";";
+
+        try {
+            statement.executeUpdate(sql);
+
+        } catch (SQLException e) {
+            System.out.println(e.getMessage());
+        }
+
     }
 }

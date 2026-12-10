@@ -36,8 +36,13 @@ public class DataManager {
     }
 
 
-    public HashMap<Integer, Cage> loadCages() {
+    public HashMap<Integer, Cage> loadCages(ArrayList<Animal> animals) {
         ResultSet rs = dbConnector.loadCage();
-        return dataParser.makeCageMap(rs);
+        return dataParser.makeCageMap(rs, animals);
+    }
+
+    public void updateCage(Cage cage) {
+        String[] cageData = dataParser.cageToStringArrays(cage);
+        dbConnector.updateCage(cageData);
     }
 }

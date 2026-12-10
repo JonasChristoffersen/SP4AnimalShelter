@@ -8,9 +8,11 @@ import javafx.scene.control.cell.PropertyValueFactory;
 import org.animalshelter.Animal;
 import org.animalshelter.AnimalShelter;
 import org.animalshelter.Cage;
+import org.animalshelter.DataManager;
 
 public class CageViewController {
     AnimalShelter model;
+    DataManager dataManager;
 
     @FXML
     private TableView<Cage> cageTable;
@@ -33,7 +35,7 @@ public class CageViewController {
         idColumn.setCellValueFactory(new PropertyValueFactory<>("cageID"));
         typeColumn.setCellValueFactory(new PropertyValueFactory<>("cageType"));
         sizeColumn.setCellValueFactory(new PropertyValueFactory<>("cageSize"));
-        isAvailableColumn.setCellValueFactory(new PropertyValueFactory<>("available"));
+        isAvailableColumn.setCellValueFactory(new PropertyValueFactory<>("isAvailable"));
         occupiedByColumn.setCellValueFactory(new PropertyValueFactory<>("occupiedBy"));
 
         assignAnimalColumn.setCellFactory(column -> new TableCell<Cage, Void>() {
@@ -50,6 +52,7 @@ public class CageViewController {
                                 model.getAvailableAnimals().add(cage.getOccupiedBy());
                             }
                             cage.setOccupiedBy(newValue);
+                            dataManager.updateCage(cage);
                             model.getAvailableAnimals().remove(newValue);
                             getTableView().refresh();
                         }
@@ -77,6 +80,7 @@ public class CageViewController {
                     Cage cage = getTableView().getItems().get(getIndex());
                     model.getAvailableAnimals().add(cage.getOccupiedBy());
                     cage.setOccupiedBy(null);
+                    dataManager.updateCage(cage);
                     getTableView().refresh();
                 });
             }
@@ -106,5 +110,9 @@ public class CageViewController {
 
     public void setModel(AnimalShelter model) {
         this.model = model;
+    }
+
+    public void setDataManager(DataManager dataManager) {
+        this.dataManager = dataManager;
     }
 }
