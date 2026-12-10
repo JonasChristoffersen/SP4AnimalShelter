@@ -4,7 +4,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import org.animalshelter.Employee;
 
-public class EmployeeViewController {
+public class EmployeeProfileViewController {
 
     public void setEmployee(Employee employee) {
         nameText.setText(employee.getName());
@@ -48,4 +48,9 @@ public class EmployeeViewController {
 
     @FXML
     private Label salaryText;
+
+    @FXML
+    private void seeEmployeeList() {
+        SceneController.showEmployeeList();
+    }
 }
