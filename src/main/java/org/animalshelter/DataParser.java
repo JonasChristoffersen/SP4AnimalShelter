@@ -59,7 +59,8 @@ public class DataParser {
                 String breed = rs.getString("breed");
                 String species = rs.getString("species");
                 int animal_id = rs.getInt("animal_id");
-                Animal animal = new Dog(name, age, date, weight, isChildFriendly, breed, species, animal_id);
+                String imagePath = rs.getString("imagepath");
+                Animal animal = new Dog(name, age, date, weight, isChildFriendly, breed, species, animal_id, imagePath);
                 animals.add(animal);
             } catch (SQLException e) {
                 throw new RuntimeException(e);
