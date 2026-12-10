@@ -40,7 +40,7 @@ public class DataParser {
     }
 
     public String[] cageToStringArrays(Cage cage) {
-        String occupiedBy = "-1";
+        String occupiedBy = null;
         if (cage.getOccupiedBy() != null) {
             occupiedBy = String.valueOf(cage.getOccupiedBy().getAnimalID());
         }
