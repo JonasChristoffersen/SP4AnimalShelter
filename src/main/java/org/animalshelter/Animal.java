@@ -75,6 +75,8 @@ public abstract class Animal {
         return isChildFriendly;
     }
 
-
+    public String getDescription() {
+        return description;
+    }
 }
 

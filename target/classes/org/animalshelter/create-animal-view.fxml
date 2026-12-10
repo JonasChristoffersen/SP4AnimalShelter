@@ -10,7 +10,7 @@
    <children>
       <BorderPane prefHeight="200.0" prefWidth="200.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <top>
-            <HBox prefHeight="100.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+            <HBox prefHeight="100.0" prefWidth="800.0" BorderPane.alignment="CENTER">
                <children>
                   <Label alignment="CENTER" contentDisplay="CENTER" text="Create new animal">
                      <HBox.margin>
@@ -26,7 +26,7 @@
          <left>
             <ImageView fx:id="profilePicture" fitHeight="220.0" fitWidth="222.0" pickOnBounds="true" preserveRatio="true" BorderPane.alignment="CENTER">
                <BorderPane.margin>
-                  <Insets bottom="300.0" left="50.0" right="50.0" top="30.0" />
+                  <Insets bottom="300.0" left="80.0" right="50.0" />
                </BorderPane.margin>
                <image>
                   <Image url="@Poteposten_icon_create_animal.png" />
@@ -35,7 +35,7 @@
          </left>
       </BorderPane>
       <Separator layoutX="408.0" layoutY="273.0" orientation="VERTICAL" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" />
-      <Label layoutX="68.0" layoutY="388.0" text="Animal profile picture" />
+      <Label layoutX="35.0" layoutY="366.0" text="Description:" />
       <VBox layoutX="399.0" layoutY="1.0" prefHeight="520.0" prefWidth="404.0" AnchorPane.bottomAnchor="-1.0" AnchorPane.leftAnchor="399.0" AnchorPane.rightAnchor="-3.0" AnchorPane.topAnchor="1.0">
          <children>
             <HBox prefHeight="75.0" prefWidth="404.0">
@@ -151,8 +151,7 @@
                </children>
             </HBox>
          </children></VBox>
-      <Label layoutX="68.0" layoutY="434.0" text="ID: " />
-      <Label layoutX="97.0" layoutY="434.0" text="XX" />
+      <Label fx:id="descriptionText" layoutX="35.0" layoutY="383.0" prefHeight="126.0" prefWidth="353.0" wrapText="true" />
       <Button fx:id="saveAnimal" layoutX="265.0" layoutY="51.0" mnemonicParsing="false" onAction="#saveButtonClick" text="Save animal" />
    </children>
 </AnchorPane>

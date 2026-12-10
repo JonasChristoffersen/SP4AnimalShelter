@@ -2,15 +2,15 @@ package org.animalshelter.controllers;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
-import javafx.scene.control.ChoiceBox;
-import javafx.scene.control.DatePicker;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import org.animalshelter.*;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
 
 public class CreateAnimalViewController {
 
@@ -38,6 +38,8 @@ public class CreateAnimalViewController {
     private ImageView profilePicture;
     @FXML
     private Button saveAnimal;
+    @FXML
+    private Label descriptionText;
 
     @FXML
     public void initialize() {
@@ -55,11 +57,15 @@ public class CreateAnimalViewController {
 
     private void getBreeds(ActionEvent event){
         if (animalType.getValue().equals("Dog")){
-            dogBreed.getItems().addAll(model.getBreedMap().keySet());
+            ArrayList<String> list = new ArrayList<>(model.getBreedMap().keySet());
+            Collections.sort(list);
+            dogBreed.getItems().addAll(list);
             dogBreed.getSelectionModel().selectedItemProperty().addListener(
                     (observable, oldValue, newValue) -> {
                         String image = model.getBreedMap().get(newValue).getImagePath();
                         profilePicture.setImage(new Image(image));
+                        String description = model.getBreedMap().get(newValue).getDescription();
+                        descriptionText.setText(description);
                     }
             );
         }
