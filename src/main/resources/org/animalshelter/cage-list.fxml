@@ -13,6 +13,7 @@
                 <TableColumn fx:id="sizeColumn" prefWidth="125.0" text="Size" />
                 <TableColumn fx:id="isAvailableColumn" prefWidth="125.0" text="isAvailable" />
                 <TableColumn fx:id="assignAnimalColumn" prefWidth="125.0" text="assignAnimal" />
+                <TableColumn fx:id="emptyCageColumn" prefWidth="50.0" text="emptyCage" />
                 <TableColumn fx:id="occupiedByColumn" prefWidth="224.0" text="occupiedBy" />
             </columns>
         </TableView>
