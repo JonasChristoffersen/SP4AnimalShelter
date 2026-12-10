@@ -1,0 +1,122 @@
+package org.animalshelter;
+
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.HashMap;
+
+public class DataParser {
+    public HashMap<String, Employee> makeEmployeeMap(ResultSet rs) {
+        HashMap<String, Employee> employeeMap = new HashMap<>();
+
+        while (true) {
+            try {
+                if (!rs.next()) break;
+
+                String username = rs.getString("username");
+                String name = rs.getString("name");
+                String password = rs.getString("password");
+                int employeeID = rs.getInt("employee_id");
+
+                employeeMap.put(username, new Employee(name,employeeID,username,password));
+            } catch (SQLException e) {
+                throw new RuntimeException(e);
+            }
+        }
+        return employeeMap;
+    }
+
+    public String[] animalToStringArrays(Animal animal) {
+        return new String[]{animal.getName(),
+                animal.getBreed(),
+                animal.getImagePath(),
+                animal.getSpecies(),
+                String.valueOf(animal.getAnimalID()),
+                String.valueOf(animal.getCheckIn()),
+                String.valueOf(animal.getAge()),
+                String.valueOf(animal.getWeight()),
+                String.valueOf(animal.getIsChildFriendly())};
+    }
+
+    public String[] cageToStringArrays(Cage cage) {
+        String occupiedBy = null;
+        if (cage.getOccupiedBy() != null) {
+            occupiedBy = String.valueOf(cage.getOccupiedBy().getAnimalID());
+        }
+        return new String[]{String.valueOf(cage.getCageID()),
+                String.valueOf(cage.getIsAvailable()),
+                occupiedBy};
+    }
+
+    public ArrayList<Animal> RsToAnimal(ResultSet rs) {
+        ArrayList<Animal> animals = new ArrayList<>();
+        while (true) {
+            try {
+                if (!rs.next()) break;
+
+                String name = rs.getString("name");
+                int age = rs.getInt("age");
+                LocalDate date = rs.getDate("check_in_date").toLocalDate();
+                double weight = rs.getFloat("weight");
+                boolean isChildFriendly = rs.getBoolean("is_child_friendly");
+                String breed = rs.getString("breed");
+                String species = rs.getString("species");
+                int animal_id = rs.getInt("animal_id");
+                String imagePath = rs.getString("imagepath");
+                Animal animal = new Dog(name, age, date, weight, isChildFriendly, breed, species, animal_id, imagePath);
+                animals.add(animal);
+            } catch (SQLException e) {
+                throw new RuntimeException(e);
+            }
+        }
+        return animals;
+    }
+
+    public int getMaxId(ResultSet rs) {
+        Integer max = 0;
+        try {
+            rs.next();
+            max = rs.getInt("max");
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+        return max;
+
+    }
+
+
+
+    //cageSize, cageType, cageID, isAvailable, occupiedBy
+
+    public HashMap<Integer, Cage> makeCageMap(ResultSet rs, ArrayList<Animal> animals) {
+        HashMap<Integer, Cage> cageHashMap = new HashMap<>();
+
+        while (true) {
+            try {
+                if (!rs.next()) break;
+
+                int cageID = rs.getInt("cageid");
+                String cageSize = rs.getString("cagesize");
+                String cageType = rs.getString("cagetype");
+                Boolean isAvailable = rs.getBoolean("isavailable");
+                Integer animalID = rs.getInt("occupied_by");
+                Animal occupiedBy = null;
+
+                if (!isAvailable) {
+                    for (Animal animal : animals) {
+                        if (animal.getAnimalID() == animalID) {
+                            occupiedBy = animal;
+                        }
+                    }
+                }
+
+                cageHashMap.put(cageID, new Cage(cageID,cageSize,cageType,isAvailable, occupiedBy));
+            } catch (SQLException e) {
+                throw new RuntimeException(e);
+            }
+        }
+        return cageHashMap;
+    }
+
+}

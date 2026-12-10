@@ -1,0 +1,85 @@
+@startuml
+
+class Main {
+}
+
+Main *-- AnimalShelter
+Main *-- DataParser
+Main *-- DBConnector
+Main *-- LoginFacade
+Main ..> SceneController: uses
+
+
+abstract class  Animal {
+}
+
+Animal <|-- Dog
+
+class AnimalShelter {
+}
+AnimalShelter *-- DataParser
+AnimalShelter *-- Animal
+AnimalShelter *-- Cage
+AnimalShelter *-- Employee
+
+
+class Cage {
+}
+
+Cage *-- Animal
+
+class DataParser {
+}
+DataParser *-- DBConnector
+
+class DBConnector {
+}
+
+class Dog {
+}
+
+class DogAPIClient {
+}
+
+
+class Employee {
+}
+
+class AnimalViewController {
+}
+
+class CageViewController {
+}
+
+class CreateAnimalViewController {
+}
+
+class EmployeeViewController {
+}
+
+class LoginFacade {
+}
+
+class LoginViewController {
+}
+
+class MainViewController {
+}
+
+class SceneController {
+}
+
+SceneController *-- LoginViewController
+SceneController *-- MainViewController
+SceneController *-- AnimalViewController
+SceneController *-- CageViewController
+SceneController *-- CreateAnimalViewController
+SceneController *-- EmployeeViewController
+SceneController *-- Session
+
+class Session {
+}
+
+
+
+@enduml

@@ -1,4 +1,4 @@
-module org.example.sp4javafx {
+module org.animalshelter {
     requires javafx.controls;
     requires javafx.fxml;
     requires javafx.web;
@@ -8,7 +8,13 @@ module org.example.sp4javafx {
     requires net.synedra.validatorfx;
     requires org.kordamp.ikonli.javafx;
     requires eu.hansolo.tilesfx;
+    requires java.net.http;
+    requires org.json;
+    requires java.sql;
+    requires spring.security.crypto;
 
-    opens org.example.sp4javafx to javafx.fxml;
-    exports org.example.sp4javafx;
+    opens org.animalshelter to javafx.fxml;
+    exports org.animalshelter;
+    exports org.animalshelter.controllers;
+    opens org.animalshelter.controllers to javafx.fxml;
 }
