@@ -21,7 +21,7 @@ public abstract class Animal {
         this.description = description;
 
     }
-    public Animal(String name, String breed, int age, boolean isChildFriendly, double weight, LocalDate checkIn, String species, int animalID) {
+    public Animal(String name, String breed, int age, boolean isChildFriendly, double weight, LocalDate checkIn, String species, int animalID, String imagePath) {
         this.name = name;
         this.breed = breed;
         this.age = age;
@@ -30,6 +30,7 @@ public abstract class Animal {
         this.checkIn = checkIn;
         this.species = species;
         this.animalID = animalID;
+        this.imagePath = imagePath;
     }
 
 
