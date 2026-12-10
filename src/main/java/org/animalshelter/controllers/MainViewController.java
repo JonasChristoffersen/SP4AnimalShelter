@@ -1,6 +1,7 @@
 package org.animalshelter.controllers;
 
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.BorderPane;
 import org.animalshelter.AnimalShelter;
@@ -38,6 +39,12 @@ public class MainViewController {
     @FXML
     public void seeCreateAnimal() {
         SceneController.showCreateAnimal();
+    }
+
+    @FXML
+    public void handleLogout() {
+        session.setCurrentUser(null);
+        SceneController.showLoginScreen();
     }
 
 /*
