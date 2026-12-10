@@ -39,12 +39,12 @@ public class AnimalViewController {
             protected void updateItem(String path, boolean empty) {
                 super.updateItem(path, empty);
 
-                if (empty || path == null) {
+                if (empty || path.equals("null")) {
                     setGraphic(null);
                 } else {
                     try {
                         ImageView imageView = new ImageView(
-                                new Image(getClass().getResourceAsStream(path)));
+                                new Image(path));
                         imageView.setFitWidth(40);
                         imageView.setFitHeight(40);
                         imageView.setPreserveRatio(true);
