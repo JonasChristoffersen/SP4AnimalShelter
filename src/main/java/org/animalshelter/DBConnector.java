@@ -120,9 +120,14 @@ public class DBConnector {
     }
 
     public void updateCage(String[] cageData) {
+        Integer occupiedBy = null;
+        if (cageData[2] != null) {
+            occupiedBy = Integer.parseInt(cageData[2]);
+        }
+
         String sql = "UPDATE cages "
                 + "SET isavailable = " + Boolean.parseBoolean(cageData[1]) + ", "
-                + "occupied_by = " + Integer.parseInt(cageData[2])
+                + "occupied_by = " + occupiedBy
                 + " WHERE cageid = " + Integer.parseInt(cageData[0]) + ";";
 
         try {
