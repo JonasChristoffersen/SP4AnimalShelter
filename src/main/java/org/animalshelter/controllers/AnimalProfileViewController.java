@@ -2,6 +2,8 @@ package org.animalshelter.controllers;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import org.animalshelter.Animal;
 
 
@@ -22,6 +24,8 @@ public class AnimalProfileViewController {
     private Label checkInDateText;
     @FXML
     private Label idText;
+    @FXML
+    private ImageView profilePicture;
 
     public void setAnimal(Animal animal) {
        nameText.setText(animal.getName());
@@ -32,6 +36,8 @@ public class AnimalProfileViewController {
        isChildFriendlyText.setText(String.valueOf(animal.getIsChildFriendly()));
        checkInDateText.setText(String.valueOf(animal.getCheckIn()));
        idText.setText(String.valueOf(animal.getAnimalID()));
+       profilePicture.setImage(new Image(animal.getImagePath()));
+
     }
 
 
