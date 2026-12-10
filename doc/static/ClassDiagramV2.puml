@@ -1,0 +1,159 @@
+@startuml
+
+class Main {
+    + {static} void main(String[] args)
+    + void start(Stage stage)
+    - SystemApplication systemApplication
+}
+
+Main *-- SystemApplication
+
+class SystemApplication {
+    - DBConnector dbConnector
+    - DataParser dataParser
+    - DataManager dataManager
+    - AnimalShelter animalShelter
+    - LoginFacade loginFacade
+    - BCryptPasswordEncoder encoder
+    - Session session
+    + void start(Stage stage)
+    + void initializeSceneController(Stage stage)
+    + void createObjects()
+}
+
+
+SystemApplication *-- AnimalShelter
+SystemApplication *-- DataManager
+SystemApplication *-- DogAPIClient
+SystemApplication ..> SceneController: uses
+
+
+
+abstract class  Animal {
+}
+
+Animal <|-- Dog
+
+class AnimalShelter {
+}
+AnimalShelter *-- Animal
+AnimalShelter *-- Cage
+AnimalShelter *-- Employee
+
+
+class Cage {
+}
+
+Cage *-- Animal
+
+class DataManager {
+    - DBConnector dbConnector
+    - DataParser dataParser
+    + DataManager(DBConnector dbConnector, DataParser dataParser)
+    + HashMap<String, Employee> loadEmployees()
+}
+
+DataManager *-- DataParser
+DataManager *-- DBConnector
+
+class DataParser {
+    + HashMap<String, Employee> makeEmployeeMap(ResultSet rs)
+}
+
+
+class DBConnector {
+    + DBConnector()
+    + Connection makeConnection()
+    + Statement makeStatement()
+    + void executeStatement(String url)
+}
+
+class Dog {
+}
+
+class DogAPIClient {
+    - {static} String DEFAULT_IMAGE
+    + ArrayList<String> getBreeds()
+    + String getImageUrl(String breed)
+}
+
+
+class Employee {
+}
+
+class AnimalViewController {
+    - TableView<Animal> animalTable
+    - TableColumn<Animal, String>
+    - TableColumn<Animal, String>
+    - TableColumn<Animal, Integer>
+    - TableColumn<Animal, String>
+    - TableColumn<Animal, Void>
+    + void initialize()
+    + void loadData()
+    + void setModel(AnimalShelter model)
+}
+
+class CageViewController {
+    - TableView<Cage> cageTable
+    - TableColumn<Cage, Integer>
+    - TableColumn<Cage, String>
+    - TableColumn<Cage, String>
+    - TableColumn<Cage, Boolean>
+    - TableColumn<Cage, Void>
+    - TableColumn<Cage, Animal>
+    + void initialize()
+    + void loadData()
+    + void setModel(AnimalShelter model)
+
+}
+
+class CreateAnimalViewController {
+}
+
+class EmployeeViewController {
+}
+
+class LoginFacade {
+}
+
+class LoginViewController {
+}
+
+class MainViewController {
+}
+
+class SceneController {
+    - {static} BorderPane borderPane
+    - {static} Stage stage
+    - {static} AnimalShelter animalShelter
+    - {static} LoginFacade loginFacade
+    - {static} Session session
+    + {static} FXMLLoader loadView(String path)
+    + {static} void showLoginScreen()
+    + {static} void showMainView()
+    + {static} void showAnimalList()
+    + {static} void showCageList()
+    + {static} void showEmployeeProfile()
+    + {static} void showCreateAnimal()
+    + {static} void setStage(Stage s)
+    + {static} void setBorderPane(BorderPane b)
+    + {static} void setAnimalShelter(AnimalShelter a)
+    + {static} void setLoginFacade(LoginFacade l)
+    + {static} void setSession(Session s)
+}
+
+SceneController *-- LoginViewController
+SceneController *-- MainViewController
+SceneController *-- AnimalViewController
+SceneController *-- CageViewController
+SceneController *-- CreateAnimalViewController
+SceneController *-- EmployeeViewController
+SceneController *-- Session
+SceneController *-- LoginFacade
+
+class Session {
+}
+
+
+
+@enduml

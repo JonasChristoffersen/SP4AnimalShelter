@@ -7,6 +7,7 @@ import javafx.stage.Stage;
 import org.animalshelter.Animal;
 import org.animalshelter.AnimalShelter;
 import org.animalshelter.DataManager;
+import org.animalshelter.Employee;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;
@@ -74,10 +75,10 @@ public class SceneController {
         borderPane.setCenter(loader.getRoot());
     }
 
-    public static void showEmployeeProfile() {
+    public static void showEmployeeProfile(Employee employee) {
         FXMLLoader loader = loadView("/org/animalshelter/employee-profile.fxml");
-        EmployeeViewController controller = loader.getController();
-        controller.setEmployee(session.getCurrentEmployee());
+        EmployeeProfileViewController controller = loader.getController();
+        controller.setEmployee(employee);
         borderPane.setCenter(loader.getRoot());
     }
 
@@ -95,6 +96,14 @@ public class SceneController {
         CreateAnimalViewController controller = loader.getController();
         controller.setModel(animalShelter);
         controller.setDataManager(dataManager);
+        borderPane.setCenter(loader.getRoot());
+    }
+
+    public static void showEmployeeList() {
+        FXMLLoader loader = loadView("/org/animalshelter/employee-list.fxml");
+        EmployeeListViewController controller = loader.getController();
+        controller.setModel(animalShelter);
+        controller.loadData();
         borderPane.setCenter(loader.getRoot());
     }
 
