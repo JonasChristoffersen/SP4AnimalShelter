@@ -14,7 +14,7 @@ public class AnimalShelter {
     private ObservableList<Animal> animals;
     private ObservableList<Cage> cages;
 
-    public AnimalShelter(HashMap<String, Employee> employeeHashMap, ArrayList<Animal> animals, HashMap<Integer, Cage> cageHashMap){
+    public AnimalShelter(HashMap<String, Employee> employeeHashMap, ArrayList<Animal> animals, HashMap<Integer, Cage> cageHashMap) {
         this.animals = FXCollections.observableArrayList();
         this.employeeHashMap = employeeHashMap;
         this.animals.addAll(animals);
