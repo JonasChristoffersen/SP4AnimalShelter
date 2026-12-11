@@ -57,7 +57,7 @@ public class AnimalListController {
         });
 
         profileButtonColumn.setCellFactory(column -> new TableCell<Animal, Void>() {
-            private final Button button = new Button("Profile");
+            private final Button button = new Button("View");
             {
                 button.setOnAction(event -> {
                     Animal animal = getTableView().getItems().get(getIndex());

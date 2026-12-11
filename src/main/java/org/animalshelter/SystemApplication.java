@@ -19,6 +19,7 @@ public class SystemApplication {
 
     public void start(Stage stage) {
         createObjects();
+        setMinSize(stage);
         initializeSceneController(stage);
         ViewController.showLoginScreen();
     }
@@ -42,5 +43,10 @@ public class SystemApplication {
         HashMap<Integer, Cage> cageHashMap = dataManager.loadCageMap(animals);
         animalShelter = new AnimalShelter(dataManager.loadEmployeeMap(), animals, cageHashMap, dogApi.getBreedMap());
         loginFacade = new LoginFacade(animalShelter, encoder,session);
+    }
+
+    private void setMinSize(Stage stage) {
+        stage.setMinHeight(600);
+        stage.setMinWidth(1000);
     }
 }
