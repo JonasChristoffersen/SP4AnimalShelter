@@ -15,6 +15,7 @@ public class CreateAnimalController {
 
     private AnimalShelter model;
     private DataManager dataManager;
+    private Cage cageSelected;
 
     @FXML
     private ChoiceBox<String> animalType;
@@ -36,6 +37,8 @@ public class CreateAnimalController {
     private ImageView profilePicture;
     @FXML
     private Label descriptionText;
+    @FXML
+    ChoiceBox<Cage> cageChoiceBox;
 
     @FXML
     public void initialize() {
@@ -49,6 +52,19 @@ public class CreateAnimalController {
         });
 
         animalType.setOnAction(this::getBreeds);
+        dogBreed.setOnAction(this::setCages);
+    }
+
+    private void setCages(ActionEvent event) {
+        for (Cage c : model.getCageHashMap().values()) {
+            if(c.getIsAvailable()) {
+                cageChoiceBox.getItems().add(c);
+            }
+            cageChoiceBox.getSelectionModel().selectedItemProperty().addListener(
+                    (observable, oldValue, newValue) -> {
+                        cageSelected = newValue;
+                    });
+        }
     }
 
     private void getBreeds(ActionEvent event){
@@ -67,6 +83,9 @@ public class CreateAnimalController {
         }
     }
 
+
+
+
     @FXML
     protected void saveButtonClick() {
         int animal_id = dataManager.getMaxAnimalID() + 1;
@@ -74,6 +93,8 @@ public class CreateAnimalController {
         model.getAnimals().add(dog);
         model.getAvailableAnimals().add(dog);
         dataManager.saveAnimal(dog);
+        cageSelected.setOccupiedBy(dog);
+        dataManager.updateCage(cageSelected);
     }
 
     protected void setModel(AnimalShelter model) {
