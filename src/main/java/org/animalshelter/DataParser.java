@@ -20,8 +20,9 @@ public class DataParser {
                 String name = rs.getString("name");
                 String password = rs.getString("password");
                 int employeeID = rs.getInt("employee_id");
+                boolean isAdmin = rs.getBoolean("is_admin");
 
-                employeeMap.put(username, new Employee(name,employeeID,username,password));
+                employeeMap.put(username, new Employee(name,employeeID,username,password, isAdmin));
             } catch (SQLException e) {
                 throw new RuntimeException(e);
             }
