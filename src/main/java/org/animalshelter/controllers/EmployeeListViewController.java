@@ -62,4 +62,8 @@ public class EmployeeListViewController {
     public void setModel(AnimalShelter model) {
         this.model = model;
     }
+
+    public int getEmployeeCount() {
+        return employeeTable.getItems().size();
+    }
 }

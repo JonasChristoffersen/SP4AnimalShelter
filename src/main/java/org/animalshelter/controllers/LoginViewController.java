@@ -20,6 +20,7 @@ public class LoginViewController {
     public void onLoginClick() {
         if (loginFacade.logInUser(textField.getText(), passwordField.getText())) {
             SceneController.showMainView();
+            SceneController.showMainDashboard();
         } else{
             textField.setText("");
             passwordField.setText("");

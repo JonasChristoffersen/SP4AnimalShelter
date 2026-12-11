@@ -59,6 +59,13 @@ public class SceneController {
         stage.show();
     }
 
+    public static void showMainDashboard(){
+        FXMLLoader loader = loadView("/org/animalshelter/main-dashboard.fxml");
+        MainDashboardController controller = loader.getController();
+        controller.setModel(animalShelter);
+        borderPane.setCenter(loader.getRoot());
+    }
+
     public static void showAnimalList() {
         FXMLLoader loader = loadView("/org/animalshelter/animal-list.fxml");
         AnimalViewController controller = loader.getController();
