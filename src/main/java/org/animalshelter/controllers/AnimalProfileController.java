@@ -36,11 +36,10 @@ public class AnimalProfileController {
        checkInDateText.setText(String.valueOf(animal.getCheckIn()));
        idText.setText(String.valueOf(animal.getAnimalID()));
        profilePicture.setImage(new Image(animal.getImagePath()));
-
     }
 
     @FXML
     private void goBack() {
-        ViewController.showAnimalList();
+       ViewController.goBack();
     }
 }

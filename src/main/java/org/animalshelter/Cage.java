@@ -35,4 +35,9 @@ public class Cage {
         this.occupiedBy = occupiedBy;
         toggleAvailable();
     }
+
+    @Override
+    public String toString() {
+        return "(" + cageID + ") " + cageSize;
+    }
 }
