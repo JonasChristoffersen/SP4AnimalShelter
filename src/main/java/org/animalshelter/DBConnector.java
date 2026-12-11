@@ -51,6 +51,11 @@ public class DBConnector {
         return executeQuery(sql);
     }
 
+    public ResultSet loadFosterFamily() {
+        String sql = "SELECT family_id, name, address, has_children, has_animal, animalid FROM foster_families";
+        return executeQuery(sql);
+    }
+
     public ResultSet getMaxAnimalId() {
         String sql = "SELECT MAX(animal_id) FROM animals;";
         return executeQuery(sql);

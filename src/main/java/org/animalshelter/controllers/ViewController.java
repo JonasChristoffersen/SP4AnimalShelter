@@ -111,6 +111,14 @@ public class ViewController {
         borderPane.setCenter(loader.getRoot());
     }
 
+    protected static void showFosterFamilyList() {
+        FXMLLoader loader = loadView("/org/animalshelter/foster-family-list.fxml");
+        FosterFamilyListController controller = loader.getController();
+        controller.setModel(animalShelter);
+        controller.loadData();
+        borderPane.setCenter(loader.getRoot());
+    }
+
     public static void setStage(Stage stage) {
         ViewController.stage = stage;
     }

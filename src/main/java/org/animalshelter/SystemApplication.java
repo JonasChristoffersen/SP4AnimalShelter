@@ -40,7 +40,8 @@ public class SystemApplication {
         encoder = new BCryptPasswordEncoder(5);
         ArrayList<Animal> animals = dataManager.loadAnimalList();
         HashMap<Integer, Cage> cageHashMap = dataManager.loadCageMap(animals);
-        animalShelter = new AnimalShelter(dataManager.loadEmployeeMap(), animals, cageHashMap, dogApi.getBreedMap());
+        HashMap<Integer, FosterFamily> fosterFamilyMap = dataManager.loadFosterFamilyMap(animals);
+        animalShelter = new AnimalShelter(dataManager.loadEmployeeMap(), animals, cageHashMap, dogApi.getBreedMap(), fosterFamilyMap);
         loginFacade = new LoginFacade(animalShelter, encoder,session);
     }
 }
