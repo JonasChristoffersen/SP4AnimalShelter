@@ -7,7 +7,9 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 public class DataParser {
-    public HashMap<String, Employee> makeEmployeeMap(ResultSet rs) {
+
+    public HashMap<String, Employee> rsToEmployeeMap(ResultSet rs) {
+
         HashMap<String, Employee> employeeMap = new HashMap<>();
 
         while (true) {
@@ -27,7 +29,7 @@ public class DataParser {
         return employeeMap;
     }
 
-    public String[] animalToStringArrays(Animal animal) {
+    public String[] animalToStringArray(Animal animal) {
         return new String[]{animal.getName(),
                 animal.getBreed(),
                 animal.getImagePath(),
@@ -39,7 +41,7 @@ public class DataParser {
                 String.valueOf(animal.getIsChildFriendly())};
     }
 
-    public String[] cageToStringArrays(Cage cage) {
+    public String[] cageToStringArray(Cage cage) {
         String occupiedBy = null;
         if (cage.getOccupiedBy() != null) {
             occupiedBy = String.valueOf(cage.getOccupiedBy().getAnimalID());
@@ -49,7 +51,7 @@ public class DataParser {
                 occupiedBy};
     }
 
-    public ArrayList<Animal> RsToAnimal(ResultSet rs) {
+    public ArrayList<Animal> rsToAnimalList(ResultSet rs) {
         ArrayList<Animal> animals = new ArrayList<>();
         while (true) {
             try {
@@ -73,7 +75,7 @@ public class DataParser {
         return animals;
     }
 
-    public int getMaxId(ResultSet rs) {
+    public int rsToMaxAnimalID(ResultSet rs) {
         Integer max = 0;
         try {
             rs.next();
@@ -82,14 +84,9 @@ public class DataParser {
             throw new RuntimeException(e);
         }
         return max;
-
     }
 
-
-
-    //cageSize, cageType, cageID, isAvailable, occupiedBy
-
-    public HashMap<Integer, Cage> makeCageMap(ResultSet rs, ArrayList<Animal> animals) {
+    public HashMap<Integer, Cage> rsToCageMap(ResultSet rs, ArrayList<Animal> animals) {
         HashMap<Integer, Cage> cageHashMap = new HashMap<>();
 
         while (true) {
@@ -118,5 +115,4 @@ public class DataParser {
         }
         return cageHashMap;
     }
-
 }

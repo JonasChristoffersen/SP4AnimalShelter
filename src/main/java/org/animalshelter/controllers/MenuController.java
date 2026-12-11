@@ -1,0 +1,60 @@
+package org.animalshelter.controllers;
+
+import javafx.fxml.FXML;
+import javafx.scene.control.Label;
+import javafx.scene.layout.BorderPane;
+import org.animalshelter.AnimalShelter;
+import org.animalshelter.Session;
+
+public class MenuController {
+    private Session session;
+
+    @FXML
+    private BorderPane borderPane;
+    @FXML
+    private Label userID;
+
+    @FXML
+    public void initialize() {
+        ViewController.setBorderPane(borderPane);
+    }
+
+    @FXML
+    private void seeAnimalList() {
+        ViewController.showAnimalList();
+    }
+
+    @FXML
+    private void seeEmployeeList() {
+        ViewController.showEmployeeList();
+    }
+
+    @FXML
+    private void showCageList() {
+        ViewController.showCageList();
+    }
+
+    @FXML
+    private void seeCreateAnimal() {
+        ViewController.showCreateAnimal();
+    }
+
+    @FXML
+    private void handleLogout() {
+        session.setCurrentUser(null);
+        ViewController.showLoginScreen();
+    }
+
+    private void showMainDashboard(){
+        ViewController.showMainDashboard();
+    }
+
+    protected void setSession(Session session) {
+        this.session = session;
+    }
+
+    protected void setUserID() {
+        userID.setText(String.valueOf(session.getCurrentEmployee().getEmployeeID()));
+
+    }
+}

@@ -11,8 +11,8 @@ import javafx.scene.control.cell.PropertyValueFactory;
 import org.animalshelter.AnimalShelter;
 import org.animalshelter.Employee;
 
-public class EmployeeListViewController {
-    AnimalShelter model;
+public class EmployeeListController {
+    private AnimalShelter model;
 
     @FXML
     private TableView<Employee> employeeTable;
@@ -34,9 +34,7 @@ public class EmployeeListViewController {
             private final Button button = new Button("See profile"); {
                 button.setOnAction(event -> {
                     Employee employee = getTableView().getItems().get(getIndex());
-                    System.out.println("Clicked employeeID:  " + employee.getEmployeeID());
-                    SceneController.showEmployeeProfile(employee);
-                    //Add a method here to perform assign of cage!
+                    ViewController.showEmployeeProfile(employee);
                 });
             }
             @Override
@@ -50,20 +48,14 @@ public class EmployeeListViewController {
                 }
             }
         });
-        /*assignAnimalColumn.setSortable(false);
-        occupiedByColumn.setSortable(false);*/
     }
 
-    public void loadData() {
+    protected void loadData() {
         ObservableList<Employee> employeeList = FXCollections.observableArrayList(model.getEmployeeHashMap().values());
         employeeTable.setItems(employeeList);
     }
 
-    public void setModel(AnimalShelter model) {
+    protected void setModel(AnimalShelter model) {
         this.model = model;
-    }
-
-    public int getEmployeeCount() {
-        return employeeTable.getItems().size();
     }
 }

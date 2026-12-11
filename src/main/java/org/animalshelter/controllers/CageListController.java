@@ -10,9 +10,9 @@ import org.animalshelter.AnimalShelter;
 import org.animalshelter.Cage;
 import org.animalshelter.DataManager;
 
-public class CageViewController {
-    AnimalShelter model;
-    DataManager dataManager;
+public class CageListController {
+    private AnimalShelter model;
+    private DataManager dataManager;
 
     @FXML
     private TableView<Cage> cageTable;
@@ -99,20 +99,16 @@ public class CageViewController {
         emptyCageColumn.setSortable(false);
     }
 
-    public void setOccupiedByText(Cage cage, Animal animal) {
-        System.out.println(occupiedByColumn.getCellValueFactory());
-    }
-
-    public void loadData() {
+    protected void loadData() {
         ObservableList<Cage> cageList = FXCollections.observableArrayList(model.getCageHashMap().values());
         cageTable.setItems(cageList);
     }
 
-    public void setModel(AnimalShelter model) {
+    protected void setModel(AnimalShelter model) {
         this.model = model;
     }
 
-    public void setDataManager(DataManager dataManager) {
+    protected void setDataManager(DataManager dataManager) {
         this.dataManager = dataManager;
     }
 }

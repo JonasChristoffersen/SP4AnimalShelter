@@ -1,14 +1,12 @@
 package org.animalshelter.controllers;
 
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import org.animalshelter.Animal;
 
-
-public class AnimalProfileViewController {
+public class AnimalProfileController {
     @FXML
     private Label nameText;
     @FXML
@@ -28,7 +26,7 @@ public class AnimalProfileViewController {
     @FXML
     private ImageView profilePicture;
 
-    public void setAnimal(Animal animal) {
+    protected void setAnimal(Animal animal) {
        nameText.setText(animal.getName());
        spiecesText.setText(animal.getSpecies());
        breedText.setText(animal.getBreed());
@@ -43,9 +41,6 @@ public class AnimalProfileViewController {
 
     @FXML
     private void goBack() {
-        SceneController.showAnimalList();
+        ViewController.showAnimalList();
     }
-
-
-
 }
