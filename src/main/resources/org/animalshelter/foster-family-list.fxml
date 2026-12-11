@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.AnchorPane?>
+
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="520.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.animalshelter.controllers.FosterFamilyListController">
+   <children>
+      <TableView fx:id="fosterFamilyTable" prefHeight="520.0" prefWidth="800.0">
+        <columns>
+          <TableColumn fx:id="familyIDColumn" prefWidth="75.0" text="FamilyID" />
+          <TableColumn fx:id="nameColumn" prefWidth="75.0" text="Name" />
+            <TableColumn fx:id="addressColumn" prefWidth="75.0" text="Address" />
+            <TableColumn fx:id="hasChildrenColumn" prefWidth="75.0" text="Has children" />
+            <TableColumn fx:id="hasAnimalColumn" prefWidth="75.0" text="Has animal" />
+            <TableColumn fx:id="animalIDColumn" prefWidth="75.0" text="AnimalID" />
+            <TableColumn fx:id="profileButtonColumn" prefWidth="75.0" text="Profile button" />
+        </columns>
+      </TableView>
+   </children>
+</AnchorPane>

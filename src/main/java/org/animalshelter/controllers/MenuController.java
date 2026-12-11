@@ -60,6 +60,11 @@ public class MenuController {
     }
 
     @FXML
+    protected void seeFosterFamilyList() {
+        ViewController.showFosterFamilyList();
+    }
+
+    @FXML
     private void handleLogout() {
         session.setCurrentUser(null);
         ViewController.showLoginScreen();
@@ -75,6 +80,5 @@ public class MenuController {
 
     protected void setUserID() {
         userID.setText(String.valueOf(session.getCurrentEmployee().getEmployeeID()));
-
     }
 }

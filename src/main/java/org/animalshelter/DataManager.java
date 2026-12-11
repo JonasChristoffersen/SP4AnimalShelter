@@ -39,6 +39,11 @@ public class DataManager {
         return dataParser.rsToCageMap(rs, animals);
     }
 
+    public HashMap<Integer, FosterFamily> loadFosterFamilyMap(ArrayList<Animal> animals) {
+        ResultSet rs = dbConnector.loadFosterFamily();
+        return dataParser.rsToFosterFamilyMap(rs, animals);
+    }
+
     public void updateCage(Cage cage) {
         String[] cageData = dataParser.cageToStringArray(cage);
         dbConnector.updateCage(cageData);

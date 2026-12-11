@@ -119,4 +119,36 @@ public class DataParser {
         }
         return cageHashMap;
     }
+
+    public HashMap<Integer, FosterFamily> rsToFosterFamilyMap(ResultSet rs, ArrayList<Animal> animals) {
+        HashMap<Integer, FosterFamily> fosterFamilyMap = new HashMap<>();
+
+        while (true) {
+            try {
+                if (!rs.next()) break;
+
+                int familyID = rs.getInt("family_id");
+                String name = rs.getString("name");
+                String address = rs.getString("address");
+                boolean hasChildren = rs.getBoolean("has_children");
+                boolean hasAnimal = rs.getBoolean("has_animal");
+                int animalID = rs.getInt("animalid");
+
+                Animal animalInCare = null;
+
+                if (hasAnimal) {
+                    for (Animal animal : animals) {
+                        if (animal.getAnimalID() == animalID) {
+                            animalInCare = animal;
+                        }
+                    }
+                }
+
+                fosterFamilyMap.put(familyID, new FosterFamily(familyID, name, address, hasChildren, hasAnimal, animalInCare));
+            } catch (SQLException e) {
+                throw new RuntimeException(e);
+            }
+        }
+        return fosterFamilyMap;
+    }
 }
