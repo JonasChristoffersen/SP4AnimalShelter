@@ -18,6 +18,7 @@ public class ViewController {
     private static LoginFacade loginFacade;
     private static Session session;
     private static DataManager dataManager;
+    private static Runnable task;
 
 
     private static FXMLLoader loadView(String path) {
@@ -43,6 +44,7 @@ public class ViewController {
         Scene scene = new Scene(loader.getRoot());
         stage.setScene(scene);
         stage.show();
+        task = ViewController::showLoginScreen;
     }
 
     protected static void showMenuView() {
@@ -50,9 +52,11 @@ public class ViewController {
         MenuController controller = loader.getController();
         controller.setSession(session);
         controller.setUserID();
+        controller.adminRights();
         Scene scene = new Scene(loader.getRoot());
         stage.setScene(scene);
         stage.show();
+        task = ViewController::showMenuView;
     }
 
     protected static void showMainDashboard(){
@@ -61,6 +65,7 @@ public class ViewController {
         controller.setModel(animalShelter);
         controller.setDashboardValues();
         borderPane.setCenter(loader.getRoot());
+        task = ViewController::showMainDashboard;
     }
 
     protected static void showAnimalList() {
@@ -69,6 +74,7 @@ public class ViewController {
         controller.setModel(animalShelter);
         controller.loadData();
         borderPane.setCenter(loader.getRoot());
+        task = ViewController::showAnimalList;
     }
 
     protected static void showCageList() {
@@ -78,6 +84,7 @@ public class ViewController {
         controller.setDataManager(dataManager);
         controller.loadData();
         borderPane.setCenter(loader.getRoot());
+        task = ViewController::showCageList;
     }
 
     protected static void showEmployeeList() {
@@ -86,6 +93,7 @@ public class ViewController {
         controller.setModel(animalShelter);
         controller.loadData();
         borderPane.setCenter(loader.getRoot());
+        task = ViewController::showEmployeeList;
     }
 
     protected static void showEmployeeProfile(Employee employee) {
@@ -100,6 +108,8 @@ public class ViewController {
         AnimalProfileController controller = loader.getController();
         controller.setAnimal(animal);
         borderPane.setCenter(loader.getRoot());
+        task = ViewController::showAnimalList;
+
     }
 
     protected static void showCreateAnimal() {
@@ -108,11 +118,18 @@ public class ViewController {
         controller.setModel(animalShelter);
         controller.setDataManager(dataManager);
         borderPane.setCenter(loader.getRoot());
+        task = ViewController::showCreateAnimal;
+    }
+
+    protected static void goBack() {
+        task.run();
     }
 
     public static void setStage(Stage stage) {
         ViewController.stage = stage;
     }
+
+
 
     protected static void setBorderPane(BorderPane borderPane) {
         ViewController.borderPane = borderPane;

@@ -19,7 +19,7 @@
                   <Label layoutX="190.0" layoutY="110.0" text="Employee ID:" />
                   <Label fx:id="nameText" layoutX="294.0" layoutY="41.0" text="XXXXXXXXXXXX" />
                   <Label fx:id="employeeIDText" layoutX="294.0" layoutY="110.0" text="XXXXXXXXXXXX" />
-                  <Button layoutX="721.0" layoutY="24.0" mnemonicParsing="false" onAction="#seeEmployeeList" text="Go back" />
+                  <Button layoutX="721.0" layoutY="24.0" mnemonicParsing="false" onAction="#goBack" text="Go back" />
                   <Label layoutX="190.0" layoutY="75.0" text="Username:" />
                   <Label fx:id="usernameText" layoutX="294.0" layoutY="75.0" text="XXXXXXXXXXXX" />
                </children>

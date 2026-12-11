@@ -20,8 +20,9 @@ public class DataParser {
                 String name = rs.getString("name");
                 String password = rs.getString("password");
                 int employeeID = rs.getInt("employee_id");
+                boolean isAdmin = rs.getBoolean("is_admin");
 
-                employeeMap.put(username, new Employee(name,employeeID,username,password));
+                employeeMap.put(username, new Employee(name,employeeID,username,password, isAdmin));
             } catch (SQLException e) {
                 throw new RuntimeException(e);
             }
@@ -38,7 +39,9 @@ public class DataParser {
                 String.valueOf(animal.getCheckIn()),
                 String.valueOf(animal.getAge()),
                 String.valueOf(animal.getWeight()),
-                String.valueOf(animal.getIsChildFriendly())};
+                String.valueOf(animal.getIsChildFriendly()),
+                animal.getDescription()};
+
     }
 
     public String[] cageToStringArray(Cage cage) {
@@ -66,7 +69,8 @@ public class DataParser {
                 String species = rs.getString("species");
                 int animal_id = rs.getInt("animal_id");
                 String imagePath = rs.getString("imagepath");
-                Animal animal = new Dog(name, age, date, weight, isChildFriendly, breed, species, animal_id, imagePath);
+                String description = rs.getString("description");
+                Animal animal = new Dog(name, age, date, weight, isChildFriendly, breed, species, animal_id, imagePath, description);
                 animals.add(animal);
             } catch (SQLException e) {
                 throw new RuntimeException(e);

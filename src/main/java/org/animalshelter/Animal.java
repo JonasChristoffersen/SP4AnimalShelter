@@ -16,16 +16,17 @@ public abstract class Animal {
     private String imagePath;
     private Image image;
     private String description;
+    private static int count = 1;
 
-    //used for api call to dogapi
     public Animal(String breed, String imagePath, String description) {
         this.breed = breed;
         this.imagePath = imagePath;
         this.description = description;
+
     }
 
     //Used for creating animal
-    public Animal(String name, String breed, int age, boolean isChildFriendly, double weight, LocalDate checkIn, String species, int animalID, String imagePath) {
+    public Animal(String name, String breed, int age, boolean isChildFriendly, double weight, LocalDate checkIn, String species, int animalID, String imagePath, String description) {
         this.name = name;
         this.breed = breed;
         this.age = age;
@@ -39,6 +40,7 @@ public abstract class Animal {
             this.image = new Image(imagePath);
         }
     }
+
 
     public String getName() {
         return name;

@@ -37,7 +37,7 @@ public class DBConnector {
     }
 
     public ResultSet loadEmployees() {
-        String sql = "SELECT name, username, password,employee_id FROM employees";
+        String sql = "SELECT name, username, password,employee_id, is_admin FROM employees";
         return executeQuery(sql);
     }
 
@@ -72,7 +72,7 @@ public class DBConnector {
     }
 
     public void insertAnimal(String[] animalData) {
-        String sql = "INSERT INTO animals (name, breed, imagepath, species, animal_id, check_in_date, age, weight,is_child_friendly) " +
+        String sql = "INSERT INTO animals (name, breed, imagepath, species, animal_id, check_in_date, age, weight,is_child_friendly, description) " +
                 "VALUES ('" + animalData[0] + "', '"
                 + animalData[1] + "', '"
                 + animalData[2] + "', '"
@@ -107,5 +107,14 @@ public class DBConnector {
         } catch (SQLException e) {
             System.out.println(e.getMessage());
         }
+    }
+
+    public void makeUser(String name, String username, String password, boolean isAdmin) {
+        String sql = "INSERT INTO employees (name, username, password, is_admin) VALUES('"
+                + name + "', '"
+                + username + "', '"
+                + password + "', '"
+                + isAdmin + "');";
+        executeUpdate(sql);
     }
 }
