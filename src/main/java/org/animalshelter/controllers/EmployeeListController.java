@@ -31,7 +31,7 @@ public class EmployeeListController {
         titleColumn.setCellValueFactory(new PropertyValueFactory<>("title"));
 
         profileButtonColumn.setCellFactory(column -> new TableCell<Employee, Void>() {
-            private final Button button = new Button("See profile"); {
+            private final Button button = new Button("View"); {
                 button.setOnAction(event -> {
                     Employee employee = getTableView().getItems().get(getIndex());
                     ViewController.showEmployeeProfile(employee);

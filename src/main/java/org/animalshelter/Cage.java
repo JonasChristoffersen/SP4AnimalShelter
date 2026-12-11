@@ -19,6 +19,14 @@ public class Cage {
         return cageID;
     }
 
+    public String getCageType() {
+        return cageType;
+    }
+
+    public String getCageSize() {
+        return cageSize;
+    }
+
     public void toggleAvailable() {
         isAvailable = occupiedBy == null;
     }
