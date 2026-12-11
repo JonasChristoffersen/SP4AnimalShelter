@@ -18,10 +18,10 @@ public class MainDashboardController {
     private Text animals;
 
     public void initialize(){
-        EmployeeListViewController employee = new EmployeeListViewController();
-        employee.loadData();
-        employees.setText(String.valueOf(employee.getEmployeeCount()));
+    }
 
+    public void setDashboardValues() {
+        employees.setText(String.valueOf(model.getEmployeeHashMap().size()));
     }
 
     public void setModel(AnimalShelter model) {

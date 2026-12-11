@@ -63,6 +63,7 @@ public class SceneController {
         FXMLLoader loader = loadView("/org/animalshelter/main-dashboard.fxml");
         MainDashboardController controller = loader.getController();
         controller.setModel(animalShelter);
+        controller.setDashboardValues();
         borderPane.setCenter(loader.getRoot());
     }
 
