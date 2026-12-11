@@ -50,6 +50,7 @@ public class ViewController {
         MenuController controller = loader.getController();
         controller.setSession(session);
         controller.setUserID();
+        controller.adminRights();
         Scene scene = new Scene(loader.getRoot());
         stage.setScene(scene);
         stage.show();

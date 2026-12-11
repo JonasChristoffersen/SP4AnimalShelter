@@ -14,14 +14,20 @@ public class Employee {
     private int phoneNumber;
     private String gender;
     private int salary;
+    private boolean isAdmin;
 
-    public Employee(String name, int employeeID, String username, String password) {
+    public Employee(String name, int employeeID, String username, String password, boolean isAdmin) {
         this.name = name;
         this.employeeID = employeeID;
         this. username= username;
         this.password = password;
+        this.isAdmin = isAdmin;
     }
 
+
+    public boolean getIsAdmin() {
+        return isAdmin;
+    }
     public int getPhoneNumber() {
         return phoneNumber;
     }

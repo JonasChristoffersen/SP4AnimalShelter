@@ -1,6 +1,7 @@
 package org.animalshelter.controllers;
 
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.BorderPane;
 import org.animalshelter.AnimalShelter;
@@ -13,10 +14,19 @@ public class MenuController {
     private BorderPane borderPane;
     @FXML
     private Label userID;
+    @FXML
+    private Button employeeListButton;
 
     @FXML
     public void initialize() {
         ViewController.setBorderPane(borderPane);
+    }
+
+
+    protected void adminRights() {
+        if(!session.getCurrentEmployee().getIsAdmin()) {
+            employeeListButton.setVisible(false);
+        }
     }
 
     @FXML
