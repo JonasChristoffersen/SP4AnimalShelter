@@ -4,6 +4,9 @@ import javafx.fxml.FXML;
 import javafx.scene.text.Text;
 import org.animalshelter.AnimalShelter;
 
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+
 
 public class MainDashboardController {
     AnimalShelter model;
@@ -22,6 +25,17 @@ public class MainDashboardController {
 
     public void setDashboardValues() {
         employees.setText(String.valueOf(model.getEmployeeHashMap().size()));
+        cages.setText(String.valueOf(model.getCageHashMap().size()));
+        animals.setText(String.valueOf(model.getAnimals().size()));
+        date.setText(String.valueOf(getLocalDate()));
+
+    }
+
+    private String getLocalDate(){
+        LocalDate localDate = LocalDate.now();
+        DateTimeFormatter dateTimeFormatter = DateTimeFormatter.ofPattern("dd-MM-yyyy");
+        String localDateFormat = dateTimeFormatter.format(localDate);
+        return localDateFormat;
     }
 
     public void setModel(AnimalShelter model) {
