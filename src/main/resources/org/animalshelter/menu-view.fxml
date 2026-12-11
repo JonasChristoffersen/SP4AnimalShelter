@@ -20,6 +20,7 @@
                <image>
                   <Image url="@Poteposten_text.png" />
                </image></ImageView>
+            <Button layoutX="808.0" layoutY="27.0" mnemonicParsing="false" onAction="#seeEmployeeProfile" text="See profile" textAlignment="CENTER" />
          </children>
       </Pane>
    </top>
