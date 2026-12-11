@@ -28,15 +28,12 @@ public class CreateAnimalController {
     private TextField weight;
     @FXML
     private ChoiceBox<Boolean> childFriendly;
-    private boolean isChildFriendly;
     @FXML
     private DatePicker checkInDateTime;
     @FXML
     private TextField cage;
     @FXML
     private ImageView profilePicture;
-    @FXML
-    private Button saveAnimal;
     @FXML
     private Label descriptionText;
 
@@ -71,22 +68,19 @@ public class CreateAnimalController {
     }
 
     @FXML
-    public void saveButtonClick() {
-        int animal_id = dataManager.getNextID();
+    protected void saveButtonClick() {
+        int animal_id = dataManager.getMaxAnimalID() + 1;
         Animal dog = new Dog(name.getText(), Integer.parseInt(age.getText()), checkInDateTime.getValue(), Double.parseDouble(weight.getText()), childFriendly.getValue(), dogBreed.getValue(), animalType.getValue(), animal_id, model.getBreedMap().get(dogBreed.getValue()).getImagePath());
         model.getAnimals().add(dog);
         model.getAvailableAnimals().add(dog);
         dataManager.saveAnimal(dog);
-
     }
 
-
-
-    public void setModel(AnimalShelter model) {
+    protected void setModel(AnimalShelter model) {
         this.model = model;
     }
 
-    public void setDataManager(DataManager dataManager) {
+    protected void setDataManager(DataManager dataManager) {
         this.dataManager = dataManager;
     }
 }

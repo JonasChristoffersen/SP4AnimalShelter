@@ -13,7 +13,7 @@ public class LoginFacade {
         this.session = session;
     }
 
-    public boolean logInUser(String username, String password) {
+    public boolean authenticateLogin(String username, String password) {
         Employee employee = animalShelter.getEmployeeHashMap().get(username);
         if (employee != null && encoder.matches(password, employee.getPassword())) {
            session.setCurrentUser(employee);
@@ -22,5 +22,3 @@ public class LoginFacade {
         return false;
     }
 }
-
-

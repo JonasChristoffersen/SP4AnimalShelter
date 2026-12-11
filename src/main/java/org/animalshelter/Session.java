@@ -3,7 +3,6 @@ package org.animalshelter;
 public class Session {
     private  Employee currentUser;
 
-
     public Employee getCurrentEmployee() {
         return currentUser;
     }

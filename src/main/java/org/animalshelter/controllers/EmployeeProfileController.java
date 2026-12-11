@@ -5,8 +5,28 @@ import javafx.scene.control.Label;
 import org.animalshelter.Employee;
 
 public class EmployeeProfileController {
+    @FXML
+    private Label addressText;
+    @FXML
+    private Label phoneNumberText;
+    @FXML
+    private Label genderText;
+    @FXML
+    private Label birthdayText;
+    @FXML
+    private Label employmentText;
+    @FXML
+    private Label titleText;
+    @FXML
+    private Label employeeIDText;
+    @FXML
+    private Label usernameText;
+    @FXML
+    private Label nameText;
+    @FXML
+    private Label salaryText;
 
-    public void setEmployee(Employee employee) {
+    protected void setEmployee(Employee employee) {
         nameText.setText(employee.getName());
         addressText.setText(employee.getAddress());
         phoneNumberText.setText(String.valueOf(employee.getPhoneNumber()));
@@ -20,37 +40,7 @@ public class EmployeeProfileController {
     }
 
     @FXML
-    private Label addressText;
-
-    @FXML
-    private Label phoneNumberText;
-
-    @FXML
-    private Label genderText;
-
-    @FXML
-    private Label birthdayText;
-
-    @FXML
-    private Label employmentText;
-
-    @FXML
-    private Label titleText;
-
-    @FXML
-    private Label employeeIDText;
-
-    @FXML
-    private Label usernameText;
-
-    @FXML
-    private Label nameText;
-
-    @FXML
-    private Label salaryText;
-
-    @FXML
-    private void seeEmployeeList() {
-        SceneController.showEmployeeList();
+    protected void seeEmployeeList() {
+        ViewController.showEmployeeList();
     }
 }

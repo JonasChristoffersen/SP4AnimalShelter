@@ -6,31 +6,25 @@ import javafx.scene.control.TextField;
 import org.animalshelter.LoginFacade;
 
 public class LoginController {
+    private LoginFacade loginFacade;
+
     @FXML
     private PasswordField passwordField;
     @FXML
     private TextField textField;
 
-    private LoginFacade loginFacade;
-
-    public void setLoginFacade(LoginFacade loginFacade) {
+    protected void setLoginFacade(LoginFacade loginFacade) {
         this.loginFacade = loginFacade;
     }
 
     @FXML
-    public void onLoginClick() {
-        if (loginFacade.logInUser(textField.getText(), passwordField.getText())) {
-            SceneController.showMainView();
-            SceneController.showMainDashboard();
+    private void onLoginClick() {
+        if (loginFacade.authenticateLogin(textField.getText(), passwordField.getText())) {
+            ViewController.showMenuView();
+            ViewController.showMainDashboard();
         } else{
             textField.setText("");
             passwordField.setText("");
         }
     }
 }
-
-
-
-
-
-

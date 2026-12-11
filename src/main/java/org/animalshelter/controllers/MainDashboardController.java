@@ -4,9 +4,8 @@ import javafx.fxml.FXML;
 import javafx.scene.text.Text;
 import org.animalshelter.AnimalShelter;
 
-
 public class MainDashboardController {
-    AnimalShelter model;
+    private AnimalShelter model;
 
     @FXML
     private Text employees;

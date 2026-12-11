@@ -7,73 +7,53 @@ import org.animalshelter.AnimalShelter;
 import org.animalshelter.Session;
 
 public class MenuController {
-    @FXML
-    private BorderPane borderPane;
-
-    @FXML
-    private Label userID;
-    private AnimalShelter model;
     private Session session;
 
     @FXML
-    public void seeAnimalList() {
-        SceneController.showAnimalList();
-    }
-
+    private BorderPane borderPane;
     @FXML
-    public void seeEmployeeList() {
-        SceneController.showEmployeeList();
-    }
-
-/*    @FXML
-    public void seeEmployeeProfile() {
-        SceneController.showEmployeeProfile();
-    }*/
-
-    @FXML
-    public void showCageList() {
-        SceneController.showCageList();
-    }
-
-
-    @FXML
-    public void seeCreateAnimal() {
-        SceneController.showCreateAnimal();
-    }
-
-    @FXML
-    public void handleLogout() {
-        session.setCurrentUser(null);
-        SceneController.showLoginScreen();
-    }
-
-    public void showMainDashboard(){
-        SceneController.showMainDashboard();
-    }
-
-/*
-    @FXML
-    public void seeEmployeeList() throws IOException {
-        Parent employee = FXMLLoader.load(getClass().getResource("/org/animalshelter/employee-list.fxml"));
-        borderPane.setCenter(employee);
-
-    }
- */
+    private Label userID;
 
     @FXML
     public void initialize() {
-        SceneController.setBorderPane(borderPane);
+        ViewController.setBorderPane(borderPane);
     }
 
-    public void setModel(AnimalShelter animalShelter) {
-        this.model = animalShelter;
+    @FXML
+    private void seeAnimalList() {
+        ViewController.showAnimalList();
     }
 
-    public void setSession(Session session) {
+    @FXML
+    private void seeEmployeeList() {
+        ViewController.showEmployeeList();
+    }
+
+    @FXML
+    private void showCageList() {
+        ViewController.showCageList();
+    }
+
+    @FXML
+    private void seeCreateAnimal() {
+        ViewController.showCreateAnimal();
+    }
+
+    @FXML
+    private void handleLogout() {
+        session.setCurrentUser(null);
+        ViewController.showLoginScreen();
+    }
+
+    private void showMainDashboard(){
+        ViewController.showMainDashboard();
+    }
+
+    protected void setSession(Session session) {
         this.session = session;
     }
 
-    public void setUserID() {
+    protected void setUserID() {
         userID.setText(String.valueOf(session.getCurrentEmployee().getEmployeeID()));
 
     }

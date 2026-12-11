@@ -10,7 +10,7 @@ import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.net.URL;
 
-public class SceneController {
+public class ViewController {
 
     private static BorderPane borderPane;
     private static Stage stage;
@@ -20,8 +20,8 @@ public class SceneController {
     private static DataManager dataManager;
 
 
-    public static FXMLLoader loadView(String path) {
-        URL location = SceneController.class.getResource(path);
+    private static FXMLLoader loadView(String path) {
+        URL location = ViewController.class.getResource(path);
         if (location == null) {
             throw new IllegalArgumentException("FXML file not found: " + path);
         }
@@ -45,10 +45,9 @@ public class SceneController {
         stage.show();
     }
 
-    public static void showMainView() {
+    protected static void showMenuView() {
         FXMLLoader loader = loadView("/org/animalshelter/main-view.fxml");
         MenuController controller = loader.getController();
-        controller.setModel(animalShelter);
         controller.setSession(session);
         controller.setUserID();
         Scene scene = new Scene(loader.getRoot());
@@ -56,7 +55,7 @@ public class SceneController {
         stage.show();
     }
 
-    public static void showMainDashboard(){
+    protected static void showMainDashboard(){
         FXMLLoader loader = loadView("/org/animalshelter/main-dashboard.fxml");
         MainDashboardController controller = loader.getController();
         controller.setModel(animalShelter);
@@ -64,7 +63,7 @@ public class SceneController {
         borderPane.setCenter(loader.getRoot());
     }
 
-    public static void showAnimalList() {
+    protected static void showAnimalList() {
         FXMLLoader loader = loadView("/org/animalshelter/animal-list.fxml");
         AnimalListController controller = loader.getController();
         controller.setModel(animalShelter);
@@ -72,7 +71,7 @@ public class SceneController {
         borderPane.setCenter(loader.getRoot());
     }
 
-    public static void showCageList() {
+    protected static void showCageList() {
         FXMLLoader loader = loadView("/org/animalshelter/cage-list.fxml");
         CageListController controller = loader.getController();
         controller.setModel(animalShelter);
@@ -81,31 +80,7 @@ public class SceneController {
         borderPane.setCenter(loader.getRoot());
     }
 
-    public static void showEmployeeProfile(Employee employee) {
-        FXMLLoader loader = loadView("/org/animalshelter/employee-profile.fxml");
-        EmployeeProfileController controller = loader.getController();
-        controller.setEmployee(employee);
-        borderPane.setCenter(loader.getRoot());
-    }
-
-    public static void showAnimalProfile(Animal animal) {
-        FXMLLoader loader = loadView("/org/animalshelter/animal-profile.fxml");
-        AnimalProfileController controller = loader.getController();
-        controller.setAnimal(animal);
-        borderPane.setCenter(loader.getRoot());
-
-
-    }
-
-    public static void showCreateAnimal() {
-        FXMLLoader loader = loadView("/org/animalshelter/create-animal-view.fxml");
-        CreateAnimalController controller = loader.getController();
-        controller.setModel(animalShelter);
-        controller.setDataManager(dataManager);
-        borderPane.setCenter(loader.getRoot());
-    }
-
-    public static void showEmployeeList() {
+    protected static void showEmployeeList() {
         FXMLLoader loader = loadView("/org/animalshelter/employee-list.fxml");
         EmployeeListController controller = loader.getController();
         controller.setModel(animalShelter);
@@ -113,28 +88,50 @@ public class SceneController {
         borderPane.setCenter(loader.getRoot());
     }
 
-    public static void setStage(Stage s) {
-        stage = s;
+    protected static void showEmployeeProfile(Employee employee) {
+        FXMLLoader loader = loadView("/org/animalshelter/employee-profile.fxml");
+        EmployeeProfileController controller = loader.getController();
+        controller.setEmployee(employee);
+        borderPane.setCenter(loader.getRoot());
     }
 
-    public static void setBorderPane(BorderPane b) {
-        borderPane = b;
+    protected static void showAnimalProfile(Animal animal) {
+        FXMLLoader loader = loadView("/org/animalshelter/animal-profile.fxml");
+        AnimalProfileController controller = loader.getController();
+        controller.setAnimal(animal);
+        borderPane.setCenter(loader.getRoot());
     }
 
-    public static void setAnimalShelter(AnimalShelter a) {
-        animalShelter = a;
+    protected static void showCreateAnimal() {
+        FXMLLoader loader = loadView("/org/animalshelter/create-animal-view.fxml");
+        CreateAnimalController controller = loader.getController();
+        controller.setModel(animalShelter);
+        controller.setDataManager(dataManager);
+        borderPane.setCenter(loader.getRoot());
     }
 
-    public static void setLoginFacade(LoginFacade l) {
-        loginFacade = l;
+    public static void setStage(Stage stage) {
+        ViewController.stage = stage;
     }
 
-    public static void setSession(Session s) {
-        session = s;
+    protected static void setBorderPane(BorderPane borderPane) {
+        ViewController.borderPane = borderPane;
+    }
+
+    public static void setAnimalShelter(AnimalShelter animalShelter) {
+        ViewController.animalShelter = animalShelter;
+    }
+
+    public static void setLoginFacade(LoginFacade loginFacade) {
+        ViewController.loginFacade = loginFacade;
+    }
+
+    public static void setSession(Session session) {
+        ViewController.session = session;
 
     }
 
     public static void setDataManager(DataManager dataManager) {
-        SceneController.dataManager = dataManager;
+        ViewController.dataManager = dataManager;
     }
 }

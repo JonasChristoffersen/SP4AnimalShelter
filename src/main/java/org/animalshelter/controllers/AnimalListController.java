@@ -62,7 +62,7 @@ public class AnimalListController {
                 button.setOnAction(event -> {
                     Animal animal = getTableView().getItems().get(getIndex());
                     System.out.println("Opening profile: " + animal.getName());
-                     SceneController.showAnimalProfile(animal);
+                     ViewController.showAnimalProfile(animal);
                     //SceneController.showAnimalProfile(animal); //TODO: uncomment when animal profile view is done
                 });
             }
@@ -81,11 +81,11 @@ public class AnimalListController {
         profileButtonColumn.setSortable(false);
     }
 
-    public void loadData() {
+    protected void loadData() {
         animalTable.setItems(model.getAnimals());
     }
 
-    public void setModel(AnimalShelter model) {
+    protected void setModel(AnimalShelter model) {
         this.model = model;
     }
 
