@@ -9,10 +9,9 @@ import org.animalshelter.*;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collections;
 
-public class CreateAnimalViewController {
+public class CreateAnimalController {
 
     private AnimalShelter model;
     private DataManager dataManager;

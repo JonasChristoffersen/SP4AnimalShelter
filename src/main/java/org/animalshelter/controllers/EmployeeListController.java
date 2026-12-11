@@ -11,7 +11,7 @@ import javafx.scene.control.cell.PropertyValueFactory;
 import org.animalshelter.AnimalShelter;
 import org.animalshelter.Employee;
 
-public class EmployeeListViewController {
+public class EmployeeListController {
     AnimalShelter model;
 
     @FXML

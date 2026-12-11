@@ -1,6 +1,5 @@
-package org.animalshelter.controllers;
+package org.animalshelter;
 
-import org.animalshelter.*;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 
 public class LoginFacade {

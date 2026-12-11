@@ -1,9 +1,7 @@
 package org.animalshelter;
 
 import javafx.stage.Stage;
-import org.animalshelter.controllers.LoginFacade;
 import org.animalshelter.controllers.SceneController;
-import org.animalshelter.controllers.Session;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 
 import java.util.ArrayList;

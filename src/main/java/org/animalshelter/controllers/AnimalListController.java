@@ -12,7 +12,7 @@ import org.animalshelter.Animal;
 import org.animalshelter.AnimalShelter;
 
 
-public class AnimalViewController {
+public class AnimalListController {
     AnimalShelter model;
     @FXML
     private TableView<Animal> animalTable;

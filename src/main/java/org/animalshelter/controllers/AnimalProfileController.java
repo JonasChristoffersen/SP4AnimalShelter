@@ -1,14 +1,13 @@
 package org.animalshelter.controllers;
 
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import org.animalshelter.Animal;
 
 
-public class AnimalProfileViewController {
+public class AnimalProfileController {
     @FXML
     private Label nameText;
     @FXML

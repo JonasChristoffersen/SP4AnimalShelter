@@ -1,12 +1,12 @@
 package org.animalshelter.controllers;
 
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.BorderPane;
 import org.animalshelter.AnimalShelter;
+import org.animalshelter.Session;
 
-public class MainViewController {
+public class MenuController {
     @FXML
     private BorderPane borderPane;
 

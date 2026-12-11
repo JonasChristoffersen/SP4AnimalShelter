@@ -10,7 +10,7 @@ import org.animalshelter.AnimalShelter;
 import org.animalshelter.Cage;
 import org.animalshelter.DataManager;
 
-public class CageViewController {
+public class CageListController {
     AnimalShelter model;
     DataManager dataManager;
 
