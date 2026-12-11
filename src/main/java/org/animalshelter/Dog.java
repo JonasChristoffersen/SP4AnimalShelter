@@ -10,8 +10,8 @@ public class Dog extends Animal {
         super(breed, imagePath, description);
     }
 
-    public Dog(String name, int age, LocalDate checkIn, double weight, Boolean isChildFriendly, String breed, String species, int animal_id, String imagePath) {
-        super(name,breed,age, isChildFriendly,weight,checkIn, species, animal_id, imagePath);
+    public Dog(String name, int age, LocalDate checkIn, double weight, Boolean isChildFriendly, String breed, String species, int animal_id, String imagePath, String description) {
+        super(name,breed,age, isChildFriendly,weight,checkIn, species, animal_id, imagePath, description);
     }
 
 }

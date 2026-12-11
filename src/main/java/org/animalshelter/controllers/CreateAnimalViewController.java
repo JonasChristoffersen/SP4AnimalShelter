@@ -74,7 +74,7 @@ public class CreateAnimalViewController {
     @FXML
     public void saveButtonClick() {
         int animal_id = dataManager.getNextID();
-        Animal dog = new Dog(name.getText(), Integer.parseInt(age.getText()), checkInDateTime.getValue(), Double.parseDouble(weight.getText()), childFriendly.getValue(), dogBreed.getValue(), animalType.getValue(), animal_id, model.getBreedMap().get(dogBreed.getValue()).getImagePath());
+        Animal dog = new Dog(name.getText(), Integer.parseInt(age.getText()), checkInDateTime.getValue(), Double.parseDouble(weight.getText()), childFriendly.getValue(), dogBreed.getValue(), animalType.getValue(), animal_id, model.getBreedMap().get(dogBreed.getValue()).getImagePath(), model.getBreedMap().get(dogBreed.getValue()).getDescription());
         model.getAnimals().add(dog);
         model.getAvailableAnimals().add(dog);
         dataManager.saveAnimal(dog);

@@ -84,7 +84,7 @@ public class DBConnector {
 
 
     public void insertAnimal(String[] animalData) {
-        String sql = "INSERT INTO animals (name, breed, imagepath, species, animal_id, check_in_date, age, weight,is_child_friendly) " +
+        String sql = "INSERT INTO animals (name, breed, imagepath, species, animal_id, check_in_date, age, weight,is_child_friendly, description) " +
                 "VALUES ('" + animalData[0] + "', '"
                 + animalData[1] + "', '"
                 + animalData[2] + "', '"
@@ -93,7 +93,8 @@ public class DBConnector {
                 + LocalDate.parse(animalData[5]) + "', '"
                 + Integer.parseInt(animalData[6]) + "', '"
                 + Double.parseDouble(animalData[7]) + "', '"
-                + Boolean.parseBoolean(animalData[8]) + "');";
+                + Boolean.parseBoolean(animalData[8]) + "', '"
+                + animalData[9] + "');";
         try {
             statement.executeUpdate(sql);
 
