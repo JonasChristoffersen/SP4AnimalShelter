@@ -17,7 +17,7 @@ public class AnimalListController {
     @FXML
     private TableView<Animal> animalTable;
     @FXML
-    private TableColumn<Animal, String> imageColumn;
+    private TableColumn<Animal, Image> imageColumn;
     @FXML
     private TableColumn<Animal, String> nameColumn;
     @FXML
@@ -29,22 +29,21 @@ public class AnimalListController {
 
 
     public void initialize() {
-        imageColumn.setCellValueFactory(new PropertyValueFactory<>("imagePath"));
+        imageColumn.setCellValueFactory(new PropertyValueFactory<>("image"));
         nameColumn.setCellValueFactory(new PropertyValueFactory<>("name"));
         idColumn.setCellValueFactory(new PropertyValueFactory<>("animalID"));
         breedColumn.setCellValueFactory(new PropertyValueFactory<>("breed"));
 
-        imageColumn.setCellFactory(column -> new TableCell<Animal, String>() {
+        imageColumn.setCellFactory(column -> new TableCell<Animal, Image>() {
             @Override
-            protected void updateItem(String path, boolean empty) {
-                super.updateItem(path, empty);
+            protected void updateItem(Image image, boolean empty) {
+                super.updateItem(image, empty);
 
-                if (empty || path.equals("null")) {
+                if (empty || image == null) {
                     setGraphic(null);
                 } else {
                     try {
-                        ImageView imageView = new ImageView(
-                                new Image(path));
+                        ImageView imageView = new ImageView(image);
                         imageView.setFitWidth(40);
                         imageView.setFitHeight(40);
                         imageView.setPreserveRatio(true);
@@ -61,9 +60,7 @@ public class AnimalListController {
             {
                 button.setOnAction(event -> {
                     Animal animal = getTableView().getItems().get(getIndex());
-                    System.out.println("Opening profile: " + animal.getName());
                      ViewController.showAnimalProfile(animal);
-                    //SceneController.showAnimalProfile(animal); //TODO: uncomment when animal profile view is done
                 });
             }
 

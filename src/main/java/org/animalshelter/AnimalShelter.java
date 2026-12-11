@@ -35,7 +35,7 @@ public class AnimalShelter {
         return cageHashMap;
     }
 
-    public ObservableList<Animal> findAvailableAnimals() {
+    private ObservableList<Animal> findAvailableAnimals() {
         availableAnimals = FXCollections.observableArrayList(animals);
         for (Animal animal : animals) {
             for (Cage cage : cageHashMap.values()) {
@@ -53,5 +53,10 @@ public class AnimalShelter {
 
     public HashMap<String, Animal> getBreedMap() {
         return breedMap;
+    }
+
+    public void addToAnimalList(Animal animal) {
+        animals.add(animal);
+        availableAnimals.add(animal);
     }
 }
