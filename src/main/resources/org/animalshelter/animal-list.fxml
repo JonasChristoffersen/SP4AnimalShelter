@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.control.TableColumn?>
-<?import javafx.scene.control.TableView?>
-<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="520.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.animalshelter.controllers.AnimalListController">
+<AnchorPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="-Infinity" prefHeight="520.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.animalshelter.controllers.AnimalListController">
    <children>
-      <TableView fx:id="animalTable" prefHeight="520.0" prefWidth="800.0">
+      <TableView fx:id="animalTable" prefHeight="520.0" prefWidth="800.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
         <columns>
           <TableColumn fx:id="imageColumn" prefWidth="75.0" text="Image" />
           <TableColumn fx:id="nameColumn" prefWidth="125.0" text="Name" />
@@ -14,6 +14,9 @@
             <TableColumn fx:id="breedColumn" prefWidth="125.0" text="Breed" />
             <TableColumn fx:id="profileButtonColumn" prefWidth="100.0" text="Profile button" />
         </columns>
+         <padding>
+            <Insets right="50.0" />
+         </padding>
       </TableView>
    </children>
 </AnchorPane>

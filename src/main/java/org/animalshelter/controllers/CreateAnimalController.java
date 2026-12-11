@@ -71,8 +71,7 @@ public class CreateAnimalController {
     protected void saveButtonClick() {
         int animal_id = dataManager.getMaxAnimalID() + 1;
         Animal dog = new Dog(name.getText(), Integer.parseInt(age.getText()), checkInDateTime.getValue(), Double.parseDouble(weight.getText()), childFriendly.getValue(), dogBreed.getValue(), animalType.getValue(), animal_id, model.getBreedMap().get(dogBreed.getValue()).getImagePath());
-        model.getAnimals().add(dog);
-        model.getAvailableAnimals().add(dog);
+        model.addToAnimalList(dog);
         dataManager.saveAnimal(dog);
     }
 
