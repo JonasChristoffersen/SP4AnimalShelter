@@ -47,6 +47,10 @@ public class MainViewController {
         SceneController.showLoginScreen();
     }
 
+    public void showMainDashboard(){
+        SceneController.showMainDashboard();
+    }
+
 /*
     @FXML
     public void seeEmployeeList() throws IOException {
