@@ -46,7 +46,7 @@ public class ViewController {
     }
 
     protected static void showMenuView() {
-        FXMLLoader loader = loadView("/org/animalshelter/main-view.fxml");
+        FXMLLoader loader = loadView("/org/animalshelter/menu-view.fxml");
         MenuController controller = loader.getController();
         controller.setSession(session);
         controller.setUserID();
