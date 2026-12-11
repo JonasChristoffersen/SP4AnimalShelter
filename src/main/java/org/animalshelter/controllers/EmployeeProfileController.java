@@ -40,7 +40,7 @@ public class EmployeeProfileController {
     }
 
     @FXML
-    protected void seeEmployeeList() {
-        ViewController.showEmployeeList();
+    public void goBack() {
+        ViewController.goBack();
     }
 }

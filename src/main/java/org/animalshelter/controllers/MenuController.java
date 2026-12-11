@@ -30,6 +30,11 @@ public class MenuController {
     }
 
     @FXML
+    public void seeEmployeeProfile() {
+        ViewController.showEmployeeProfile(session.getCurrentEmployee());
+    }
+
+    @FXML
     private void seeAnimalList() {
         ViewController.showAnimalList();
     }
