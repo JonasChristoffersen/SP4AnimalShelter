@@ -4,15 +4,15 @@ import java.sql.*;
 import java.time.LocalDate;
 
 public class DBConnector {
-    Connection connection;
-    Statement statement;
+    private Connection connection;
+    private Statement statement;
 
     public DBConnector() {
         connection = makeConnection();
         statement = makeStatement();
     }
 
-    public Connection makeConnection() {
+    private Connection makeConnection() {
         String url = System.getenv("DB_URL");
         String username = System.getenv("DB_USER");
         String password = System.getenv("DB_PASSWORD");
@@ -26,8 +26,7 @@ public class DBConnector {
         return con;
     }
 
-
-    public Statement makeStatement() {
+    private Statement makeStatement() {
         Statement stm = null;
         try {
             stm = connection.createStatement();
@@ -37,30 +36,28 @@ public class DBConnector {
         return stm;
     }
 
-
-    public void executeStatement(String url) {
-        try {
-            statement.executeUpdate(url);
-        } catch (SQLException e) {
-            throw new RuntimeException(e);
-        }
+    public ResultSet loadEmployees() {
+        String sql = "SELECT name, username, password,employee_id, is_admin FROM employees";
+        return executeQuery(sql);
     }
 
-    public ResultSet loadEmployee() {
-        String sql = "SELECT name, username, password,employee_id FROM employees";
-        ResultSet rs = null;
-        rs = exceuteStatement(rs, sql);
-        return rs;
-    }
-    public ResultSet loadAnimal() {
+    public ResultSet loadAnimals() {
         String sql = "SELECT * FROM animals";
-        ResultSet rs = null;
-        rs = exceuteStatement(rs, sql);
-        return rs;
+        return executeQuery(sql);
     }
 
+    public ResultSet loadCage() {
+        String sql = "SELECT cageSize, cageType, cageID, isAvailable, occupied_by FROM cages";
+        return executeQuery(sql);
+    }
 
-    public ResultSet exceuteStatement(ResultSet rs, String sql) {
+    public ResultSet getMaxAnimalId() {
+        String sql = "SELECT MAX(animal_id) FROM animals;";
+        return executeQuery(sql);
+    }
+
+    private ResultSet executeQuery(String sql) {
+        ResultSet rs = null;
         try {
             statement.executeQuery(sql);
         } catch (SQLException e) {
@@ -73,15 +70,6 @@ public class DBConnector {
         }
         return rs;
     }
-
-    public ResultSet getMaxAnimalId() {
-        String sql = "SELECT MAX(animal_id) FROM animals;";
-        ResultSet rs = null;
-        rs = exceuteStatement(rs,sql);
-        return rs;
-    }
-
-
 
     public void insertAnimal(String[] animalData) {
         String sql = "INSERT INTO animals (name, breed, imagepath, species, animal_id, check_in_date, age, weight,is_child_friendly) " +
@@ -94,29 +82,8 @@ public class DBConnector {
                 + Integer.parseInt(animalData[6]) + "', '"
                 + Double.parseDouble(animalData[7]) + "', '"
                 + Boolean.parseBoolean(animalData[8]) + "');";
-        try {
-            statement.executeUpdate(sql);
+        executeUpdate(sql);
 
-        } catch (SQLException e) {
-            System.out.println(e.getMessage());
-        }
-
-    }
-
-    public ResultSet loadCage() {
-        String sql = "SELECT cageSize, cageType, cageID, isAvailable, occupied_by FROM cages";
-        ResultSet rs = null;
-        try {
-            statement.executeQuery(sql);
-        } catch (SQLException e) {
-            throw new RuntimeException(e);
-        }
-        try {
-            rs = statement.getResultSet();
-        } catch (SQLException e) {
-            throw new RuntimeException(e);
-        }
-        return rs;
     }
 
     public void updateCage(String[] cageData) {
@@ -130,12 +97,24 @@ public class DBConnector {
                 + "occupied_by = " + occupiedBy
                 + " WHERE cageid = " + Integer.parseInt(cageData[0]) + ";";
 
+        executeUpdate(sql);
+    }
+
+    private void executeUpdate(String sql) {
         try {
             statement.executeUpdate(sql);
 
         } catch (SQLException e) {
             System.out.println(e.getMessage());
         }
+    }
 
+    public void makeUser(String name, String username, String password, boolean isAdmin) {
+        String sql = "INSERT INTO employees (name, username, password, is_admin) VALUES('"
+                + name + "', '"
+                + username + "', '"
+                + password + "', '"
+                + isAdmin + "');";
+        executeUpdate(sql);
     }
 }

@@ -9,13 +9,13 @@ import org.animalshelter.*;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collections;
 
-public class CreateAnimalViewController {
+public class CreateAnimalController {
 
     private AnimalShelter model;
     private DataManager dataManager;
+    private Cage cageSelected;
 
     @FXML
     private ChoiceBox<String> animalType;
@@ -29,7 +29,6 @@ public class CreateAnimalViewController {
     private TextField weight;
     @FXML
     private ChoiceBox<Boolean> childFriendly;
-    private boolean isChildFriendly;
     @FXML
     private DatePicker checkInDateTime;
     @FXML
@@ -37,9 +36,9 @@ public class CreateAnimalViewController {
     @FXML
     private ImageView profilePicture;
     @FXML
-    private Button saveAnimal;
-    @FXML
     private Label descriptionText;
+    @FXML
+    ChoiceBox<Cage> cageChoiceBox;
 
     @FXML
     public void initialize() {
@@ -53,6 +52,19 @@ public class CreateAnimalViewController {
         });
 
         animalType.setOnAction(this::getBreeds);
+        dogBreed.setOnAction(this::setCages);
+    }
+
+    private void setCages(ActionEvent event) {
+        for (Cage c : model.getCageHashMap().values()) {
+            if(c.getIsAvailable()) {
+                cageChoiceBox.getItems().add(c);
+            }
+            cageChoiceBox.getSelectionModel().selectedItemProperty().addListener(
+                    (observable, oldValue, newValue) -> {
+                        cageSelected = newValue;
+                    });
+        }
     }
 
     private void getBreeds(ActionEvent event){
@@ -71,23 +83,25 @@ public class CreateAnimalViewController {
         }
     }
 
+
+
+
     @FXML
-    public void saveButtonClick() {
-        int animal_id = dataManager.getNextID();
+    protected void saveButtonClick() {
+        int animal_id = dataManager.getMaxAnimalID() + 1;
         Animal dog = new Dog(name.getText(), Integer.parseInt(age.getText()), checkInDateTime.getValue(), Double.parseDouble(weight.getText()), childFriendly.getValue(), dogBreed.getValue(), animalType.getValue(), animal_id, model.getBreedMap().get(dogBreed.getValue()).getImagePath());
         model.getAnimals().add(dog);
         model.getAvailableAnimals().add(dog);
         dataManager.saveAnimal(dog);
-
+        cageSelected.setOccupiedBy(dog);
+        dataManager.updateCage(cageSelected);
     }
 
-
-
-    public void setModel(AnimalShelter model) {
+    protected void setModel(AnimalShelter model) {
         this.model = model;
     }
 
-    public void setDataManager(DataManager dataManager) {
+    protected void setDataManager(DataManager dataManager) {
         this.dataManager = dataManager;
     }
 }

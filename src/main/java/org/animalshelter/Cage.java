@@ -7,8 +7,6 @@ public class Cage {
     private boolean isAvailable;
     private Animal occupiedBy;
 
-
-    //cageHashMap.put(cageID, new Cage(cageID,cageSize,cageType,isAvailable));
     public Cage(int cageID, String cageSize, String cageType, Boolean isAvailable, Animal occupiedBy) {
         this.cageID = cageID;
         this.cageSize = cageSize;
@@ -25,14 +23,6 @@ public class Cage {
         isAvailable = occupiedBy == null;
     }
 
-    public String getCageSize() {
-        return cageSize;
-    }
-
-    public String getCageType() {
-        return cageType;
-    }
-
     public boolean getIsAvailable() {
         return isAvailable;
     }
@@ -44,5 +34,10 @@ public class Cage {
     public void setOccupiedBy(Animal occupiedBy) {
         this.occupiedBy = occupiedBy;
         toggleAvailable();
+    }
+
+    @Override
+    public String toString() {
+        return "(" + cageID + ") " + cageSize;
     }
 }

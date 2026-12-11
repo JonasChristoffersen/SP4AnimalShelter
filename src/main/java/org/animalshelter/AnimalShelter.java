@@ -8,11 +8,9 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class AnimalShelter {
-    private String name;
     private HashMap<String,Employee> employeeHashMap;
     private HashMap<Integer, Cage> cageHashMap;
     private ObservableList<Animal> animals;
-    private ObservableList<Cage> cages;
     private ObservableList<Animal> availableAnimals;
     private HashMap<String, Animal> breedMap;
 
@@ -29,10 +27,6 @@ public class AnimalShelter {
         return animals;
     }
 
-    public ObservableList<Cage> getCages() {
-        return cages;
-    }
-
     public HashMap<String, Employee> getEmployeeHashMap() {
         return employeeHashMap;
     }
@@ -40,7 +34,6 @@ public class AnimalShelter {
     public Map<Integer, Cage> getCageHashMap() {
         return cageHashMap;
     }
-
 
     public ObservableList<Animal> findAvailableAnimals() {
         availableAnimals = FXCollections.observableArrayList(animals);
@@ -58,13 +51,7 @@ public class AnimalShelter {
         return availableAnimals;
     }
 
-
-
     public HashMap<String, Animal> getBreedMap() {
         return breedMap;
     }
 }
-
-
-
-
