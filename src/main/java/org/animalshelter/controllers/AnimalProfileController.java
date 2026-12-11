@@ -37,7 +37,6 @@ public class AnimalProfileController {
        checkInDateText.setText(String.valueOf(animal.getCheckIn()));
        idText.setText(String.valueOf(animal.getAnimalID()));
        profilePicture.setImage((animal.getImage()));
-       profilePicture.setImage(new Image(animal.getImagePath()));
        description.setText(animal.getDescription());
 
     }
