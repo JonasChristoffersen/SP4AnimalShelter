@@ -27,6 +27,8 @@ public class AnimalProfileViewController {
     private Label idText;
     @FXML
     private ImageView profilePicture;
+    @FXML
+    private Label description;
 
     public void setAnimal(Animal animal) {
        nameText.setText(animal.getName());
@@ -38,6 +40,7 @@ public class AnimalProfileViewController {
        checkInDateText.setText(String.valueOf(animal.getCheckIn()));
        idText.setText(String.valueOf(animal.getAnimalID()));
        profilePicture.setImage(new Image(animal.getImagePath()));
+       description.setText(animal.getDescription());
 
     }
 

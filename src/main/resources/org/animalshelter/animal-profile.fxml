@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.chart.*?>
+<?import javafx.geometry.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
 
 <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="520.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.animalshelter.controllers.AnimalProfileViewController">
    <children>
@@ -11,7 +12,7 @@
          <top>
             <Pane prefHeight="150.0" prefWidth="800.0" BorderPane.alignment="CENTER">
                <children>
-                  <Label layoutX="190.0" layoutY="41.0" text="name:" />
+                  <Label layoutX="190.0" layoutY="41.0" text="Name:" />
                   <ImageView fx:id="profilePicture" fitHeight="125.0" fitWidth="125.0" layoutX="14.0" layoutY="13.0" pickOnBounds="true" preserveRatio="true">
                      <image>
                         <Image url="@../../images/unknown-profile.png" />
@@ -38,13 +39,13 @@
                         </Pane>
                         <Pane prefHeight="200.0" prefWidth="200.0">
                            <children>
-                              <Label fx:id="weightText" layoutX="14.0" layoutY="10.0" text="Weight:" />
+                              <Label fx:id="weightText" layoutX="14.0" layoutY="10.0" text="Weight in kg:" />
                               <Label fx:id="weightText" layoutX="171.0" layoutY="10.0" text="XXXXXXXXXXXX" />
                            </children>
                         </Pane>
                         <Pane prefHeight="200.0" prefWidth="200.0">
                            <children>
-                              <Label layoutX="14.0" layoutY="10.0" text="is Child Freindly:" />
+                              <Label layoutX="14.0" layoutY="10.0" text="Is Child Freindly:" />
                               <Label fx:id="isChildFriendlyText" layoutX="171.0" layoutY="10.0" text="XXXXXXXXXXXX" />
                            </children>
                         </Pane>
@@ -62,46 +63,34 @@
                         </Pane>
                         <Pane prefHeight="200.0" prefWidth="200.0">
                            <children>
-                              <Label layoutX="14.0" layoutY="10.0" text="Doctor:" />
-                              <Label fx:id="titleText" layoutX="171.0" layoutY="10.0" text="XXXXXXXXXXXX" />
+                              <Label layoutX="14.0" layoutY="10.0" text="Cage:" />
+                              <Label fx:id="cage" layoutX="171.0" layoutY="10.0" text="XXXXXXXXXXXX" />
                            </children>
                         </Pane>
                         <Pane prefHeight="200.0" prefWidth="200.0">
                            <children>
-                              <Label layoutX="14.0" layoutY="10.0" text="Responsible employee:" />
-                              <Label fx:id="salaryText" layoutX="171.0" layoutY="10.0" text="XXXXXXXXXXXX" />
+                              <Label layoutX="14.0" layoutY="10.0" text="Description:" />
                            </children>
                         </Pane>
                         <Pane prefHeight="200.0" prefWidth="200.0">
                            <children>
-                              <Label layoutX="14.0" layoutY="10.0" text="Payment method:" />
-                              <Label layoutX="171.0" layoutY="10.0" text="XXXXXXXXXXXX" />
+                              <Label fx:id="description" layoutX="14.0" layoutY="6.0" prefHeight="98.0" prefWidth="375.0" />
                            </children>
                         </Pane>
-                        <Pane prefHeight="200.0" prefWidth="200.0">
-                           <children>
-                              <Label layoutX="14.0" layoutY="10.0" text="Boss:" />
-                              <Label layoutX="171.0" layoutY="10.0" text="XXXXXXXXXXXX" />
-                           </children>
-                        </Pane>
-                        <Pane prefHeight="200.0" prefWidth="200.0">
-                           <children>
-                              <Label layoutX="14.0" layoutY="10.0" text="Department" />
-                              <Label layoutX="171.0" layoutY="10.0" text="XXXXXXXXXXXX" />
-                           </children>
-                        </Pane>
+                        <Pane prefHeight="200.0" prefWidth="398.0" />
+                        <Pane prefHeight="200.0" prefWidth="200.0" />
                      </children>
                   </VBox>
-                  <VBox prefHeight="450.0" prefWidth="400.0" style="-fx-border-width: 1; -fx-border-style: solid;">
+                  <VBox alignment="CENTER" prefHeight="450.0" prefWidth="400.0" style="-fx-border-width: 1; -fx-border-style: solid;">
                      <children>
-                        <LineChart title="Salary">
-                           <xAxis>
-                              <CategoryAxis side="BOTTOM" />
-                           </xAxis>
-                           <yAxis>
-                              <NumberAxis side="LEFT" />
-                           </yAxis>
-                        </LineChart>
+                        <Label alignment="TOP_CENTER" text="Journal Entrys:" underline="true">
+                           <font>
+                              <Font size="16.0" />
+                           </font>
+                           <VBox.margin>
+                              <Insets bottom="320.0" />
+                           </VBox.margin>
+                        </Label>
                      </children></VBox>
                </children>
             </HBox>

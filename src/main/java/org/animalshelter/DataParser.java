@@ -37,6 +37,7 @@ public class DataParser {
                 String.valueOf(animal.getAge()),
                 String.valueOf(animal.getWeight()),
                 String.valueOf(animal.getIsChildFriendly())};
+
     }
 
     public String[] cageToStringArrays(Cage cage) {
