@@ -1,5 +1,7 @@
 package org.animalshelter;
 
+import javafx.scene.image.Image;
+
 import java.time.LocalDate;
 
 public abstract class Animal {
@@ -12,6 +14,7 @@ public abstract class Animal {
     private String breed;
     private String species;
     private String imagePath;
+    private Image image;
     private String description;
     private static int count = 1;
 
@@ -33,6 +36,9 @@ public abstract class Animal {
         this.species = species;
         this.animalID = animalID;
         this.imagePath = imagePath;
+        if (imagePath != null) {
+            this.image = new Image(imagePath);
+        }
     }
 
 
@@ -79,6 +85,10 @@ public abstract class Animal {
 
     public String getDescription() {
         return description;
+    }
+
+    public Image getImage() {
+        return image;
     }
 }
 
