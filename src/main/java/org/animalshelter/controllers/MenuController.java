@@ -70,6 +70,11 @@ public class MenuController {
         ViewController.showLoginScreen();
     }
 
+    @FXML
+    private void seeCreateFosterFamily() {
+        ViewController.showCreateFosterFamily();
+    }
+
     private void showMainDashboard(){
         ViewController.showMainDashboard();
     }

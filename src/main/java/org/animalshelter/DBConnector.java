@@ -122,4 +122,9 @@ public class DBConnector {
                 + isAdmin + "');";
         executeUpdate(sql);
     }
+
+    public ResultSet getMaxFosterFamilyID() {
+        String sql = "SELECT MAX(family_id) FROM foster_families;";
+        return executeQuery(sql);
+    }
 }

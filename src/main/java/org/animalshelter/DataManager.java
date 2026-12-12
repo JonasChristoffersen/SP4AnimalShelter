@@ -48,4 +48,10 @@ public class DataManager {
         String[] cageData = dataParser.cageToStringArray(cage);
         dbConnector.updateCage(cageData);
     }
+
+    public int getMaxFosterFamilyID() {
+        ResultSet rs = dbConnector.getMaxFosterFamilyID();
+        return dataParser.rsToMaxFosterFamilyID(rs);
+    }
+
 }

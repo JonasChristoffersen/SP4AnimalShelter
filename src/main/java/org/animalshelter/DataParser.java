@@ -151,4 +151,15 @@ public class DataParser {
         }
         return fosterFamilyMap;
     }
+
+    public int rsToMaxFosterFamilyID(ResultSet rs) {
+        Integer max = 0;
+        try {
+            rs.next();
+            max = rs.getInt("max");
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+        return max;
+    }
 }

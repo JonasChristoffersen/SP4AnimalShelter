@@ -70,4 +70,7 @@ public class AnimalShelter {
         animals.add(animal);
         availableAnimals.add(animal);
     }
+
+    public void addFosterFamilyToList() {
+    }
 }
