@@ -1,11 +1,13 @@
 package org.animalshelter.controllers;
 
 import javafx.event.ActionEvent;
+import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import org.animalshelter.*;
+import org.controlsfx.control.SearchableComboBox;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -21,7 +23,7 @@ public class CreateAnimalController {
     @FXML
     private ChoiceBox<String> animalType;
     @FXML
-    private ChoiceBox<String> dogBreed;
+    private SearchableComboBox<String> dogBreed;
     @FXML
     private TextField name;
     @FXML
@@ -74,19 +76,23 @@ public class CreateAnimalController {
             ArrayList<String> list = new ArrayList<>(model.getBreedMap().keySet());
             Collections.sort(list);
             dogBreed.getItems().addAll(list);
-            dogBreed.getSelectionModel().selectedItemProperty().addListener(
+            dogBreed.showingProperty().addListener(
                     (observable, oldValue, newValue) -> {
-                        String image = model.getBreedMap().get(newValue).getImagePath();
-                        profilePicture.setImage(new Image(image));
-                        String description = model.getBreedMap().get(newValue).getDescription();
-                        descriptionText.setText(description);
+                        if (newValue != true) {
+                            String value = dogBreed.getValue();
+                            if (value != null) {
+                                System.out.println(value);
+                                String image = model.getBreedMap().get(value).getImagePath();
+                                profilePicture.setImage(new Image(image));
+                                String description = model.getBreedMap().get(value).getDescription();
+                                descriptionText.setText(description);
+                            }
+                        }
                     }
             );
+
         }
     }
-
-
-
 
     @FXML
     protected void saveButtonClick() {

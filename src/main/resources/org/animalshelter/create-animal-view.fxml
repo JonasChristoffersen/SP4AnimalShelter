@@ -14,6 +14,7 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
+<?import org.controlsfx.control.SearchableComboBox?>
 
 <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="520.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.animalshelter.controllers.CreateAnimalController">
    <children>
@@ -68,11 +69,11 @@
                         <Insets left="20.0" top="20.0" />
                      </HBox.margin>
                   </Label>
-                  <ChoiceBox fx:id="dogBreed" prefWidth="150.0">
+                  <SearchableComboBox fx:id="dogBreed" prefWidth="150.0">
                      <HBox.margin>
-                        <Insets bottom="20.0" right="20.0" top="20.0" />
+                        <Insets bottom="20.0" top="20.0" />
                      </HBox.margin>
-                  </ChoiceBox>
+                  </SearchableComboBox>
                </children>
             </HBox>
             <HBox prefHeight="75.0" prefWidth="200.0">
