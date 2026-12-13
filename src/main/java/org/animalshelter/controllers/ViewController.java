@@ -106,10 +106,10 @@ public class ViewController {
     protected static void showAnimalProfile(Animal animal) {
         FXMLLoader loader = loadView("/org/animalshelter/animal-profile.fxml");
         AnimalProfileController controller = loader.getController();
+        controller.setModel(animalShelter);
         controller.setAnimal(animal);
         borderPane.setCenter(loader.getRoot());
         task = ViewController::showAnimalList;
-
     }
 
     protected static void showCreateAnimal() {
