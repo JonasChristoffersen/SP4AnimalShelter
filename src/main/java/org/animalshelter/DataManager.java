@@ -49,9 +49,16 @@ public class DataManager {
         dbConnector.updateCage(cageData);
     }
 
+    public void removeAnimal(Animal animal) {
+        String[] animalArray = dataParser.animalToStringArray(animal);
+        dbConnector.deleteAnimal(animalArray);
+    }
+
     public int getMaxFosterFamilyID() {
         ResultSet rs = dbConnector.getMaxFosterFamilyID();
         return dataParser.rsToMaxFosterFamilyID(rs);
     }
+
+
 
 }
