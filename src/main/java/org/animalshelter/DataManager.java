@@ -33,6 +33,11 @@ public class DataManager {
         return dataParser.rsToMaxAnimalID(rs);
     }
 
+    public int getMaxCageID() {
+       ResultSet rs = dbConnector.getCageMaxId();
+       return dataParser.rsToMaxCageID(rs);
+    }
+
 
     public HashMap<Integer, Cage> loadCageMap(ArrayList<Animal> animals) {
         ResultSet rs = dbConnector.loadCage();
@@ -47,6 +52,15 @@ public class DataManager {
     public void updateCage(Cage cage) {
         String[] cageData = dataParser.cageToStringArray(cage);
         dbConnector.updateCage(cageData);
+    }
+    public void saveCage(Cage cage) {
+        String[] cageData = dataParser.cageToStringSave(cage);
+        dbConnector.saveCage(cageData);
+    }
+
+    public void removeAnimal(Animal animal) {
+        String[] animalArray = dataParser.animalToStringArray(animal);
+        dbConnector.deleteAnimal(animalArray);
     }
 
     public int getMaxFosterFamilyID() {

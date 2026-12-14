@@ -10,10 +10,14 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import org.animalshelter.Animal;
 import org.animalshelter.AnimalShelter;
+import org.animalshelter.Cage;
+import org.animalshelter.DataManager;
 
 
 public class AnimalListController {
-    AnimalShelter model;
+    private AnimalShelter model;
+    private DataManager dataManager;
+
     @FXML
     private TableView<Animal> animalTable;
     @FXML
@@ -26,6 +30,8 @@ public class AnimalListController {
     private TableColumn<Animal, String> breedColumn;
     @FXML
     private TableColumn<Animal, Void> profileButtonColumn;
+    @FXML
+    private TableColumn<Animal, Void> deleteButtonColumn;
 
 
     public void initialize() {
@@ -33,6 +39,38 @@ public class AnimalListController {
         nameColumn.setCellValueFactory(new PropertyValueFactory<>("name"));
         idColumn.setCellValueFactory(new PropertyValueFactory<>("animalID"));
         breedColumn.setCellValueFactory(new PropertyValueFactory<>("breed"));
+
+        deleteButtonColumn.setCellFactory(column -> new TableCell<Animal, Void>() {
+                    private final Button deleteButton = new Button("Delete");
+                    {
+                        deleteButton.setOnAction(event -> {
+                            Animal animal = getTableView().getItems().get(getIndex());
+                            model.getAnimals().remove(animal);
+
+                            for(Cage cage : model.getCageHashMap().values()) {
+                                Animal occupant = cage.getOccupiedBy();
+                                if (occupant != null && occupant.getAnimalID() == animal.getAnimalID()) {
+                                    model.getAvailableAnimals().add(animal);
+                                    cage.setOccupiedBy(null);
+                                    dataManager.updateCage(cage);
+                                }
+                            }
+                            dataManager.removeAnimal(animal);
+                        });
+                    }
+            @Override
+            protected void updateItem(Void item, boolean empty) {
+                super.updateItem(item, empty);
+
+                if (empty) {
+                    setGraphic(null);
+                } else {
+                    setGraphic(deleteButton);
+                }
+            }
+
+        });
+
 
         imageColumn.setCellFactory(column -> new TableCell<Animal, Image>() {
             @Override
@@ -64,6 +102,9 @@ public class AnimalListController {
                 });
             }
 
+
+
+
             @Override
             protected void updateItem(Void item, boolean empty) {
                 super.updateItem(item, empty);
@@ -76,6 +117,7 @@ public class AnimalListController {
             }
         });
         profileButtonColumn.setSortable(false);
+        deleteButtonColumn.setSortable(false);
     }
 
     protected void loadData() {
@@ -86,5 +128,8 @@ public class AnimalListController {
         this.model = model;
     }
 
+    public void setDataManager(DataManager dataManager) {
+        this.dataManager = dataManager;
+    }
 }
 

@@ -114,7 +114,7 @@
                   </Pane>
                   <AnchorPane prefHeight="200.0" prefWidth="200.0">
                      <children>
-                        <Button layoutX="20.0" layoutY="87.0" mnemonicParsing="false" onAction="#seeEmployeeList" text="Go back" AnchorPane.rightAnchor="20.666666666666657" />
+                        <Button layoutX="20.0" layoutY="87.0" mnemonicParsing="false" onAction="#goBack" text="Go back" AnchorPane.rightAnchor="20.666666666666657" />
                      </children>
                   </AnchorPane>
                </children>
