@@ -132,6 +132,7 @@ public class ViewController {
         controller.setModel(animalShelter);
         controller.setDataManager(dataManager);
         borderPane.setCenter(loader.getRoot());
+        task = ViewController::showCreateAnimal;
     }
 
     protected static void showFosterFamilyList() {
@@ -140,6 +141,17 @@ public class ViewController {
         controller.setModel(animalShelter);
         controller.loadData();
         borderPane.setCenter(loader.getRoot());
+        task = ViewController::showCreateAnimal;
+    }
+
+    protected static void showFosterFamilyProfile(FosterFamily fosterFamily) {
+        FXMLLoader loader = loadView("/org/animalshelter/foster-family-profile.fxml");
+        FosterFamilyProfileController controller = loader.getController();
+        controller.setModel(animalShelter);
+        controller.setFosterFamily(fosterFamily);
+        borderPane.setCenter(loader.getRoot());
+        task = ViewController::showCreateAnimal;
+
     }
 
     public static void setStage(Stage stage) {
