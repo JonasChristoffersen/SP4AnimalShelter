@@ -6,6 +6,7 @@ import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
 import org.animalshelter.*;
 
+import javax.swing.text.View;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.net.URL;
@@ -125,6 +126,14 @@ public class ViewController {
         task.run();
     }
 
+    public static void showCreateFosterFamily() {
+        FXMLLoader loader = loadView("/org/animalshelter/create-foster-family.fxml");
+        CreateFosterFamilyController controller = loader.getController();
+        controller.setModel(animalShelter);
+        controller.setDataManager(dataManager);
+        borderPane.setCenter(loader.getRoot());
+    }
+
     protected static void showFosterFamilyList() {
         FXMLLoader loader = loadView("/org/animalshelter/foster-family-list.fxml");
         FosterFamilyListController controller = loader.getController();
@@ -159,4 +168,5 @@ public class ViewController {
     public static void setDataManager(DataManager dataManager) {
         ViewController.dataManager = dataManager;
     }
+
 }
