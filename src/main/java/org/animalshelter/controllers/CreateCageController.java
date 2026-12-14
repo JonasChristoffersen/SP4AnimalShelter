@@ -26,10 +26,12 @@ public class CreateCageController {
     }
 
     public void saveCage() {
-        int cageId = dataManager.getMaxCageID() + 1;
-        Cage c = new Cage(cageId,size.getValue(), type.getValue(), true,null);
-        model.getCageHashMap().put(cageId,c);
-        dataManager.saveCage(c);
+        if(type.getValue() != null && size.getValue() != null) {
+            int cageId = dataManager.getMaxCageID() + 1;
+            Cage c = new Cage(cageId, size.getValue(), type.getValue(), true, null);
+            model.getCageHashMap().put(cageId, c);
+            dataManager.saveCage(c);
+        }
         System.out.println("hej");
 
     }
