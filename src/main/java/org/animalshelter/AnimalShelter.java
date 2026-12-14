@@ -71,6 +71,7 @@ public class AnimalShelter {
         availableAnimals.add(animal);
     }
 
-    public void addFosterFamilyToList() {
+    public void addFosterFamilyToList(int family_id, FosterFamily fosterFamily) {
+        getFosterFamilyMap().put(family_id, fosterFamily);
     }
 }

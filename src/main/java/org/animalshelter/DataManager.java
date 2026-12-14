@@ -54,4 +54,10 @@ public class DataManager {
         return dataParser.rsToMaxFosterFamilyID(rs);
     }
 
+    public void saveFosterFamily(FosterFamily fosterFamily) {
+        String[] fosterFamilyData = dataParser.fosterFamilyToStringArray(fosterFamily);
+        dbConnector.insertFosterFamily(fosterFamilyData);
+        //        String[] animalData = dataParser.animalToStringArray(animal);
+        //        dbConnector.insertAnimal(animalData);
+    }
 }
