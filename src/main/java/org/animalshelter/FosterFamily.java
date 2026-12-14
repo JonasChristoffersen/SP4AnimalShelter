@@ -8,6 +8,7 @@ public class FosterFamily {
     private boolean hasAnimal;
     private Animal animalInCare;
 
+
     public FosterFamily(int familyID, String name, String address, boolean hasChildren, boolean hasAnimal, Animal animalInCare) {
         this.familyID = familyID;
         this.name = name;
@@ -37,7 +38,15 @@ public class FosterFamily {
         return hasAnimal;
     }
 
+    public void setHasAnimal(boolean hasAnimal) {
+        this.hasAnimal = hasAnimal;
+    }
+
     public Animal getAnimalInCare() {
         return animalInCare;
+    }
+
+    public void setAnimalInCare(Animal animalInCare) {
+        this.animalInCare = animalInCare;
     }
 }

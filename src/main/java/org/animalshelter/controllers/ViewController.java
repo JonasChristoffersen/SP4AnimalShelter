@@ -6,7 +6,6 @@ import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
 import org.animalshelter.*;
 
-import javax.swing.text.View;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.net.URL;
@@ -149,7 +148,7 @@ public class ViewController {
         FosterFamilyProfileController controller = loader.getController();
         controller.setModel(animalShelter);
         controller.setFosterFamily(fosterFamily);
-        controller.setAnimals();
+        controller.setUpForAdoptionAnimals();
         borderPane.setCenter(loader.getRoot());
         task = ViewController::showCreateAnimal;
 

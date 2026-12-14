@@ -1,6 +1,6 @@
 package org.animalshelter.controllers;
 
-import javafx.event.ActionEvent;
+import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import org.animalshelter.Animal;
@@ -8,11 +8,10 @@ import org.animalshelter.AnimalShelter;
 import org.animalshelter.FosterFamily;
 import org.controlsfx.control.SearchableComboBox;
 
-import java.util.ArrayList;
-import java.util.Collections;
-
 public class FosterFamilyProfileController {
     private AnimalShelter model;
+    private Animal selectedAnimal;
+    private FosterFamily fosterFamily;
 
     @FXML
     private Label nameText;
@@ -29,58 +28,94 @@ public class FosterFamilyProfileController {
     @FXML
     private Label animalDescription;
     @FXML
-    private SearchableComboBox<String> assignAnimal;
+    private SearchableComboBox<Animal> assignAnimal;
+
+    @FXML
+    public void initialize() {
+        assignAnimal.valueProperty().addListener((observable, oldValue, newValue) -> {
+            if (newValue != null && newValue != selectedAnimal) {
+                selectedAnimal = newValue;
+                assignAnimal();
+                /*System.out.println(newValue.toString());*/
+            }
+        });
+    }
+
+    protected void setUpForAdoptionAnimals() {
+        assignAnimal.setItems(FXCollections.observableArrayList(model.getUpForAdoptionAnimals()));
+    }
+
+    protected void setFosterFamily(FosterFamily fosterFamily) {
+        this.fosterFamily = fosterFamily;
+        nameText.setText(fosterFamily.getName());
+        addressText.setText(fosterFamily.getAddress());
+        hasChildrenText.setText(String.valueOf(fosterFamily.getHasChildren()));
+        hasAnimalText.setText(String.valueOf(fosterFamily.getHasAnimal()));
+        if (!fosterFamily.getHasAnimal()) {
+            animalInCareText.setText(null);
+            animalSpecieText.setText(null);
+            animalDescription.setText(null);
+        } else {
+            animalInCareText.setText(String.valueOf(fosterFamily.getAnimalInCare().getAnimalID()));
+            animalSpecieText.setText(fosterFamily.getAnimalInCare().getSpecies());
+            animalDescription.setText(fosterFamily.getAnimalInCare().getDescription());
+        }
+    }
+
+    @FXML
+    private void assignAnimal() {
+        if (selectedAnimal == null || fosterFamily == null) {
+            return;
+        } else if (fosterFamily.getHasAnimal()) {
+            return;
+        }
+        fosterFamily.setAnimalInCare(selectedAnimal);
+        fosterFamily.setHasAnimal(true);
+        model.getUpForAdoptionAnimals().remove(selectedAnimal);
+        selectedAnimal = null;
+        setFosterFamily(fosterFamily);
+        setUpForAdoptionAnimals();
+    }
+
+    @FXML
+    private void removeAnimal() {
+        model.getUpForAdoptionAnimals().add(fosterFamily.getAnimalInCare());
+        fosterFamily.setAnimalInCare(null);
+        fosterFamily.setHasAnimal(false);
+        setFosterFamily(fosterFamily);
+    }
+
+    public void setModel(AnimalShelter model) {
+        this.model = model;
+    }
+}
+    /*@FXML
+    private SearchableComboBox<Animal> assignAnimal;
 
     @FXML
     public void initialize() {
         assignAnimal.setOnAction(this::setUpForAdoptionAnimals);
     }
 
-    private void setUpForAdoptionAnimals(ActionEvent event) {
+    @FXML
+    private void assignAnimal() {
+        Animal selected = assignAnimal.getValue();
+        if (selected == null) {
+            return;
+        }
+        // Her har du det rigtige objekt fra upForAdoptionAnimals
+        System.out.println("Tildeler " + selected);
+    }
 
-            assignAnimal.showingProperty().addListener(
-                    (observable, oldValue, newValue) -> {
-                        if (newValue != true) {
-                            String animal = assignAnimal.getValue();
-                            if (value != null) {
-                                System.out.println(value);
-                            }
-                        }
-                    }
-            );
+    private void setUpForAdoptionAnimals(ActionEvent event) {
+        Animal selected = assignAnimal.getValue();
+        if (selected != null) {
+            System.out.println("Valgt: " + selected.getName() + " (id " + selected.getAnimalID() + ")");
+        }
     }
     protected void setAnimals() {
-        ArrayList<String> list = new ArrayList<>();
-        for(Animal a : model.getUpForAdoptionAnimals()) {
-            list.add(a.toString());
-        }
-        Collections.sort(list);
-        assignAnimal.getItems().addAll(list);
+        assignAnimal.setItems(FXCollections.observableArrayList(model.getUpForAdoptionAnimals()));
     }
-
-
-/*    private void getBreeds(ActionEvent event){
-        if (animalType.getValue().equals("Dog")){
-            ArrayList<String> list = new ArrayList<>(model.getBreedMap().keySet());
-            Collections.sort(list);
-            dogBreed.getItems().addAll(list);
-            dogBreed.showingProperty().addListener(
-                    (observable, oldValue, newValue) -> {
-                        if (newValue != true) {
-                            String value = dogBreed.getValue();
-                            if (value != null) {
-                                System.out.println(value);
-                                String image = model.getBreedMap().get(value).getImagePath();
-                                profilePicture.setImage(new Image(image));
-                                String description = model.getBreedMap().get(value).getDescription();
-                                descriptionText.setText(description);
-                            }
-                        }
-                    }
-            );
-
-        }
-    }*/
 
 
 
@@ -101,32 +136,10 @@ public class FosterFamilyProfileController {
     }
 
     @FXML
-    private void assignAnimal() {
-
-    }
-
-    @FXML
     private void removeAnimal() {
 
     }
 
     public void setModel(AnimalShelter model) {
         this.model = model;
-    }
-
-    //    protected void setAnimal(Animal animal) {
-    //        nameText.setText(animal.getName());
-    //        speciesText.setText(animal.getSpecies());
-    //        breedText.setText(animal.getBreed());
-    //        ageText.setText(String.valueOf(animal.getAge()));
-    //        weightText.setText(String.valueOf(animal.getWeight()));
-    //        isChildFriendlyText.setText(String.valueOf(animal.getIsChildFriendly()));
-    //        checkInDateText.setText(String.valueOf(animal.getCheckIn()));
-    //        idText.setText(String.valueOf(animal.getAnimalID()));
-    //        profilePicture.setImage((animal.getImage()));
-    //        description.setText(animal.getDescription());
-    //        cage.setText(getCageForAnimal(animal));
-    //
-    //    }
-
-}
+    }*/
