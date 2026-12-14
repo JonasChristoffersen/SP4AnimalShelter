@@ -54,6 +54,15 @@ public class DataParser {
                 occupiedBy};
     }
 
+    public String[] cageToStringSave(Cage cage) {
+        return new String[]{
+                String.valueOf(cage.getCageID()),
+                cage.getCageSize(),
+                cage.getCageType(),
+                String.valueOf(cage.getIsAvailable()),
+                String.valueOf(cage.getOccupiedBy())};
+    }
+
     public ArrayList<Animal> rsToAnimalList(ResultSet rs) {
         ArrayList<Animal> animals = new ArrayList<>();
         while (true) {
@@ -80,6 +89,17 @@ public class DataParser {
     }
 
     public int rsToMaxAnimalID(ResultSet rs) {
+        Integer max = 0;
+        try {
+            rs.next();
+            max = rs.getInt("max");
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+        return max;
+    }
+
+    public int rsToMaxCageID(ResultSet rs) {
         Integer max = 0;
         try {
             rs.next();
