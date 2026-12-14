@@ -149,6 +149,7 @@ public class ViewController {
         FosterFamilyProfileController controller = loader.getController();
         controller.setModel(animalShelter);
         controller.setFosterFamily(fosterFamily);
+        controller.setAnimals();
         borderPane.setCenter(loader.getRoot());
         task = ViewController::showCreateAnimal;
 

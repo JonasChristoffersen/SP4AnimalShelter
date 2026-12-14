@@ -44,16 +44,16 @@ public class CageListController {
             {
                 dropDownAnimal.setMinWidth(100);
                 assignAnimalColumn.setText("Assign animal");
-                dropDownAnimal.setItems(model.getAvailableAnimals());
+                dropDownAnimal.setItems(model.getUncagedAnimals());
                 dropDownAnimal.getSelectionModel().selectedItemProperty().addListener(
                         (observable, oldValue, newValue) -> {
                             Cage cage = getTableView().getItems().get(getIndex());
                             if (cage.getOccupiedBy() != null) {
-                                model.getAvailableAnimals().add(cage.getOccupiedBy());
+                                model.getUncagedAnimals().add(cage.getOccupiedBy());
                             }
                             cage.setOccupiedBy(newValue);
                             dataManager.updateCage(cage);
-                            model.getAvailableAnimals().remove(newValue);
+                            model.getUncagedAnimals().remove(newValue);
                             getTableView().refresh();
                         }
                 );
@@ -78,7 +78,7 @@ public class CageListController {
             {
                 button.setOnAction(event -> {
                     Cage cage = getTableView().getItems().get(getIndex());
-                    model.getAvailableAnimals().add(cage.getOccupiedBy());
+                    model.getUncagedAnimals().add(cage.getOccupiedBy());
                     cage.setOccupiedBy(null);
                     dataManager.updateCage(cage);
                     getTableView().refresh();

@@ -1,10 +1,15 @@
 package org.animalshelter.controllers;
 
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import org.animalshelter.Animal;
 import org.animalshelter.AnimalShelter;
 import org.animalshelter.FosterFamily;
+import org.controlsfx.control.SearchableComboBox;
+
+import java.util.ArrayList;
+import java.util.Collections;
 
 public class FosterFamilyProfileController {
     private AnimalShelter model;
@@ -23,6 +28,61 @@ public class FosterFamilyProfileController {
     private Label animalSpecieText;
     @FXML
     private Label animalDescription;
+    @FXML
+    private SearchableComboBox<String> assignAnimal;
+
+    @FXML
+    public void initialize() {
+        assignAnimal.setOnAction(this::setUpForAdoptionAnimals);
+    }
+
+    private void setUpForAdoptionAnimals(ActionEvent event) {
+
+            assignAnimal.showingProperty().addListener(
+                    (observable, oldValue, newValue) -> {
+                        if (newValue != true) {
+                            String animal = assignAnimal.getValue();
+                            if (value != null) {
+                                System.out.println(value);
+                            }
+                        }
+                    }
+            );
+    }
+    protected void setAnimals() {
+        ArrayList<String> list = new ArrayList<>();
+        for(Animal a : model.getUpForAdoptionAnimals()) {
+            list.add(a.toString());
+        }
+        Collections.sort(list);
+        assignAnimal.getItems().addAll(list);
+    }
+
+
+/*    private void getBreeds(ActionEvent event){
+        if (animalType.getValue().equals("Dog")){
+            ArrayList<String> list = new ArrayList<>(model.getBreedMap().keySet());
+            Collections.sort(list);
+            dogBreed.getItems().addAll(list);
+            dogBreed.showingProperty().addListener(
+                    (observable, oldValue, newValue) -> {
+                        if (newValue != true) {
+                            String value = dogBreed.getValue();
+                            if (value != null) {
+                                System.out.println(value);
+                                String image = model.getBreedMap().get(value).getImagePath();
+                                profilePicture.setImage(new Image(image));
+                                String description = model.getBreedMap().get(value).getDescription();
+                                descriptionText.setText(description);
+                            }
+                        }
+                    }
+            );
+
+        }
+    }*/
+
+
 
     protected void setFosterFamily(FosterFamily fosterFamily) {
         nameText.setText(fosterFamily.getName());
@@ -38,6 +98,16 @@ public class FosterFamilyProfileController {
             animalSpecieText.setText(fosterFamily.getAnimalInCare().getSpecies());
             animalDescription.setText(fosterFamily.getAnimalInCare().getDescription());
         }
+    }
+
+    @FXML
+    private void assignAnimal() {
+
+    }
+
+    @FXML
+    private void removeAnimal() {
+
     }
 
     public void setModel(AnimalShelter model) {

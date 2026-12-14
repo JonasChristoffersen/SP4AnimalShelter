@@ -2,6 +2,7 @@ package org.animalshelter;
 
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import org.animalshelter.controllers.FosterFamilyProfileController;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -11,7 +12,8 @@ public class AnimalShelter {
     private HashMap<String,Employee> employeeHashMap;
     private HashMap<Integer, Cage> cageHashMap;
     private ObservableList<Animal> animals;
-    private ObservableList<Animal> availableAnimals;
+    private ObservableList<Animal> uncagedAnimals;
+    private ObservableList<Animal> upForAdoptionAnimals;
     private HashMap<String, Animal> breedMap;
     private HashMap<Integer, FosterFamily> fosterFamilyMap;
 
@@ -25,9 +27,10 @@ public class AnimalShelter {
         this.employeeHashMap = employeeHashMap;
         this.animals.addAll(animals);
         this.cageHashMap = cageHashMap;
-        this.availableAnimals = findAvailableAnimals();
-        this.breedMap = breedMap;
         this.fosterFamilyMap = fosterFamilyMap;
+        this.uncagedAnimals = findUncagedAnimals();
+        this.upForAdoptionAnimals = findUpForAdoptionAnimals();
+        this.breedMap = breedMap;
     }
 
     public ObservableList<Animal> getAnimals() {
@@ -46,20 +49,36 @@ public class AnimalShelter {
         return fosterFamilyMap;
     }
 
-    private ObservableList<Animal> findAvailableAnimals() {
-        availableAnimals = FXCollections.observableArrayList(animals);
+    private ObservableList<Animal> findUncagedAnimals() {
+        uncagedAnimals = FXCollections.observableArrayList(animals);
         for (Animal animal : animals) {
             for (Cage cage : cageHashMap.values()) {
                 if (cage.getOccupiedBy() == animal) {
-                    availableAnimals.remove(animal);
+                    uncagedAnimals.remove(animal);
                 }
             }
         }
-        return availableAnimals;
+        return uncagedAnimals;
     }
 
-    public ObservableList<Animal> getAvailableAnimals() {
-        return availableAnimals;
+    public ObservableList<Animal> getUncagedAnimals() {
+        return uncagedAnimals;
+    }
+
+    private ObservableList<Animal> findUpForAdoptionAnimals() {
+        upForAdoptionAnimals =  FXCollections.observableArrayList(animals);
+        for (Animal animal : animals) {
+            for (FosterFamily fosterFamily : fosterFamilyMap.values()) {
+                if (fosterFamily.getAnimalInCare() == animal) {
+                    upForAdoptionAnimals.remove(animal);
+                }
+            }
+        }
+        return upForAdoptionAnimals;
+    }
+
+    public ObservableList<Animal> getUpForAdoptionAnimals() {
+        return upForAdoptionAnimals;
     }
 
     public HashMap<String, Animal> getBreedMap() {
@@ -68,7 +87,8 @@ public class AnimalShelter {
 
     public void addToAnimalList(Animal animal) {
         animals.add(animal);
-        availableAnimals.add(animal);
+        uncagedAnimals.add(animal);
+        upForAdoptionAnimals.add(animal);
     }
 
     public void addFosterFamilyToList() {

@@ -1,17 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.image.Image?>
-<?import javafx.scene.image.ImageView?>
-<?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.layout.BorderPane?>
-<?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.Pane?>
-<?import javafx.scene.layout.VBox?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import org.controlsfx.control.*?>
 
-<BorderPane prefHeight="520.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.animalshelter.controllers.FosterFamilyProfileController">
+<BorderPane prefHeight="520.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.animalshelter.controllers.FosterFamilyProfileController">
     <center>
         <HBox prefHeight="370.0" prefWidth="800.0" BorderPane.alignment="CENTER">
             <children>
@@ -85,6 +80,20 @@
                                 <Insets />
                             </VBox.margin>
                         </Pane>
+                  <Pane prefHeight="25.0" prefWidth="200.0" />
+                  <Pane prefHeight="25.0" prefWidth="200.0">
+                     <children>
+                        <Label layoutY="4.0" text="Assign animal:" />
+                        <SearchableComboBox fx:id="assignAnimal" layoutX="85.0" prefWidth="150.0" />
+                     </children>
+                  </Pane>
+                  <Pane prefHeight="25.0" prefWidth="200.0" />
+                  <Pane prefHeight="25.0" prefWidth="200.0">
+                     <children>
+                        <Label layoutY="4.0" text="Remove animal:" />
+                        <Button layoutX="100.0" mnemonicParsing="false" onAction="#removeAnimal" text="Remove" />
+                     </children>
+                  </Pane>
                     </children>
                 </VBox>
             </children>
