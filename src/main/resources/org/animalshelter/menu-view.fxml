@@ -97,6 +97,7 @@
             <AnchorPane prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
                <children>
                   <Button fx:id="logoutButton" layoutX="128.0" layoutY="27.0" mnemonicParsing="false" onAction="#handleLogout" text="Log out" AnchorPane.rightAnchor="0.0" />
+                  <Button layoutX="26.0" layoutY="27.0" mnemonicParsing="false" onAction="#seeEmployeeProfile" text="See profile" />
                </children>
                <padding>
                   <Insets right="14.0" />
