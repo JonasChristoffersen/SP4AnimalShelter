@@ -127,4 +127,14 @@ public class DBConnector {
         String sql = "SELECT MAX(family_id) FROM foster_families;";
         return executeQuery(sql);
     }
+
+    public void insertFosterFamily(String[] fosterFamilyData) {
+        String sql = "INSERT INTO foster_families (family_id, name, address, has_children, has_animal) " +
+                "VALUES ('" + Integer.parseInt(fosterFamilyData[0]) + "', '"
+                + fosterFamilyData[1] + "', '"
+                + fosterFamilyData[2] + "', '"
+                + Boolean.parseBoolean(fosterFamilyData[3]) + "', '"
+                + Boolean.parseBoolean(fosterFamilyData[4]) + "');";
+        executeUpdate(sql);
+    }
 }
