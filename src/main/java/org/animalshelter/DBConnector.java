@@ -155,4 +155,10 @@ public class DBConnector {
                 + Boolean.parseBoolean(fosterFamilyData[4]) + "');";
         executeUpdate(sql);
     }
+
+    public void deleteCage(int cageID) {
+        String sql = "DELETE FROM cages WHERE cageid = " + cageID;
+        executeUpdate(sql);
+    }
+
 }

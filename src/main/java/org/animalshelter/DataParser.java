@@ -191,4 +191,5 @@ public class DataParser {
                 String.valueOf(fosterFamily.getHasAnimal())
         };
     }
+
 }
