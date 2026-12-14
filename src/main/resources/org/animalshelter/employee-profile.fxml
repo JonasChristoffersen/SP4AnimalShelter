@@ -6,11 +6,11 @@
 <?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
 
-<BorderPane prefHeight="520.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.animalshelter.controllers.EmployeeProfileController">
+<BorderPane prefHeight="520.0" prefWidth="800.0" stylesheets="@../../style.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.animalshelter.controllers.EmployeeProfileController">
    <center>
       <HBox prefHeight="100.0" prefWidth="200.0" BorderPane.alignment="CENTER">
          <children>
-            <VBox prefHeight="450.0" prefWidth="400.0" style="-fx-border-width: 1; -fx-border-style: solid;" HBox.hgrow="ALWAYS">
+            <VBox prefHeight="450.0" prefWidth="400.0" style=": ;" styleClass="dashboard1-vbox" HBox.hgrow="ALWAYS">
                <children>
                   <Pane prefHeight="200.0" prefWidth="200.0">
                      <children>
@@ -74,7 +74,7 @@
                   </Pane>
                </children>
             </VBox>
-            <VBox prefHeight="450.0" prefWidth="400.0" style="-fx-border-width: 1; -fx-border-style: solid;" HBox.hgrow="ALWAYS">
+            <VBox prefHeight="450.0" prefWidth="400.0" style=": ;" styleClass="dashboard2-vbox" HBox.hgrow="ALWAYS">
                <children>
                   <LineChart title="Salary">
                     <xAxis>
