@@ -74,4 +74,9 @@ public class DataManager {
         //        String[] animalData = dataParser.animalToStringArray(animal);
         //        dbConnector.insertAnimal(animalData);
     }
+
+    public void deleteCage(Cage cage) {
+        dbConnector.deleteCage(cage.getCageID());
+
+    }
 }
