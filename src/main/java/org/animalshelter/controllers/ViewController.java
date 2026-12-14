@@ -118,6 +118,7 @@ public class ViewController {
         CreateAnimalController controller = loader.getController();
         controller.setModel(animalShelter);
         controller.setDataManager(dataManager);
+        controller.setCages();
         borderPane.setCenter(loader.getRoot());
         task = ViewController::showCreateAnimal;
     }
