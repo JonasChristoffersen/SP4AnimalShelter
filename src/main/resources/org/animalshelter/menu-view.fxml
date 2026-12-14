@@ -77,11 +77,18 @@
          <left>
             <AnchorPane prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
                <children>
-                  <ImageView fitHeight="64.0" fitWidth="60.0" layoutX="14.0" layoutY="10.0" pickOnBounds="true" preserveRatio="true" AnchorPane.leftAnchor="14.0">
-                     <image>
-                        <Image url="@Poteposten_logo.png" />
-                     </image>
-                  </ImageView>
+                  <Button layoutX="14.0" mnemonicParsing="false" onAction="#seeMainDashboard">
+                     <graphic>
+                        <ImageView fitHeight="64.0" fitWidth="60.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@Poteposten_logo.png" />
+                           </image>
+                        </ImageView>
+                     </graphic>
+                     <opaqueInsets>
+                        <Insets />
+                     </opaqueInsets>
+                  </Button>
                </children>
             </AnchorPane>
          </left>

@@ -39,6 +39,7 @@ public abstract class Animal {
         if (imagePath != null) {
             this.image = new Image(imagePath);
         }
+        this.description = description;
     }
 
 
