@@ -162,4 +162,13 @@ public class DataParser {
         }
         return max;
     }
+
+    public String[] fosterFamilyToStringArray(FosterFamily fosterFamily) {
+        return new String[]{String.valueOf(fosterFamily.getFamilyID()),
+                fosterFamily.getName(),
+                fosterFamily.getAddress(),
+                String.valueOf(fosterFamily.getHasChildren()),
+                String.valueOf(fosterFamily.getHasAnimal())
+        };
+    }
 }
