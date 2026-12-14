@@ -56,10 +56,10 @@ public class CreateAnimalController {
         });
 
         animalType.setOnAction(this::getBreeds);
-        dogBreed.setOnAction(this::setCages);
+
     }
 
-    private void setCages(ActionEvent event) {
+    protected void setCages() {
         for (Cage c : model.getCageHashMap().values()) {
             if(c.getIsAvailable()) {
                 cageChoiceBox.getItems().add(c);
