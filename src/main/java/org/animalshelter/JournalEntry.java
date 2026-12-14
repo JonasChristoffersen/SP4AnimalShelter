@@ -33,4 +33,8 @@ public class JournalEntry {
     public String getJournalEntryType() {
         return journalEntryType;
     }
+
+    public LocalDate getDate() {
+        return date;
+    }
 }
