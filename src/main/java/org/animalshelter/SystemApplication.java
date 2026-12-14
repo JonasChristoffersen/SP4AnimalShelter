@@ -1,5 +1,6 @@
 package org.animalshelter;
 
+import javafx.scene.image.Image;
 import javafx.stage.Stage;
 import org.animalshelter.controllers.ViewController;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
@@ -18,6 +19,7 @@ public class SystemApplication {
     private DogAPIClient dogApi;
 
     public void start(Stage stage) {
+        stage.getIcons().add(new Image(getClass().getResourceAsStream("Poteposten_logo.png")));
         createObjects();
         setMinSize(stage);
         initializeSceneController(stage);

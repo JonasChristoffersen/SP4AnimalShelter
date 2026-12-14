@@ -36,6 +36,15 @@
                   </ImageView>
                </graphic>
             </Button>
+            <Button alignment="BOTTOM_LEFT" layoutX="20.0" layoutY="150.0" mnemonicParsing="false" onAction="#showCreateCage" prefWidth="180.0" text="Create cage">
+               <graphic>
+                  <ImageView fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@Poteposten_icon_create_cage.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+            </Button>
             <Button alignment="BOTTOM_LEFT" mnemonicParsing="false" onAction="#seeFosterFamilyList" prefWidth="180.0" text="Foster families">
                <graphic>
                   <ImageView fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">

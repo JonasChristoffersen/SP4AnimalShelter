@@ -29,7 +29,7 @@
                         <Insets bottom="300.0" left="80.0" right="50.0" />
                     </BorderPane.margin>
                     <image>
-                        <Image url="@Poteposten_icon_create_foster_family.png" />
+                        <Image url="@Poteposten_icon_create_cage.png" />
                     </image>
                 </ImageView>
             </left>
