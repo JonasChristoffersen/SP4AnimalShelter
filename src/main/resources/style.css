@@ -1,0 +1,60 @@
+.root {
+    -brand-color: #B5613A;
+}
+
+.button {
+    -fx-background-color: derive(-brand-color, 20%);
+    -fx-background-radius: 8;
+    -fx-text-fill: white;
+    -fx-padding: 8 16;
+    -fx-cursor: hand;
+}
+
+.dashboard1-vbox{
+    -fx-border-color: derive(-brand-color, 90%);
+    -fx-border-radius: 30 30 0 0;
+}
+.dashboard2-vbox{
+    -fx-border-color: derive(-brand-color, 90%);
+    -fx-border-radius: 30 30 0 0;
+}
+.dashboard3-vbox{
+    -fx-border-color: derive(-brand-color, 90%);
+    -fx-border-radius: 0 0 0 0;
+}
+.dashboard4-vbox{
+    -fx-border-color: derive(-brand-color, 90%);
+    -fx-border-radius: 0 0 0 0;
+}
+
+.menu-vbox {
+    -fx-background-color: derive(-brand-color, 70%);
+    -fx-background-radius: 0 30 0 0;
+}
+
+
+.menu-vbox .button {
+    -fx-background-color: derive(-brand-color, 90%);
+    -fx-background-insets: 0;
+    -fx-background-radius: 30 30 30 30;
+    -fx-cursor: hand;
+}
+
+.menu-vbox .button:hover {
+    -fx-background-color: derive(-brand-color, 65%);
+}
+
+.menu-vbox .button:pressed {
+    -fx-background-color: derive(-brand-color, 55%);
+}
+
+.menu-vbox .button:focused {
+    -fx-background-color: derive(-brand-color, 80%);
+}
+
+.logo-button {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+    -fx-cursor: hand;
+}
