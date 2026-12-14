@@ -127,6 +127,11 @@ public class DBConnector {
         String sql = "SELECT MAX(family_id) FROM foster_families;";
         return executeQuery(sql);
     }
+    public void deleteAnimal(String[] animal) {
+        String sql = "DELETE FROM animals WHERE animal_id =" + animal[4];
+        executeUpdate(sql);
+    }
+
 
     public void insertFosterFamily(String[] fosterFamilyData) {
         String sql = "INSERT INTO foster_families (family_id, name, address, has_children, has_animal) " +

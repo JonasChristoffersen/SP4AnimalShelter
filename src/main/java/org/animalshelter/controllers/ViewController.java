@@ -74,6 +74,7 @@ public class ViewController {
         AnimalListController controller = loader.getController();
         controller.setModel(animalShelter);
         controller.loadData();
+        controller.setDataManager(dataManager);
         borderPane.setCenter(loader.getRoot());
         task = ViewController::showAnimalList;
     }
