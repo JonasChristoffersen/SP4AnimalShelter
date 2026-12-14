@@ -3,9 +3,12 @@ package org.animalshelter.controllers;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.VBox;
 import org.animalshelter.Animal;
 import org.animalshelter.AnimalShelter;
 import org.animalshelter.Cage;
+import org.animalshelter.JournalEntry;
 
 public class AnimalProfileController {
     AnimalShelter model;
@@ -32,6 +35,8 @@ public class AnimalProfileController {
     private Label description;
     @FXML
     private Label cage;
+    @FXML
+    private VBox journalEntries;
 
     protected void setAnimal(Animal animal) {
         nameText.setText(animal.getName());
@@ -66,4 +71,19 @@ public class AnimalProfileController {
         }
         return "Animal not in a cage";
     }
+
+    @FXML
+    protected void addJournalEntries(Animal animal) {
+        journalEntries.getChildren().clear();
+        for(JournalEntry j : model.getEntryMap().get(animal)) {
+            HBox row = new HBox(10);
+            row.getChildren().addAll(
+                    new Label()
+            );
+            journalEntries.getChildren().add(row);
+        }
+    }
+
+
+
 }

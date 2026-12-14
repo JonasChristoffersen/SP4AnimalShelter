@@ -60,7 +60,7 @@
                   </Pane>
                </children>
             </VBox>
-            <VBox alignment="TOP_CENTER" prefHeight="370.0" prefWidth="400.0" styleClass="dashboard2-vbox" HBox.hgrow="ALWAYS">
+            <VBox fx:id="journalEntries" alignment="TOP_CENTER" prefHeight="370.0" prefWidth="400.0" styleClass="dashboard2-vbox" HBox.hgrow="ALWAYS">
                <children>
                   <HBox alignment="TOP_CENTER" maxHeight="-Infinity" prefHeight="25.0" prefWidth="400.0">
                      <children>

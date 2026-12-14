@@ -74,6 +74,10 @@ public class MenuController {
         session.setCurrentUser(null);
         ViewController.showLoginScreen();
     }
+    @FXML
+    public void showCreateJournalEntry() {
+        ViewController.showCreateJournalEntry();
+    }
 
     @FXML
     private void seeCreateFosterFamily() {

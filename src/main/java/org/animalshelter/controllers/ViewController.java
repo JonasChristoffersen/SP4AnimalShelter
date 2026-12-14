@@ -119,6 +119,7 @@ public class ViewController {
         AnimalProfileController controller = loader.getController();
         controller.setModel(animalShelter);
         controller.setAnimal(animal);
+        controller.addJournalEntries(animal);
         borderPane.setCenter(loader.getRoot());
         task = ViewController::showAnimalList;
     }
@@ -146,6 +147,16 @@ public class ViewController {
         FosterFamilyListController controller = loader.getController();
         controller.setModel(animalShelter);
         controller.loadData();
+        borderPane.setCenter(loader.getRoot());
+    }
+
+    protected static void showCreateJournalEntry() {
+        FXMLLoader loader = loadView("/org/animalshelter/create-journal-entry.fxml");
+        CreateJournalEntryController controller = loader.getController();
+        controller.setModel(animalShelter);
+        controller.setAnimals();
+        controller.setTypes();
+        controller.setSession(session);
         borderPane.setCenter(loader.getRoot());
     }
 
