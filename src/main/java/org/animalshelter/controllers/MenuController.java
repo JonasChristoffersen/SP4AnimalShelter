@@ -55,6 +55,11 @@ public class MenuController {
     }
 
     @FXML
+    public void showCreateCage() {
+        ViewController.showCreateCage();
+    }
+
+    @FXML
     private void seeCreateAnimal() {
         ViewController.showCreateAnimal();
     }

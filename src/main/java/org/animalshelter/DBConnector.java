@@ -61,6 +61,11 @@ public class DBConnector {
         return executeQuery(sql);
     }
 
+    public ResultSet getCageMaxId() {
+        String sql = "SELECT MAX(cageid) FROM cages;";
+        return executeQuery(sql);
+    }
+
     private ResultSet executeQuery(String sql) {
         ResultSet rs = null;
         try {
@@ -102,6 +107,14 @@ public class DBConnector {
                 + "occupied_by = " + occupiedBy
                 + " WHERE cageid = " + Integer.parseInt(cageData[0]) + ";";
 
+        executeUpdate(sql);
+    }
+
+    public void saveCage(String[] cageData) {
+        String sql = "INSERT INTO cages(cageid, cagesize, cagetype) VALUES('"
+                + cageData[0] + "', '"
+                + cageData[1] + "', '"
+                + cageData[2] + "');";
         executeUpdate(sql);
     }
 

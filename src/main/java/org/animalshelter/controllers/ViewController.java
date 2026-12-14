@@ -89,6 +89,15 @@ public class ViewController {
         task = ViewController::showCageList;
     }
 
+    protected static void showCreateCage() {
+        FXMLLoader loader = loadView("/org/animalshelter/create-cage-view.fxml");
+        CreateCageController controller = loader.getController();
+        controller.setModel(animalShelter);
+        controller.setDataManager(dataManager);
+        borderPane.setCenter(loader.getRoot());
+
+    }
+
     protected static void showEmployeeList() {
         FXMLLoader loader = loadView("/org/animalshelter/employee-list.fxml");
         EmployeeListController controller = loader.getController();
@@ -123,10 +132,6 @@ public class ViewController {
         task = ViewController::showCreateAnimal;
     }
 
-    protected static void goBack() {
-        task.run();
-    }
-
     public static void showCreateFosterFamily() {
         FXMLLoader loader = loadView("/org/animalshelter/create-foster-family.fxml");
         CreateFosterFamilyController controller = loader.getController();
@@ -143,6 +148,9 @@ public class ViewController {
         borderPane.setCenter(loader.getRoot());
     }
 
+    protected static void goBack() {
+        task.run();
+    }
     public static void setStage(Stage stage) {
         ViewController.stage = stage;
     }
