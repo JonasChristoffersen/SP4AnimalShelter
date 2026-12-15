@@ -54,6 +54,7 @@ public class ViewController {
         controller.setSession(session);
         controller.setUserID();
         controller.adminRights();
+        controller.setAnimals(animalShelter.getAnimals());
         Scene scene = new Scene(loader.getRoot());
         stage.setScene(scene);
         stage.show();
