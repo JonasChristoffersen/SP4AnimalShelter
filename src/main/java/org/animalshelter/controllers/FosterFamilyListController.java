@@ -46,7 +46,7 @@ public class FosterFamilyListController {
                 button.setOnAction(event -> {
                     FosterFamily fosterFamily = getTableView().getItems().get(getIndex());
                     System.out.println("Opening profile: " + fosterFamily.getName());
-                    //ViewController.showAnimalProfile(animal);
+                    ViewController.showFosterFamilyProfile(fosterFamily);
                 });
             }
 
