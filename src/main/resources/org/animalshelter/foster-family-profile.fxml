@@ -6,11 +6,11 @@
 <?import javafx.scene.layout.*?>
 <?import org.controlsfx.control.*?>
 
-<BorderPane prefHeight="520.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.animalshelter.controllers.FosterFamilyProfileController">
+<BorderPane prefHeight="520.0" prefWidth="800.0" stylesheets="@../../style.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.animalshelter.controllers.FosterFamilyProfileController">
     <center>
         <HBox prefHeight="370.0" prefWidth="800.0" BorderPane.alignment="CENTER">
             <children>
-                <VBox prefHeight="370.0" prefWidth="400.0" style="-fx-border-width: 1; -fx-border-style: solid;" HBox.hgrow="ALWAYS">
+                <VBox prefHeight="370.0" prefWidth="400.0" styleClass="fosterFamily-vbox" HBox.hgrow="ALWAYS">
                     <children>
                         <Pane maxHeight="-Infinity" prefHeight="30.0" prefWidth="200.0" VBox.vgrow="NEVER">
                             <children>
@@ -68,7 +68,7 @@
                         <Image url="@../../images/unknown-profile.png" />
                     </image>
                 </ImageView>
-                <Button layoutX="726.0" layoutY="17.0" mnemonicParsing="false" text="Go back" AnchorPane.rightAnchor="14.0" AnchorPane.topAnchor="14.0" />
+                <Button layoutX="726.0" layoutY="17.0" mnemonicParsing="false" onAction="#goBack" text="Go back" AnchorPane.rightAnchor="14.0" AnchorPane.topAnchor="14.0" />
                 <VBox alignment="CENTER" layoutX="154.0" layoutY="37.0" prefHeight="75.0" prefWidth="200.0">
                     <children>
                         <Pane prefHeight="25.0" prefWidth="200.0">
