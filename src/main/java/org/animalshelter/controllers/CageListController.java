@@ -30,6 +30,8 @@ public class CageListController {
     private TableColumn<Cage, Animal> occupiedByColumn;
     @FXML
     private TableColumn<Cage, Void> emptyCageColumn;
+    @FXML
+    private TableColumn<Cage, Void> deleteCageColumn;
 
     public void initialize() {
         idColumn.setCellValueFactory(new PropertyValueFactory<>("cageID"));
@@ -97,6 +99,32 @@ public class CageListController {
             }
         });
         emptyCageColumn.setSortable(false);
+
+        deleteCageColumn.setCellFactory(column -> new TableCell<>() {
+            private final Button button = new Button("Delete cage");
+            {
+                button.setOnAction(event -> {
+                    Cage cage = getTableView().getItems().get(getIndex());
+                    cage.setOccupiedBy(null);
+                    dataManager.updateCage(cage);
+                    dataManager.deleteCage(cage);
+                    model.getCageHashMap().remove(cage.getCageID());
+                    ViewController.showCageList(); //Ikke gik Mathias, det her er ikke den rigtigte løsning :) BH:Andreas
+                });
+            }
+            @Override
+            protected void updateItem(Void item, boolean empty) {
+                super.updateItem(item, empty);
+
+                if (empty) {
+                    setGraphic(null);
+                } else {
+                    setGraphic(button);
+                }
+            }
+        });
+
+
     }
 
     protected void loadData() {

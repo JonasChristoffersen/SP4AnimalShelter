@@ -55,6 +55,11 @@ public class MenuController {
     }
 
     @FXML
+    public void showCreateCage() {
+        ViewController.showCreateCage();
+    }
+
+    @FXML
     private void seeCreateAnimal() {
         ViewController.showCreateAnimal();
     }
@@ -68,6 +73,10 @@ public class MenuController {
     private void handleLogout() {
         session.setCurrentUser(null);
         ViewController.showLoginScreen();
+    }
+    @FXML
+    public void showCreateJournalEntry() {
+        ViewController.showCreateJournalEntry();
     }
 
     @FXML

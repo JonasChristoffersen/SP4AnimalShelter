@@ -5,69 +5,79 @@
 <?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
 
-<BorderPane fx:id="borderPane" prefHeight="600.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.animalshelter.controllers.MenuController">
+<BorderPane fx:id="borderPane" prefHeight="600.0" prefWidth="1000.0" stylesheets="@../../style.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.animalshelter.controllers.MenuController">
    <left>
-      <Pane prefHeight="520.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+      <VBox prefHeight="1000.0" prefWidth="200.0" spacing="20.0" styleClass="menu-vbox">
          <children>
-            <VBox prefHeight="520.0" prefWidth="200.0" spacing="20.0">
-               <children>
-                  <Button alignment="BOTTOM_LEFT" mnemonicParsing="false" onAction="#seeAnimalList" prefWidth="180.0" text="Animals">
-                     <graphic>
-                        <ImageView fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
-                           <image>
-                              <Image url="@Poteposten_icon_animals.png" />
-                           </image></ImageView>
-                     </graphic>
-                  </Button>
-                  <Button alignment="BOTTOM_LEFT" mnemonicParsing="false" onAction="#seeCreateAnimal" prefWidth="180.0" text="Create Animal">
-                     <graphic>
-                        <ImageView fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
-                           <image>
-                              <Image url="@Poteposten_icon_create_animal.png" />
-                           </image>
-                        </ImageView>
-                     </graphic>
-                  </Button>
-                  <Button alignment="BOTTOM_LEFT" mnemonicParsing="false" onAction="#showCageList" prefWidth="180.0" text="Cages">
-                     <graphic>
-                        <ImageView fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
-                           <image>
-                              <Image url="@Poteposten_icon_cages.png" />
-                           </image></ImageView>
-                     </graphic>
-                  </Button>
-                  <Button alignment="BOTTOM_LEFT" mnemonicParsing="false" onAction="#seeFosterFamilyList" prefWidth="180.0" text="Foster families">
-                     <graphic>
-                        <ImageView fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
-                           <image>
-                              <Image url="@Poteposten_icon_foster_family.png" />
-                           </image>
-                        </ImageView>
-                     </graphic></Button>
-                  <Button alignment="BOTTOM_LEFT" mnemonicParsing="false" onAction="#seeCreateFosterFamily" prefWidth="180.0" text="Create foster family">
-                     <graphic>
-                        <ImageView fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
-                           <image>
-                              <Image url="@Poteposten_icon_create_foster_family.png" />
-                           </image>
-                        </ImageView>
-                     </graphic>
-                  </Button>
-                  <Button fx:id="employeeListButton" alignment="BOTTOM_LEFT" mnemonicParsing="false" onAction="#seeEmployeeList" prefWidth="180.0" text="Employees">
-                     <graphic>
-                        <ImageView fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
-                           <image>
-                              <Image url="@Poteposten_icon_employees.png" />
-                           </image></ImageView>
-                     </graphic>
-                  </Button>
-               </children>
-               <padding>
-                  <Insets bottom="10.0" left="10.0" top="20.0" />
-               </padding>
-            </VBox>
+            <Button alignment="BOTTOM_LEFT" mnemonicParsing="false" onAction="#seeAnimalList" prefWidth="180.0" text="Animals">
+               <graphic>
+                  <ImageView fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@Poteposten_icon_animals.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+            </Button>
+            <Button alignment="BOTTOM_LEFT" mnemonicParsing="false" onAction="#seeCreateAnimal" prefWidth="180.0" text="Create Animal">
+               <graphic>
+                  <ImageView fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@Poteposten_icon_create_animal.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+            </Button>
+            <Button alignment="BOTTOM_LEFT" mnemonicParsing="false" onAction="#showCageList" prefWidth="180.0" text="Cages">
+               <graphic>
+                  <ImageView fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@Poteposten_icon_cages.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+            </Button>
+            <Button alignment="BOTTOM_LEFT" layoutX="20.0" layoutY="150.0" mnemonicParsing="false" onAction="#showCreateCage" prefWidth="180.0" text="Create cage">
+               <graphic>
+                  <ImageView fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@Poteposten_icon_create_cage.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+            </Button>
+            <Button alignment="BOTTOM_LEFT" mnemonicParsing="false" onAction="#seeFosterFamilyList" prefWidth="180.0" text="Foster families">
+               <graphic>
+                  <ImageView fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@Poteposten_icon_foster_family.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+            </Button>
+            <Button alignment="BOTTOM_LEFT" mnemonicParsing="false" onAction="#seeCreateFosterFamily" prefWidth="180.0" text="Create foster family">
+               <graphic>
+                  <ImageView fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@Poteposten_icon_create_foster_family.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+            </Button>
+            <Button fx:id="employeeListButton" alignment="BOTTOM_LEFT" mnemonicParsing="false" onAction="#seeEmployeeList" prefWidth="180.0" text="Employees">
+               <graphic>
+                  <ImageView fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@Poteposten_icon_employees.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+            </Button>
+            <Button mnemonicParsing="false" onAction="#showCreateJournalEntry" text="Button" />
          </children>
-      </Pane>
+         <padding>
+            <Insets bottom="10.0" left="10.0" top="20.0" />
+         </padding>
+      </VBox>
    </left>
    <center>
       <Pane prefHeight="520.0" prefWidth="800.0" BorderPane.alignment="CENTER" />
@@ -77,9 +87,9 @@
          <left>
             <AnchorPane prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
                <children>
-                  <Button layoutX="14.0" mnemonicParsing="false" onAction="#seeMainDashboard">
+                  <Button layoutX="14.0" mnemonicParsing="false" onAction="#seeMainDashboard" styleClass="logo-button">
                      <graphic>
-                        <ImageView fitHeight="64.0" fitWidth="60.0" pickOnBounds="true" preserveRatio="true">
+                        <ImageView fitHeight="64.0" fitWidth="60.0" pickOnBounds="true" preserveRatio="true" styleClass="logo-button">
                            <image>
                               <Image url="@Poteposten_logo.png" />
                            </image>
@@ -96,6 +106,7 @@
             <AnchorPane prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
                <children>
                   <Button fx:id="logoutButton" layoutX="128.0" layoutY="27.0" mnemonicParsing="false" onAction="#handleLogout" text="Log out" AnchorPane.rightAnchor="0.0" />
+                  <Button layoutX="26.0" layoutY="27.0" mnemonicParsing="false" onAction="#seeEmployeeProfile" text="See profile" />
                </children>
                <padding>
                   <Insets right="14.0" />

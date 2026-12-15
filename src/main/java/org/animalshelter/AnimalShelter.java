@@ -16,6 +16,7 @@ public class AnimalShelter {
     private ObservableList<Animal> upForAdoptionAnimals;
     private HashMap<String, Animal> breedMap;
     private HashMap<Integer, FosterFamily> fosterFamilyMap;
+    private HashMap<Animal, ArrayList<JournalEntry>> entryMap;
 
     public AnimalShelter(HashMap<String, Employee> employeeHashMap,
                          ArrayList<Animal> animals,
@@ -31,6 +32,7 @@ public class AnimalShelter {
         this.uncagedAnimals = findUncagedAnimals();
         this.upForAdoptionAnimals = findUpForAdoptionAnimals();
         this.breedMap = breedMap;
+        this.entryMap = new HashMap<>();
     }
 
     public ObservableList<Animal> getAnimals() {
@@ -91,6 +93,11 @@ public class AnimalShelter {
         upForAdoptionAnimals.add(animal);
     }
 
-    public void addFosterFamilyToList() {
+    public void addFosterFamilyToList(int family_id, FosterFamily fosterFamily) {
+        getFosterFamilyMap().put(family_id, fosterFamily);
+    }
+
+    public HashMap<Animal, ArrayList<JournalEntry>> getEntryMap() {
+        return entryMap;
     }
 }

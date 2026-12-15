@@ -1,11 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.control.TableColumn?>
-<?import javafx.scene.control.TableView?>
-<?import javafx.scene.layout.BorderPane?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
 
-<BorderPane prefHeight="520.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.animalshelter.controllers.AnimalListController">
+<BorderPane prefHeight="520.0" prefWidth="800.0" stylesheets="@../../style.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.animalshelter.controllers.AnimalListController">
    <center>
         <TableView fx:id="animalTable" prefHeight="520.0" prefWidth="800.0" BorderPane.alignment="CENTER">
             <columns>
@@ -14,6 +13,7 @@
                 <TableColumn fx:id="idColumn" prefWidth="75.0" text="ID" />
                 <TableColumn fx:id="breedColumn" prefWidth="150.0" text="Breed" />
                 <TableColumn fx:id="profileButtonColumn" prefWidth="50.0" text="Profile" />
+            <TableColumn fx:id="deleteButtonColumn" prefWidth="75.0" text="Delete" />
             </columns>
         </TableView>
    </center>

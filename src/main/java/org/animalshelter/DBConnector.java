@@ -61,6 +61,11 @@ public class DBConnector {
         return executeQuery(sql);
     }
 
+    public ResultSet getCageMaxId() {
+        String sql = "SELECT MAX(cageid) FROM cages;";
+        return executeQuery(sql);
+    }
+
     private ResultSet executeQuery(String sql) {
         ResultSet rs = null;
         try {
@@ -105,6 +110,14 @@ public class DBConnector {
         executeUpdate(sql);
     }
 
+    public void saveCage(String[] cageData) {
+        String sql = "INSERT INTO cages(cageid, cagesize, cagetype) VALUES('"
+                + cageData[0] + "', '"
+                + cageData[1] + "', '"
+                + cageData[2] + "');";
+        executeUpdate(sql);
+    }
+
     private void executeUpdate(String sql) {
         try {
             statement.executeUpdate(sql);
@@ -127,4 +140,25 @@ public class DBConnector {
         String sql = "SELECT MAX(family_id) FROM foster_families;";
         return executeQuery(sql);
     }
+    public void deleteAnimal(String[] animal) {
+        String sql = "DELETE FROM animals WHERE animal_id =" + animal[4];
+        executeUpdate(sql);
+    }
+
+
+    public void insertFosterFamily(String[] fosterFamilyData) {
+        String sql = "INSERT INTO foster_families (family_id, name, address, has_children, has_animal) " +
+                "VALUES ('" + Integer.parseInt(fosterFamilyData[0]) + "', '"
+                + fosterFamilyData[1] + "', '"
+                + fosterFamilyData[2] + "', '"
+                + Boolean.parseBoolean(fosterFamilyData[3]) + "', '"
+                + Boolean.parseBoolean(fosterFamilyData[4]) + "');";
+        executeUpdate(sql);
+    }
+
+    public void deleteCage(int cageID) {
+        String sql = "DELETE FROM cages WHERE cageid = " + cageID;
+        executeUpdate(sql);
+    }
+
 }

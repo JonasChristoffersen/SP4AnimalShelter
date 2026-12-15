@@ -1,11 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.control.TableColumn?>
-<?import javafx.scene.control.TableView?>
-<?import javafx.scene.layout.BorderPane?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
 
-<BorderPane prefHeight="520.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.animalshelter.controllers.CageListController">
+<BorderPane prefHeight="520.0" prefWidth="800.0" stylesheets="@../../style.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.animalshelter.controllers.CageListController">
    <center>
         <TableView fx:id="cageTable" prefHeight="520.0" prefWidth="800.0" BorderPane.alignment="CENTER">
             <columns>
@@ -16,6 +15,7 @@
                 <TableColumn fx:id="assignAnimalColumn" prefWidth="100.0" text="assignAnimal" />
                 <TableColumn fx:id="emptyCageColumn" prefWidth="75.0" text="emptyCage" />
                 <TableColumn fx:id="occupiedByColumn" prefWidth="150.0" text="occupiedBy" />
+            <TableColumn fx:id="deleteCageColumn" prefWidth="75.0" text="Delete" />
             </columns>
         </TableView>
    </center>

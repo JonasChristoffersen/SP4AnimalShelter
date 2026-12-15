@@ -6,81 +6,77 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="520.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.animalshelter.controllers.CreateFosterFamilyController">
-   <children>
-      <BorderPane prefHeight="200.0" prefWidth="200.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
-         <top>
-            <HBox prefHeight="100.0" prefWidth="800.0" BorderPane.alignment="CENTER">
+<BorderPane prefHeight="520.0" prefWidth="800.0" stylesheets="@../../style.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.animalshelter.controllers.CreateFosterFamilyController">
+   <left>
+      <HBox prefHeight="100.0" prefWidth="800.0" BorderPane.alignment="CENTER">
+         <children>
+            <Pane prefHeight="520.0" prefWidth="400.0">
                <children>
-                  <Label alignment="CENTER" contentDisplay="CENTER" text="Create new foster family">
-                     <HBox.margin>
-                        <Insets bottom="50.0" left="50.0" right="50.0" top="50.0" />
-                     </HBox.margin>
+                  <Label alignment="CENTER" contentDisplay="CENTER" layoutX="101.0" layoutY="56.0" text="Create new foster family">
                      <font>
                         <Font size="18.0" />
                      </font>
                   </Label>
+                  <ImageView fx:id="profilePicture" fitHeight="220.0" fitWidth="222.0" layoutX="82.0" layoutY="130.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@Poteposten_icon_create_foster_family.png" />
+                     </image>
+                  </ImageView>
                </children>
-            </HBox>
-         </top>
-         <left>
-            <ImageView fx:id="profilePicture" fitHeight="220.0" fitWidth="222.0" pickOnBounds="true" preserveRatio="true" BorderPane.alignment="CENTER">
-               <BorderPane.margin>
-                  <Insets bottom="300.0" left="80.0" right="50.0" />
-               </BorderPane.margin>
-               <image>
-                  <Image url="@Poteposten_icon_create_foster_family.png" />
-               </image>
-            </ImageView>
-         </left>
-      </BorderPane>
-      <Separator layoutX="408.0" layoutY="273.0" orientation="VERTICAL" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" />
-      <VBox layoutX="399.0" layoutY="1.0" prefHeight="520.0" prefWidth="404.0" AnchorPane.bottomAnchor="-1.0" AnchorPane.leftAnchor="399.0" AnchorPane.rightAnchor="-3.0" AnchorPane.topAnchor="1.0">
-         <children>
-            <HBox prefHeight="75.0" prefWidth="200.0">
+            </Pane>
+            <Separator orientation="VERTICAL" />
+            <VBox prefHeight="520.0" prefWidth="404.0">
                <children>
-                  <Label prefWidth="150.0" text="Name: ">
-                     <HBox.margin>
-                        <Insets left="20.0" top="20.0" />
-                     </HBox.margin>
-                  </Label>
-                  <TextField fx:id="name">
-                     <HBox.margin>
-                        <Insets bottom="20.0" right="20.0" top="20.0" />
-                     </HBox.margin>
-                  </TextField>
+                  <HBox prefHeight="75.0" prefWidth="200.0">
+                     <children>
+                        <Label prefWidth="150.0" text="Name: ">
+                           <HBox.margin>
+                              <Insets left="20.0" top="25.0" />
+                           </HBox.margin>
+                        </Label>
+                        <TextField fx:id="name">
+                           <HBox.margin>
+                              <Insets bottom="20.0" right="20.0" top="20.0" />
+                           </HBox.margin>
+                        </TextField>
+                     </children>
+                  </HBox>
+                  <HBox prefHeight="75.0" prefWidth="200.0">
+                     <children>
+                        <Label prefWidth="150.0" text="Address: ">
+                           <HBox.margin>
+                              <Insets left="20.0" top="25.0" />
+                           </HBox.margin>
+                        </Label>
+                        <TextField fx:id="address">
+                           <HBox.margin>
+                              <Insets bottom="20.0" right="20.0" top="20.0" />
+                           </HBox.margin>
+                        </TextField>
+                     </children>
+                  </HBox>
+                  <HBox prefHeight="75.0" prefWidth="200.0">
+                     <children>
+                        <Label prefWidth="150.0" text="Has children:">
+                           <HBox.margin>
+                              <Insets left="20.0" top="25.0" />
+                           </HBox.margin>
+                        </Label>
+                        <ChoiceBox fx:id="hasChildren" prefWidth="150.0">
+                           <HBox.margin>
+                              <Insets bottom="20.0" right="20.0" top="20.0" />
+                           </HBox.margin>
+                        </ChoiceBox>
+                     </children>
+                  </HBox>
+                  <Pane prefHeight="50.0" prefWidth="400.0">
+                     <children>
+                        <Button fx:id="saveAnimal" layoutX="14.0" layoutY="13.0" mnemonicParsing="false" onAction="#saveButtonClick" text="Save foster family" />
+                     </children>
+                  </Pane>
                </children>
-            </HBox>
-            <HBox prefHeight="75.0" prefWidth="200.0">
-               <children>
-                  <Label prefWidth="150.0" text="Address: ">
-                     <HBox.margin>
-                        <Insets left="20.0" top="20.0" />
-                     </HBox.margin>
-                  </Label>
-                  <TextField fx:id="address">
-                     <HBox.margin>
-                        <Insets bottom="20.0" right="20.0" top="20.0" />
-                     </HBox.margin>
-                  </TextField>
-               </children>
-            </HBox>
-            <HBox prefHeight="75.0" prefWidth="200.0">
-               <children>
-                  <Label prefWidth="150.0" text="Has children:">
-                     <HBox.margin>
-                        <Insets left="20.0" top="20.0" />
-                     </HBox.margin>
-                  </Label>
-                  <ChoiceBox fx:id="hasChildren" prefWidth="150.0">
-                     <HBox.margin>
-                        <Insets bottom="20.0" right="20.0" top="20.0" />
-                     </HBox.margin>
-                  </ChoiceBox>
-               </children>
-            </HBox>
-            <HBox prefHeight="75.0" prefWidth="200.0" />
-         </children></VBox>
-      <Button fx:id="saveAnimal" layoutX="265.0" layoutY="51.0" mnemonicParsing="false" onAction="#saveButtonClick" text="Save foster family" />
-   </children>
-</AnchorPane>
+            </VBox>
+         </children>
+      </HBox>
+   </left>
+</BorderPane>

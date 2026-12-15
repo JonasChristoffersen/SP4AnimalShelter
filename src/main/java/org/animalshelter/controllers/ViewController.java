@@ -73,6 +73,7 @@ public class ViewController {
         AnimalListController controller = loader.getController();
         controller.setModel(animalShelter);
         controller.loadData();
+        controller.setDataManager(dataManager);
         borderPane.setCenter(loader.getRoot());
         task = ViewController::showAnimalList;
     }
@@ -85,6 +86,15 @@ public class ViewController {
         controller.loadData();
         borderPane.setCenter(loader.getRoot());
         task = ViewController::showCageList;
+    }
+
+    protected static void showCreateCage() {
+        FXMLLoader loader = loadView("/org/animalshelter/create-cage-view.fxml");
+        CreateCageController controller = loader.getController();
+        controller.setModel(animalShelter);
+        controller.setDataManager(dataManager);
+        borderPane.setCenter(loader.getRoot());
+
     }
 
     protected static void showEmployeeList() {
@@ -108,6 +118,7 @@ public class ViewController {
         AnimalProfileController controller = loader.getController();
         controller.setModel(animalShelter);
         controller.setAnimal(animal);
+        controller.addJournalEntries(animal);
         borderPane.setCenter(loader.getRoot());
         task = ViewController::showAnimalList;
     }
@@ -117,12 +128,9 @@ public class ViewController {
         CreateAnimalController controller = loader.getController();
         controller.setModel(animalShelter);
         controller.setDataManager(dataManager);
+        controller.setCages();
         borderPane.setCenter(loader.getRoot());
         task = ViewController::showCreateAnimal;
-    }
-
-    protected static void goBack() {
-        task.run();
     }
 
     public static void showCreateFosterFamily() {
@@ -154,6 +162,19 @@ public class ViewController {
 
     }
 
+    protected static void showCreateJournalEntry() {
+        FXMLLoader loader = loadView("/org/animalshelter/create-journal-entry.fxml");
+        CreateJournalEntryController controller = loader.getController();
+        controller.setModel(animalShelter);
+        controller.setAnimals();
+        controller.setTypes();
+        controller.setSession(session);
+        borderPane.setCenter(loader.getRoot());
+    }
+
+    protected static void goBack() {
+        task.run();
+    }
     public static void setStage(Stage stage) {
         ViewController.stage = stage;
     }
