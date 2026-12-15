@@ -50,7 +50,7 @@ public class AnimalListController {
                             for(Cage cage : model.getCageHashMap().values()) {
                                 Animal occupant = cage.getOccupiedBy();
                                 if (occupant != null && occupant.getAnimalID() == animal.getAnimalID()) {
-                                    model.getAvailableAnimals().add(animal);
+                                    model.getUncagedAnimals().add(animal);
                                     cage.setOccupiedBy(null);
                                     dataManager.updateCage(cage);
                                 }
