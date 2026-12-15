@@ -1,14 +1,20 @@
 package org.animalshelter.controllers;
 
+import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.BorderPane;
+import org.animalshelter.Animal;
 import org.animalshelter.AnimalShelter;
 import org.animalshelter.Session;
+import org.controlsfx.control.SearchableComboBox;
+
+import java.util.ArrayList;
 
 public class MenuController {
     private Session session;
+    private ObservableList<Animal> animals;
 
     @FXML
     private BorderPane borderPane;
@@ -16,6 +22,8 @@ public class MenuController {
     private Label userID;
     @FXML
     private Button employeeListButton;
+    @FXML
+    private SearchableComboBox<Animal> searchBar;
 
     @FXML
     public void initialize() {
@@ -95,4 +103,23 @@ public class MenuController {
     protected void setUserID() {
         userID.setText(String.valueOf(session.getCurrentEmployee().getEmployeeID()));
     }
+
+    protected void setAnimals(ObservableList<Animal> animals) {
+        this.animals = animals;
+    }
+
+    @FXML
+    protected void addAnimalsToSearchBar() {
+        this.searchBar.setItems(this.animals);
+    }
+
+    @FXML
+    protected void seeAnimalProfile() {
+        Animal animal = searchBar.getValue();
+        if (animal != null) {
+            searchBar.setValue(null);
+            ViewController.showAnimalProfile(animal);
+        }
+    }
+
 }
