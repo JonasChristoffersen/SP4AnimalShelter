@@ -22,9 +22,9 @@
     -fx-border-color: derive(-brand-color, 90%);
     -fx-border-radius: 0 0 0 0;
 }
-.dashboard4-vbox{
+.fosterFamily-vbox{
     -fx-border-color: derive(-brand-color, 90%);
-    -fx-border-radius: 0 0 0 0;
+    -fx-border-radius: 30 30 0 0;
 }
 
 .menu-vbox {

@@ -149,7 +149,7 @@ public class ViewController {
         controller.setModel(animalShelter);
         controller.loadData();
         borderPane.setCenter(loader.getRoot());
-        task = ViewController::showCreateAnimal;
+        task = ViewController::showFosterFamilyList;
     }
 
     protected static void showFosterFamilyProfile(FosterFamily fosterFamily) {
@@ -159,7 +159,6 @@ public class ViewController {
         controller.setFosterFamily(fosterFamily);
         controller.setUpForAdoptionAnimals();
         borderPane.setCenter(loader.getRoot());
-        task = ViewController::showCreateAnimal;
 
     }
 

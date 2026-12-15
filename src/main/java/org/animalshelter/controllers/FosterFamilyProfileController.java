@@ -91,6 +91,10 @@ public class FosterFamilyProfileController {
         fosterFamily.setHasAnimal(false);
         setFosterFamily(fosterFamily);
     }
+    @FXML
+    private void goBack(){
+        ViewController.goBack();
+    }
 
     public void setModel(AnimalShelter model) {
         this.model = model;

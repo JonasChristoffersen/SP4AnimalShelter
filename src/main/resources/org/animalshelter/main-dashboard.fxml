@@ -75,7 +75,7 @@
                         </Text>
                      </children>
                   </VBox>
-                  <VBox alignment="CENTER" prefHeight="200.0" prefWidth="400.0" styleClass="dashboard4-vbox">
+                  <VBox alignment="CENTER" prefHeight="200.0" prefWidth="400.0" styleClass="dashboard3-vbox">
                      <children>
                         <Label alignment="TOP_CENTER" text="Cages:" underline="true">
                            <font>
