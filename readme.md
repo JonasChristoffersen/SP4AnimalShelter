@@ -1,4 +1,4 @@
-# SP4 - Gruppe x #
+# SP4 - Gruppe E #
 Mathias, Selina, Andreas & Jonas
 
 ---
