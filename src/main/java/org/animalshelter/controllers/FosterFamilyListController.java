@@ -67,6 +67,8 @@ public class FosterFamilyListController {
     protected void loadData() {
         ObservableList<FosterFamily> fosterFamilyList = FXCollections.observableArrayList(model.getFosterFamilyMap().values());
         fosterFamilyTable.setItems(fosterFamilyList);
+        fosterFamilyTable.getSortOrder().add(familyIDColumn);
+        fosterFamilyTable.sort();
     }
 
     protected void setModel(AnimalShelter model) {

@@ -50,6 +50,8 @@ public class EmployeeListController {
     protected void loadData() {
         ObservableList<Employee> employeeList = FXCollections.observableArrayList(model.getEmployeeHashMap().values());
         employeeTable.setItems(employeeList);
+        employeeTable.getSortOrder().add(employeeIDColumn);
+        employeeTable.sort();
     }
 
     protected void setModel(AnimalShelter model) {

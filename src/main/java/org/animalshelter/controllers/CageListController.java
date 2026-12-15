@@ -130,6 +130,8 @@ public class CageListController {
     protected void loadData() {
         ObservableList<Cage> cageList = FXCollections.observableArrayList(model.getCageHashMap().values());
         cageTable.setItems(cageList);
+        cageTable.getSortOrder().add(idColumn);
+        cageTable.sort();
     }
 
     protected void setModel(AnimalShelter model) {

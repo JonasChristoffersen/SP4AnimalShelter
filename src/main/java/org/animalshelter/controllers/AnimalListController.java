@@ -122,6 +122,8 @@ public class AnimalListController {
 
     protected void loadData() {
         animalTable.setItems(model.getAnimals());
+        animalTable.getSortOrder().add(idColumn);
+        animalTable.sort();
     }
 
     protected void setModel(AnimalShelter model) {
