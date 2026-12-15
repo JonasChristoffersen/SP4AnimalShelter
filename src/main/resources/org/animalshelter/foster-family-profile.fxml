@@ -91,7 +91,7 @@
                   <Pane prefHeight="25.0" prefWidth="200.0">
                      <children>
                         <Label layoutY="4.0" text="Remove animal:" />
-                        <Button layoutX="100.0" mnemonicParsing="false" onAction="#removeAnimal" text="Remove" />
+                        <Button fx:id="remove" layoutX="100.0" mnemonicParsing="false" onAction="#removeAnimal" text="Remove" />
                      </children>
                   </Pane>
                     </children>

@@ -2,6 +2,7 @@ package org.animalshelter.controllers;
 
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import org.animalshelter.Animal;
 import org.animalshelter.AnimalShelter;
@@ -29,6 +30,8 @@ public class FosterFamilyProfileController {
     private Label animalDescription;
     @FXML
     private SearchableComboBox<Animal> assignAnimal;
+    @FXML
+    private Button remove;
 
     @FXML
     public void initialize() {
@@ -36,7 +39,7 @@ public class FosterFamilyProfileController {
             if (newValue != null && newValue != selectedAnimal) {
                 selectedAnimal = newValue;
                 assignAnimal();
-                /*System.out.println(newValue.toString());*/
+                System.out.println(newValue.toString());
             }
         });
     }
@@ -55,10 +58,14 @@ public class FosterFamilyProfileController {
             animalInCareText.setText(null);
             animalSpecieText.setText(null);
             animalDescription.setText(null);
+            assignAnimal.setVisible(true);
+            remove.setVisible(false);
         } else {
             animalInCareText.setText(String.valueOf(fosterFamily.getAnimalInCare().getAnimalID()));
             animalSpecieText.setText(fosterFamily.getAnimalInCare().getSpecies());
             animalDescription.setText(fosterFamily.getAnimalInCare().getDescription());
+            assignAnimal.setVisible(false);
+            remove.setVisible(true);
         }
     }
 
