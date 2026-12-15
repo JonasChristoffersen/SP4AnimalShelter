@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import org.controlsfx.control.*?>
+
+<BorderPane prefHeight="520.0" prefWidth="800.0" stylesheets="@../../style.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.animalshelter.controllers.FosterFamilyProfileController">
+    <center>
+        <HBox prefHeight="370.0" prefWidth="800.0" BorderPane.alignment="CENTER">
+            <children>
+                <VBox prefHeight="370.0" prefWidth="400.0" styleClass="fosterFamily-vbox" HBox.hgrow="ALWAYS">
+                    <children>
+                        <Pane maxHeight="-Infinity" prefHeight="30.0" prefWidth="200.0" VBox.vgrow="NEVER">
+                            <children>
+                                <Label layoutX="14.0" layoutY="7.0" text="Address:" />
+                                <Label fx:id="addressText" layoutX="171.0" layoutY="10.0" text="XXXXXXXXXXXX" />
+                            </children>
+                        </Pane>
+                        <Pane maxHeight="-Infinity" prefHeight="30.0" prefWidth="200.0" VBox.vgrow="NEVER">
+                            <children>
+                                <Label layoutX="14.0" layoutY="10.0" text="Has children:" />
+                                <Label fx:id="hasChildrenText" layoutX="171.0" layoutY="10.0" text="XXXXXXXXXXXX" />
+                            </children>
+                        </Pane>
+                        <Pane maxHeight="-Infinity" prefHeight="30.0" prefWidth="200.0" VBox.vgrow="NEVER">
+                            <children>
+                                <Label layoutX="14.0" layoutY="10.0" text="Has animal:" />
+                                <Label fx:id="hasAnimalText" layoutX="171.0" layoutY="10.0" text="XXXXXXXXXXXX" />
+                            </children>
+                        </Pane>
+                        <Pane maxHeight="-Infinity" prefHeight="30.0" prefWidth="200.0" VBox.vgrow="NEVER">
+                            <children>
+                                <Label layoutX="14.0" layoutY="10.0" text="Animal in care:" />
+                                <Label fx:id="animalInCareText" layoutX="171.0" layoutY="10.0" text="XXXXXXXXXXXX" />
+                            </children>
+                        </Pane>
+                        <Pane maxHeight="-Infinity" prefHeight="30.0" prefWidth="200.0" VBox.vgrow="NEVER">
+                            <children>
+                                <Label layoutX="14.0" layoutY="10.0" text="Animal specie:" />
+                                <Label fx:id="animalSpecieText" layoutX="171.0" layoutY="10.0" text="XXXXXXXXXXXX" />
+                            </children>
+                        </Pane>
+                        <Pane maxHeight="-Infinity" prefHeight="30.0" prefWidth="200.0" VBox.vgrow="NEVER">
+                            <children>
+                                <Label layoutX="14.0" layoutY="10.0" text="Animal description:" />
+                            </children>
+                        </Pane>
+                  <Label fx:id="animalDescription" prefHeight="100.0" prefWidth="359.0" wrapText="true">
+                     <opaqueInsets>
+                        <Insets />
+                     </opaqueInsets>
+                     <VBox.margin>
+                        <Insets left="40.0" />
+                     </VBox.margin>
+                  </Label>
+                    </children>
+                </VBox>
+            </children>
+        </HBox>
+    </center>
+    <top>
+        <AnchorPane maxHeight="-Infinity" prefHeight="150.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+            <children>
+                <ImageView fx:id="profilePicture" fitHeight="125.0" fitWidth="125.0" layoutX="14.0" layoutY="13.0" pickOnBounds="true" preserveRatio="true">
+                    <image>
+                        <Image url="@../../images/unknown-profile.png" />
+                    </image>
+                </ImageView>
+                <Button layoutX="726.0" layoutY="17.0" mnemonicParsing="false" onAction="#goBack" text="Go back" AnchorPane.rightAnchor="14.0" AnchorPane.topAnchor="14.0" />
+                <VBox alignment="CENTER" layoutX="154.0" layoutY="37.0" prefHeight="75.0" prefWidth="200.0">
+                    <children>
+                        <Pane prefHeight="25.0" prefWidth="200.0">
+                            <children>
+                                <Label layoutY="4.0" text="Name:" />
+                                <Label fx:id="nameText" layoutX="50.0" layoutY="4.0" text="XXXXXXXXXXXX" />
+                            </children>
+                            <VBox.margin>
+                                <Insets />
+                            </VBox.margin>
+                        </Pane>
+                  <Pane prefHeight="25.0" prefWidth="200.0" />
+                  <Pane prefHeight="25.0" prefWidth="200.0">
+                     <children>
+                        <Label layoutY="4.0" text="Assign animal:" />
+                        <SearchableComboBox fx:id="assignAnimal" layoutX="85.0" prefWidth="150.0" />
+                     </children>
+                  </Pane>
+                  <Pane prefHeight="25.0" prefWidth="200.0" />
+                  <Pane prefHeight="25.0" prefWidth="200.0">
+                     <children>
+                        <Label layoutY="4.0" text="Remove animal:" />
+                        <Button fx:id="remove" layoutX="100.0" mnemonicParsing="false" onAction="#removeAnimal" text="Remove" />
+                     </children>
+                  </Pane>
+                    </children>
+                </VBox>
+            </children>
+        </AnchorPane>
+    </top>
+</BorderPane>

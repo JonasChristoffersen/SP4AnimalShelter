@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefHeight="520.0" prefWidth="800.0" stylesheets="@../../style.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.animalshelter.controllers.FosterFamilyListController">
+   <center>
+      <TableView fx:id="fosterFamilyTable" prefHeight="520.0" prefWidth="800.0" BorderPane.alignment="CENTER">
+        <columns>
+          <TableColumn fx:id="familyIDColumn" prefWidth="100.0" text="Family ID" />
+          <TableColumn fx:id="nameColumn" prefWidth="100.0" text="Name" />
+            <TableColumn fx:id="addressColumn" prefWidth="100.0" text="Address" />
+            <TableColumn fx:id="hasChildrenColumn" prefWidth="100.0" text="Has children" />
+            <TableColumn fx:id="hasAnimalColumn" prefWidth="100.0" text="Has animal" />
+            <TableColumn fx:id="animalIDColumn" prefWidth="100.0" text="Animal ID" />
+            <TableColumn fx:id="profileButtonColumn" prefWidth="100.0" text="Profile" />
+        </columns>
+      </TableView>
+   </center>
+   <padding>
+      <Insets bottom="10.0" right="10.0" />
+   </padding>
+</BorderPane>

@@ -14,22 +14,20 @@ public class Employee {
     private int phoneNumber;
     private String gender;
     private int salary;
+    private boolean isAdmin;
 
-    private static int empCounter = 0;
-
-    public Employee(String name, String username, String password, String title, String address, int phoneNumber, String gender, int salary) {
+    public Employee(String name, int employeeID, String username, String password, boolean isAdmin) {
         this.name = name;
-        this.username = username;
+        this.employeeID = employeeID;
+        this. username= username;
         this.password = password;
-        this.title = title;
-        this.address = address;
-        this.phoneNumber = phoneNumber;
-        this.gender = gender;
-        this.salary = salary;
-        this.employeeID += 1;
-        empCounter++;
+        this.isAdmin = isAdmin;
     }
 
+
+    public boolean getIsAdmin() {
+        return isAdmin;
+    }
     public int getPhoneNumber() {
         return phoneNumber;
     }
@@ -71,12 +69,6 @@ public class Employee {
     }
 
 
-    public Employee(String name,int empoyeeID, String username, String password) {
-        this.name = name;
-        this.employeeID = empoyeeID;
-        this. username= username;
-        this.password = password;
-    }
 
     public String getPassword() {
         return password;

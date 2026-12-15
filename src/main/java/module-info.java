@@ -12,6 +12,7 @@ module org.animalshelter {
     requires org.json;
     requires java.sql;
     requires spring.security.crypto;
+    requires java.desktop;
 
     opens org.animalshelter to javafx.fxml;
     exports org.animalshelter;

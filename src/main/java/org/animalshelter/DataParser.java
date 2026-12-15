@@ -7,7 +7,9 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 public class DataParser {
-    public HashMap<String, Employee> makeEmployeeMap(ResultSet rs) {
+
+    public HashMap<String, Employee> rsToEmployeeMap(ResultSet rs) {
+
         HashMap<String, Employee> employeeMap = new HashMap<>();
 
         while (true) {
@@ -18,8 +20,9 @@ public class DataParser {
                 String name = rs.getString("name");
                 String password = rs.getString("password");
                 int employeeID = rs.getInt("employee_id");
+                boolean isAdmin = rs.getBoolean("is_admin");
 
-                employeeMap.put(username, new Employee(name,employeeID,username,password));
+                employeeMap.put(username, new Employee(name,employeeID,username,password, isAdmin));
             } catch (SQLException e) {
                 throw new RuntimeException(e);
             }
@@ -27,7 +30,7 @@ public class DataParser {
         return employeeMap;
     }
 
-    public String[] animalToStringArrays(Animal animal) {
+    public String[] animalToStringArray(Animal animal) {
         return new String[]{animal.getName(),
                 animal.getBreed(),
                 animal.getImagePath(),
@@ -36,10 +39,12 @@ public class DataParser {
                 String.valueOf(animal.getCheckIn()),
                 String.valueOf(animal.getAge()),
                 String.valueOf(animal.getWeight()),
-                String.valueOf(animal.getIsChildFriendly())};
+                String.valueOf(animal.getIsChildFriendly()),
+                animal.getDescription()};
+
     }
 
-    public String[] cageToStringArrays(Cage cage) {
+    public String[] cageToStringArray(Cage cage) {
         String occupiedBy = null;
         if (cage.getOccupiedBy() != null) {
             occupiedBy = String.valueOf(cage.getOccupiedBy().getAnimalID());
@@ -49,7 +54,16 @@ public class DataParser {
                 occupiedBy};
     }
 
-    public ArrayList<Animal> RsToAnimal(ResultSet rs) {
+    public String[] cageToStringSave(Cage cage) {
+        return new String[]{
+                String.valueOf(cage.getCageID()),
+                cage.getCageSize(),
+                cage.getCageType(),
+                String.valueOf(cage.getIsAvailable()),
+                String.valueOf(cage.getOccupiedBy())};
+    }
+
+    public ArrayList<Animal> rsToAnimalList(ResultSet rs) {
         ArrayList<Animal> animals = new ArrayList<>();
         while (true) {
             try {
@@ -64,7 +78,8 @@ public class DataParser {
                 String species = rs.getString("species");
                 int animal_id = rs.getInt("animal_id");
                 String imagePath = rs.getString("imagepath");
-                Animal animal = new Dog(name, age, date, weight, isChildFriendly, breed, species, animal_id, imagePath);
+                String description = rs.getString("description");
+                Animal animal = new Dog(name, age, date, weight, isChildFriendly, breed, species, animal_id, imagePath, description);
                 animals.add(animal);
             } catch (SQLException e) {
                 throw new RuntimeException(e);
@@ -73,7 +88,7 @@ public class DataParser {
         return animals;
     }
 
-    public int getMaxId(ResultSet rs) {
+    public int rsToMaxAnimalID(ResultSet rs) {
         Integer max = 0;
         try {
             rs.next();
@@ -82,14 +97,20 @@ public class DataParser {
             throw new RuntimeException(e);
         }
         return max;
-
     }
 
+    public int rsToMaxCageID(ResultSet rs) {
+        Integer max = 0;
+        try {
+            rs.next();
+            max = rs.getInt("max");
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+        return max;
+    }
 
-
-    //cageSize, cageType, cageID, isAvailable, occupiedBy
-
-    public HashMap<Integer, Cage> makeCageMap(ResultSet rs, ArrayList<Animal> animals) {
+    public HashMap<Integer, Cage> rsToCageMap(ResultSet rs, ArrayList<Animal> animals) {
         HashMap<Integer, Cage> cageHashMap = new HashMap<>();
 
         while (true) {
@@ -117,6 +138,58 @@ public class DataParser {
             }
         }
         return cageHashMap;
+    }
+
+    public HashMap<Integer, FosterFamily> rsToFosterFamilyMap(ResultSet rs, ArrayList<Animal> animals) {
+        HashMap<Integer, FosterFamily> fosterFamilyMap = new HashMap<>();
+
+        while (true) {
+            try {
+                if (!rs.next()) break;
+
+                int familyID = rs.getInt("family_id");
+                String name = rs.getString("name");
+                String address = rs.getString("address");
+                boolean hasChildren = rs.getBoolean("has_children");
+                boolean hasAnimal = rs.getBoolean("has_animal");
+                int animalID = rs.getInt("animalid");
+
+                Animal animalInCare = null;
+
+                if (hasAnimal) {
+                    for (Animal animal : animals) {
+                        if (animal.getAnimalID() == animalID) {
+                            animalInCare = animal;
+                        }
+                    }
+                }
+
+                fosterFamilyMap.put(familyID, new FosterFamily(familyID, name, address, hasChildren, hasAnimal, animalInCare));
+            } catch (SQLException e) {
+                throw new RuntimeException(e);
+            }
+        }
+        return fosterFamilyMap;
+    }
+
+    public int rsToMaxFosterFamilyID(ResultSet rs) {
+        Integer max = 0;
+        try {
+            rs.next();
+            max = rs.getInt("max");
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+        return max;
+    }
+
+    public String[] fosterFamilyToStringArray(FosterFamily fosterFamily) {
+        return new String[]{String.valueOf(fosterFamily.getFamilyID()),
+                fosterFamily.getName(),
+                fosterFamily.getAddress(),
+                String.valueOf(fosterFamily.getHasChildren()),
+                String.valueOf(fosterFamily.getHasAnimal())
+        };
     }
 
 }

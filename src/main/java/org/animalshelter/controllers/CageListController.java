@@ -10,9 +10,9 @@ import org.animalshelter.AnimalShelter;
 import org.animalshelter.Cage;
 import org.animalshelter.DataManager;
 
-public class CageViewController {
-    AnimalShelter model;
-    DataManager dataManager;
+public class CageListController {
+    private AnimalShelter model;
+    private DataManager dataManager;
 
     @FXML
     private TableView<Cage> cageTable;
@@ -30,6 +30,8 @@ public class CageViewController {
     private TableColumn<Cage, Animal> occupiedByColumn;
     @FXML
     private TableColumn<Cage, Void> emptyCageColumn;
+    @FXML
+    private TableColumn<Cage, Void> deleteCageColumn;
 
     public void initialize() {
         idColumn.setCellValueFactory(new PropertyValueFactory<>("cageID"));
@@ -44,16 +46,16 @@ public class CageViewController {
             {
                 dropDownAnimal.setMinWidth(100);
                 assignAnimalColumn.setText("Assign animal");
-                dropDownAnimal.setItems(model.getAvailableAnimals());
+                dropDownAnimal.setItems(model.getUncagedAnimals());
                 dropDownAnimal.getSelectionModel().selectedItemProperty().addListener(
                         (observable, oldValue, newValue) -> {
                             Cage cage = getTableView().getItems().get(getIndex());
                             if (cage.getOccupiedBy() != null) {
-                                model.getAvailableAnimals().add(cage.getOccupiedBy());
+                                model.getUncagedAnimals().add(cage.getOccupiedBy());
                             }
                             cage.setOccupiedBy(newValue);
                             dataManager.updateCage(cage);
-                            model.getAvailableAnimals().remove(newValue);
+                            model.getUncagedAnimals().remove(newValue);
                             getTableView().refresh();
                         }
                 );
@@ -78,7 +80,7 @@ public class CageViewController {
             {
                 button.setOnAction(event -> {
                     Cage cage = getTableView().getItems().get(getIndex());
-                    model.getAvailableAnimals().add(cage.getOccupiedBy());
+                    model.getUncagedAnimals().add(cage.getOccupiedBy());
                     cage.setOccupiedBy(null);
                     dataManager.updateCage(cage);
                     getTableView().refresh();
@@ -97,22 +99,46 @@ public class CageViewController {
             }
         });
         emptyCageColumn.setSortable(false);
+
+        deleteCageColumn.setCellFactory(column -> new TableCell<>() {
+            private final Button button = new Button("Delete cage");
+            {
+                button.setOnAction(event -> {
+                    Cage cage = getTableView().getItems().get(getIndex());
+                    cage.setOccupiedBy(null);
+                    dataManager.updateCage(cage);
+                    dataManager.deleteCage(cage);
+                    model.getCageHashMap().remove(cage.getCageID());
+                    ViewController.showCageList(); //Ikke gik Mathias, det her er ikke den rigtigte løsning :) BH:Andreas
+                });
+            }
+            @Override
+            protected void updateItem(Void item, boolean empty) {
+                super.updateItem(item, empty);
+
+                if (empty) {
+                    setGraphic(null);
+                } else {
+                    setGraphic(button);
+                }
+            }
+        });
+
+
     }
 
-    public void setOccupiedByText(Cage cage, Animal animal) {
-        System.out.println(occupiedByColumn.getCellValueFactory());
-    }
-
-    public void loadData() {
+    protected void loadData() {
         ObservableList<Cage> cageList = FXCollections.observableArrayList(model.getCageHashMap().values());
         cageTable.setItems(cageList);
+        cageTable.getSortOrder().add(idColumn);
+        cageTable.sort();
     }
 
-    public void setModel(AnimalShelter model) {
+    protected void setModel(AnimalShelter model) {
         this.model = model;
     }
 
-    public void setDataManager(DataManager dataManager) {
+    protected void setDataManager(DataManager dataManager) {
         this.dataManager = dataManager;
     }
 }

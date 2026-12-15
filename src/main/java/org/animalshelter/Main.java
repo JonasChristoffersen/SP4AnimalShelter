@@ -6,7 +6,6 @@ import javafx.stage.Stage;
 public class Main extends Application {
     private SystemApplication systemApplication;
 
-
     public static void main(String[] args) {
         launch(args);
     }
@@ -15,9 +14,5 @@ public class Main extends Application {
     public void start(Stage stage) {
         systemApplication = new SystemApplication();
         systemApplication.start(stage);
-
-
     }
-
-
 }

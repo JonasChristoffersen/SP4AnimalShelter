@@ -1,9 +1,8 @@
 package org.animalshelter;
 
+import javafx.scene.image.Image;
 import javafx.stage.Stage;
-import org.animalshelter.controllers.LoginFacade;
-import org.animalshelter.controllers.SceneController;
-import org.animalshelter.controllers.Session;
+import org.animalshelter.controllers.ViewController;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 
 import java.util.ArrayList;
@@ -20,37 +19,37 @@ public class SystemApplication {
     private DogAPIClient dogApi;
 
     public void start(Stage stage) {
+        stage.getIcons().add(new Image(getClass().getResourceAsStream("Poteposten_logo.png")));
         createObjects();
+        setMinSize(stage);
         initializeSceneController(stage);
-        SceneController.showLoginScreen();
+        ViewController.showLoginScreen();
     }
 
-    public void initializeSceneController(Stage stage) {
-        SceneController.setStage(stage);
-        SceneController.setAnimalShelter(animalShelter);
-        SceneController.setLoginFacade(loginFacade);
-        SceneController.setSession(session);
-        SceneController.setDataManager(dataManager);
+    private void initializeSceneController(Stage stage) {
+        ViewController.setStage(stage);
+        ViewController.setAnimalShelter(animalShelter);
+        ViewController.setLoginFacade(loginFacade);
+        ViewController.setSession(session);
+        ViewController.setDataManager(dataManager);
     }
 
-    public void createObjects() {
+    private void createObjects() {
         dbConnector = new DBConnector();
         dataParser = new DataParser();
         session = new Session();
         dogApi = new DogAPIClient();
         dataManager = new DataManager(dbConnector,dataParser);
         encoder = new BCryptPasswordEncoder(5);
-        ArrayList<Animal> animals = dataManager.loadAnimal();
-        HashMap<Integer, Cage> cageHashMap = dataManager.loadCages(animals);
-        animalShelter = new AnimalShelter(dataManager.loadEmployees(), animals, cageHashMap, dogApi.getBreeds());
+        ArrayList<Animal> animals = dataManager.loadAnimalList();
+        HashMap<Integer, Cage> cageHashMap = dataManager.loadCageMap(animals);
+        HashMap<Integer, FosterFamily> fosterFamilyMap = dataManager.loadFosterFamilyMap(animals);
+        animalShelter = new AnimalShelter(dataManager.loadEmployeeMap(), animals, cageHashMap, dogApi.getBreedMap(), fosterFamilyMap);
         loginFacade = new LoginFacade(animalShelter, encoder,session);
     }
 
-
-
-
-
-
-
-
+    private void setMinSize(Stage stage) {
+        stage.setMinHeight(600);
+        stage.setMinWidth(1000);
+    }
 }
