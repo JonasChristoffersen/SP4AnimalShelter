@@ -94,6 +94,7 @@ public class ViewController {
         controller.setModel(animalShelter);
         controller.setDataManager(dataManager);
         borderPane.setCenter(loader.getRoot());
+        task = ViewController::showCreateCage;
 
     }
 
@@ -120,7 +121,6 @@ public class ViewController {
         controller.setAnimal(animal);
         controller.addJournalEntries(animal);
         borderPane.setCenter(loader.getRoot());
-        task = ViewController::showAnimalList;
     }
 
     protected static void showCreateAnimal() {
@@ -170,6 +170,7 @@ public class ViewController {
         controller.setTypes();
         controller.setSession(session);
         borderPane.setCenter(loader.getRoot());
+        task = ViewController::showCreateJournalEntry;
     }
 
     protected static void goBack() {

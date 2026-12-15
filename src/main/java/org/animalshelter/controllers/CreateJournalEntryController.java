@@ -43,6 +43,7 @@ public class CreateJournalEntryController {
             model.getEntryMap().put(animalBox.getValue(), journalEntries);
         }
         model.getEntryMap().get(animalBox.getValue()).add(journalEntry);
+        ViewController.showAnimalProfile(animalBox.getValue());
     }
 
 

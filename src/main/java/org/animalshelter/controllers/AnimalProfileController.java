@@ -85,7 +85,7 @@ public class AnimalProfileController {
 
         journalEntries.getChildren().add(title);
 
-        if(!model.getEntryMap().isEmpty()) {
+        if(model.getEntryMap().containsKey(animal)) {
             for (JournalEntry j : model.getEntryMap().get(animal)) {
                 Label dateLabel = new Label("Date: " + j.getDate());
                 Label employeeLabel = new Label("Employee ID: " + j.getEmployee().getEmployeeID());
