@@ -32,8 +32,6 @@ public class CreateCageController {
             model.getCageHashMap().put(cageId, c);
             dataManager.saveCage(c);
         }
-        System.out.println("hej");
-
     }
 
     public void setDataManager(DataManager dataManager) {
