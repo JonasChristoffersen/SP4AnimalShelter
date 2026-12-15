@@ -1,0 +1,554 @@
+@startuml
+
+class Main {
+    + {static} void main(String[] args)
+    + void start(Stage stage)
+    - SystemApplication systemApplication
+}
+
+Main *-- SystemApplication
+
+class SystemApplication {
+    - DBConnector dbConnector
+    - DataParser dataParser
+    - DataManager dataManager
+    - AnimalShelter animalShelter
+    - LoginFacade loginFacade
+    - BCryptPasswordEncoder encoder
+    - Session session
+    - DogAPIClient dogApi
+    + void start(Stage stage)
+    - void initializeSceneController(Stage stage)
+    - void createObjects()
+    - void setMinSize(Stage stage)
+}
+
+
+SystemApplication *-- AnimalShelter
+SystemApplication *-- DataManager
+SystemApplication *-- DogAPIClient
+SystemApplication ..> ViewController: uses
+
+
+
+abstract class  Animal {
+    - String name
+    - int age
+    - LocalDate checkIn
+    - int animalID
+    - double weight
+    - boolean isChildFriendly
+    - String breed
+    - String species
+    - String imagePath
+    - Image image
+    - String description
+    - {static} int count
+    + Animal(String breed, String imagePath, String description)
+    + Animal(String name, String breed, int age, boolean isChildFriendly, double weight, LocalDate checkIn, String species, int animalID, String imagePath, String description)
+    + String getName()
+    + int getAnimalID()
+    + String getBreed()
+    + String getImagePath()
+    + String toString()
+    + String getSpecies()
+    + LocalDate getCheckIn()
+    + double getWeight()
+    + int getAge()
+    + boolean getIsChildFriendly()
+    + String getDescription()
+    + Image getImage()
+}
+
+Animal <|-- Dog
+
+class AnimalShelter {
+    - HashMap<String, Employee> employeeHashMap
+    - HashMap<Integer, Cage> cageHashMap
+    - ObservableList<Animal> animals
+    - ObservableList<Animal> uncagedAnimals
+    - ObservableList<Animal> upForAdoptionAnimals
+    - HashMap<String, Animal> breedMap
+    - HashMap<Integer, FosterFamily> fosterFamilyMap
+    - HashMap<Animal, ArrayList<JournalEntry>> entryMap
+    + AnimalShelter(HashMap<String, Employee> employeeHashMap, ArrayList<Animal> animals, HashMap<Integer, Cage> cageHashMap, HashMap<String, Animal> breedMap, HashMap<Integer, FosterFamily> fosterFamilyMap)
+    + ObservableList<Animal> getAnimals()
+    + HashMap<String, Employee> getEmployeeHashMap()
+    + Map<Integer, Cage> getCageHashMap()
+    + Map<Integer, FosterFamily> getFosterFamilyMap()
+    - ObservableList<Animal> findUncagedAnimals()
+    + ObservableList<Animal> getUncagedAnimals()
+    - ObservableList<Animal> findUpForAdoptionAnimals()
+    + ObservableList<Animal> getUpForAdoptionAnimals()
+    + HashMap<String, Animal> getBreedMap()
+    + void addToAnimalList(Animal animal)
+    + void addFosterFamilyToList(int family_id, FosterFamily fosterFamily)
+    + HashMap<Animal, ArrayList<JournalEntry>> getEntryMap()
+}
+AnimalShelter *-- Animal
+AnimalShelter *-- Cage
+AnimalShelter *-- Employee
+AnimalShelter *-- FosterFamily
+
+class Cage {
+    - String cageSize
+    - String cageType
+    - int cageID
+    - boolean isAvailable
+    - Animal occupiedBy
+    + Cage(int cageID, String cageSize, String cageType, Boolean isAvailable, Animal occupiedBy)
+    + int getCageID()
+    + String getCageType()
+    + String getCageSize()
+    + void toggleAvailable()
+    + boolean getIsAvailable()
+    + Animal getOccupiedBy()
+    + void setOccupiedBy(Animal occupiedBy)
+    + String toString()
+}
+
+Cage *-- Animal
+
+class DataManager {
+    - DBConnector dbConnector
+    - DataParser dataParser
+    + DataManager(DBConnector dbConnector, DataParser dataParser)
+    + HashMap<String, Employee> loadEmployeeMap()
+    + void saveAnimal(Animal animal)
+    + ArrayList<Animal> loadAnimalList()
+    + int getMaxAnimalID()
+    + int getMaxCageID()
+    + HashMap<Integer, Cage> loadCageMap(ArrayList<Animal> animals)
+    + HashMap<Integer, FosterFamily> loadFosterFamilyMap(ArrayList<Animal> animals)
+    + void updateCage(Cage cage)
+    + void saveCage(Cage cage)
+    + void removeAnimal(Animal animal)
+    + int getMaxFosterFamilyID()
+    + void saveFosterFamily(FosterFamily fosterFamily)
+    + void deleteCage(Cage cage)
+}
+
+DataManager *-- DataParser
+DataManager *-- DBConnector
+
+class DataParser {
+    + HashMap<String, Employee> rsToEmployeeMap(ResultSet rs)
+    + String[] animalToStringArray(Animal animal)
+    + String[] cageToStringArray(Cage cage)
+    + String[] cageToStringSave(Cage cage)
+    + ArrayList<Animal> rsToAnimalList(ResultSet rs)
+    + int rsToMaxAnimalID(ResultSet rs)
+    + int rsToMaxCageID(ResultSet rs)
+    + HashMap<Integer, Cage> rsToCageMap(ResultSet rs, ArrayList<Animal> animals)
+    + HashMap<Integer, FosterFamily> rsToFosterFamilyMap(ResultSet rs, ArrayList<Animal> animals)
+    + int rsToMaxFosterFamilyID(ResultSet rs)
+    + String[] fosterFamilyToStringArray(FosterFamily fosterFamily)
+}
+
+
+class DBConnector {
+    - Connection connection
+    - Statement statement
+    + DBConnector()
+    - Connection makeConnection()
+    - Statement makeStatement()
+    + ResultSet loadEmployees()
+    + ResultSet loadAnimals()
+    + ResultSet loadCage()
+    + ResultSet loadFosterFamily()
+    + ResultSet getMaxAnimalId()
+    + ResultSet getCageMaxId()
+    - ResultSet executeQuery(String sql)
+    + void insertAnimal(String[] animalData)
+    + void updateCage(String[] cageData)
+    + void saveCage(String[] cageData)
+    - void executeUpdate(String sql)
+    + void makeUser(String name, String username, String password, boolean isAdmin)
+    + ResultSet getMaxFosterFamilyID()
+    + void deleteAnimal(String[] animal)
+    + void insertFosterFamily(String[] fosterFamilyData)
+    + void deleteCage(int cageID)
+}
+
+class Dog {
+    - int activityLevel
+    - String size
+    + Dog(String breed, String imagePath, String description)
+    + Dog(String name, int age, LocalDate checkIn, double weight, Boolean isChildFriendly, String breed, String species, int animal_id, String imagePath, String description)
+}
+
+class DogAPIClient {
+    ~ HttpClient http
+    + HashMap<String, Animal> getBreedMap()
+}
+
+
+class Employee {
+    - String name
+    - int employeeID
+    - String username
+    - String password
+    - String title
+    - LocalDateTime firstDay
+    - LocalDateTime birthDay
+    - String address
+    - int phoneNumber
+    - String gender
+    - int salary
+    - boolean isAdmin
+    + Employee(String name, int employeeID, String username, String password, boolean isAdmin)
+    + boolean getIsAdmin()
+    + int getPhoneNumber()
+    + String getAddress()
+    + String getTitle()
+    + String getUsername()
+    + int getEmployeeID()
+    + String getName()
+    + String getGender()
+    + LocalDateTime getBirthDay()
+    + LocalDateTime getFirstDay()
+    + int getSalary()
+    + String getPassword()
+}
+
+class AnimalListController {
+    - AnimalShelter model
+    - DataManager dataManager
+    - TableView<Animal> animalTable
+    - TableColumn<Animal, Image>
+    - TableColumn<Animal, String>
+    - TableColumn<Animal, Integer>
+    - TableColumn<Animal, String>
+    - TableColumn<Animal, Void>
+    - TableColumn<Animal, Void>
+    + void initialize()
+    # void loadData()
+    # void setModel(AnimalShelter model)
+    + void setDataManager(DataManager dataManager)
+}
+
+class CageListController {
+    - AnimalShelter model
+    - DataManager dataManager
+    - TableView<Cage> cageTable
+    - TableColumn<Cage, Integer>
+    - TableColumn<Cage, String>
+    - TableColumn<Cage, String>
+    - TableColumn<Cage, Boolean>
+    - TableColumn<Cage, Void>
+    - TableColumn<Cage, Animal>
+    - TableColumn<Cage, Void>
+    - TableColumn<Cage, Void>
+    + void initialize()
+    # void loadData()
+    # void setModel(AnimalShelter model)
+    # void setDataManager(DataManager dataManager)
+
+}
+
+class CreateAnimalController {
+    - AnimalShelter model
+    - DataManager dataManager
+    - Cage cageSelected
+    - ChoiceBox<String> animalType
+    - SearchableComboBox<String> dogBreed
+    - TextField name
+    - TextField age
+    - TextField weight
+    - ChoiceBox<Boolean> childFriendly
+    - boolean isChildFriendly
+    - DatePicker checkInDateTime
+    - TextField cage
+    - ImageView profilePicture
+    - Label descriptionText
+    ~ ChoiceBox<Cage> cageChoiceBox
+    + void initialize()
+    # void setCages()
+    - void getBreeds(ActionEvent event)
+    # void saveButtonClick()
+    # void setModel(AnimalShelter model)
+    # void setDataManager(DataManager dataManager)
+}
+
+class EmployeeProfileController {
+    - Label addressText
+    - Label phoneNumberText
+    - Label genderText
+    - Label birthdayText
+    - Label employmentText
+    - Label titleText
+    - Label employeeIDText
+    - Label usernameText
+    - Label nameText
+    - Label salaryText
+    # void setEmployee(Employee employee)
+    + void goBack()
+}
+
+class LoginFacade {
+    - Session session
+    - AnimalShelter animalShelter
+    - BCryptPasswordEncoder encoder
+    + LoginFacade(AnimalShelter animalShelter, BCryptPasswordEncoder encoder, Session session)
+    + boolean authenticateLogin(String username, String password)
+}
+
+class LoginController {
+    - LoginFacade loginFacade
+    - PasswordField passwordField
+    - TextField textField
+    # void setLoginFacade(LoginFacade loginFacade)
+    - void onLoginClick()
+    + void onKeyPressed(KeyEvent keyEvent)
+}
+
+class MenuController {
+    - Session session
+    - ObservableList<Animal> animals
+    - BorderPane borderPane
+    - Label userID
+    - Button employeeListButton
+    - SearchableComboBox<Animal> searchBar
+    + void initialize()
+    # void adminRights()
+    + void seeEmployeeProfile()
+    + void seeMainDashboard()
+    - void seeAnimalList()
+    - void seeEmployeeList()
+    - void showCageList()
+    + void showCreateCage()
+    - void seeCreateAnimal()
+    # void seeFosterFamilyList()
+    - void handleLogout()
+    + void showCreateJournalEntry()
+    - void seeCreateFosterFamily()
+    - void showMainDashboard()
+    # void setSession(Session session)
+    # void setUserID()
+    # void setAnimals(ObservableList<Animal> animals)
+    # void addAnimalsToSearchBar()
+    # void seeAnimalProfile()
+}
+
+class ViewController {
+    - {static} BorderPane borderPane
+    - {static} Stage stage
+    - {static} AnimalShelter animalShelter
+    - {static} LoginFacade loginFacade
+    - {static} Session session
+    - {static} DataManager dataManager
+    - {static} Runnable task
+    - {static} FXMLLoader loadView(String path)
+    + {static} void showLoginScreen()
+    # {static} void showMenuView()
+    # {static} void showMainDashboard()
+    # {static} void showAnimalList()
+    # {static} void showCageList()
+    # {static} void showCreateCage()
+    # {static} void showEmployeeList()
+    # {static} void showEmployeeProfile(Employee employee)
+    # {static} void showAnimalProfile(Animal animal)
+    # {static} void showCreateAnimal()
+    + {static} void showCreateFosterFamily()
+    # {static} void showFosterFamilyList()
+    # {static} void showFosterFamilyProfile(FosterFamily fosterFamily)
+    # {static} void showCreateJournalEntry()
+    # {static} void goBack()
+    + {static} void setStage(Stage stage)
+    # {static} void setBorderPane(BorderPane borderPane)
+    + {static} void setAnimalShelter(AnimalShelter animalShelter)
+    + {static} void setLoginFacade(LoginFacade loginFacade)
+    + {static} void setSession(Session session)
+    + {static} void setDataManager(DataManager dataManager)
+}
+
+ViewController *-- LoginController
+ViewController *-- MenuController
+ViewController *-- MainDashboardController
+ViewController *-- AnimalListController
+ViewController *-- AnimalProfileController
+ViewController *-- CreateAnimalController
+ViewController *-- CageListController
+ViewController *-- CreateCageController
+ViewController *-- EmployeeListController
+ViewController *-- EmployeeProfileController
+ViewController *-- FosterFamilyListController
+ViewController *-- FosterFamilyProfileController
+ViewController *-- CreateFosterFamilyController
+ViewController *-- CreateJournalEntryController
+ViewController *-- Session
+ViewController *-- LoginFacade
+
+class Session {
+    - Employee currentUser
+    + Employee getCurrentEmployee()
+    + void setCurrentUser(Employee user)
+}
+
+/'--------------------------------------------------------------'/
+
+class FosterFamily {
+    - int familyID
+    - String name
+    - String address
+    - boolean hasChildren
+    - boolean hasAnimal
+    - Animal animalInCare
+    + FosterFamily(int familyID, String name, String address, boolean hasChildren, boolean hasAnimal, Animal animalInCare)
+    + int getFamilyID()
+    + String getName()
+    + String getAddress()
+    + boolean getHasChildren()
+    + boolean getHasAnimal()
+    + void setHasAnimal(boolean hasAnimal)
+    + Animal getAnimalInCare()
+    + void setAnimalInCare(Animal animalInCare)
+}
+
+class JournalEntry {
+    - Animal animal
+    - Employee employee
+    - String description
+    - String journalEntryType
+    - LocalDate date
+    + JournalEntry(Animal animal, Employee employee, String description, String journalEntryType, LocalDate date)
+    + Animal getAnimal()
+    + Employee getEmployee()
+    + String getDescription()
+    + String getJournalEntryType()
+    + LocalDate getDate()
+}
+
+JournalEntry *-- Employee
+JournalEntry *-- Animal
+JournalEntry *-- JournalEntryType
+
+enum JournalEntryType {
+    DOCTORS_VISIT
+    PLAY_DATE
+    - String type
+    - JournalEntryType(String s)
+    + String getType()
+}
+
+class AnimalProfileController {
+    ~ AnimalShelter model
+    - Label nameText
+    - Label speciesText
+    - Label breedText
+    - Label ageText
+    - Label weightText
+    - Label isChildFriendlyText
+    - Label checkInDateText
+    - Label idText
+    - ImageView profilePicture
+    - Label description
+    - Label cage
+    - VBox journalEntries
+    # void setAnimal(Animal animal)
+    - void goBack()
+    # void setModel(AnimalShelter model)
+    + String getCageForAnimal(Animal animal)
+    # void addJournalEntries(Animal animal)
+}
+
+class CreateCageController {
+    - AnimalShelter model
+    - DataManager dataManager
+    - ChoiceBox<String> size
+    - ChoiceBox<String> type
+    + void initialize()
+    # void setModel(AnimalShelter animalShelter)
+    + void saveCage()
+    + void setDataManager(DataManager dataManager)
+}
+
+class CreateFosterFamilyController {
+    - AnimalShelter model
+    - DataManager dataManager
+    - TextField name
+    - TextField address
+    - ChoiceBox<Boolean> hasChildren
+    + void initialize()
+    + void saveButtonClick()
+    # void setModel(AnimalShelter model)
+    # void setDataManager(DataManager dataManager)
+}
+
+class CreateJournalEntryController {
+    - AnimalShelter model
+    - Session session
+    - SearchableComboBox<String> typeBox
+    - SearchableComboBox<Animal> animalBox
+    - TextArea textField
+    - DatePicker date
+    + void setAnimals()
+    + void setTypes()
+    + void saveJournalEntry()
+    + void setModel(AnimalShelter model)
+    + void setSession(Session session)
+}
+
+class EmployeeListController {
+    - AnimalShelter model
+    - TableView<Employee> employeeTable
+    - TableColumn<Employee, Integer>
+    - TableColumn<Employee, String>
+    - TableColumn<Employee, Void>
+    + void initialize()
+    # void loadData()
+    # void setModel(AnimalShelter model)
+}
+
+class FosterFamilyListController {
+    - AnimalShelter model
+    - TableView<FosterFamily> fosterFamilyTable
+    - TableColumn<FosterFamily, Integer>
+    - TableColumn<FosterFamily, String>
+    - TableColumn<FosterFamily, String>
+    - TableColumn<FosterFamily, Boolean>
+    - TableColumn<FosterFamily, Boolean>
+    - TableColumn<FosterFamily, Animal>
+    - TableColumn<FosterFamily, Void>
+    + void initialize()
+    # void loadData()
+    # void setModel(AnimalShelter model)
+}
+
+class FosterFamilyProfileController {
+    - AnimalShelter model
+    - Animal selectedAnimal
+    - FosterFamily fosterFamily
+    - Label nameText
+    - Label addressText
+    - Label hasChildrenText
+    - Label hasAnimalText
+    - Label animalInCareText
+    - Label animalSpecieText
+    - Label animalDescription
+    - SearchableComboBox<Animal> assignAnimal
+    - Button remove
+    + void initialize()
+    # void setUpForAdoptionAnimals()
+    # void setFosterFamily(FosterFamily fosterFamily)
+    - void assignAnimal()
+    - void removeAnimal()
+    - void goBack()
+    + void setModel(AnimalShelter model)
+}
+
+class MainDashboardController {
+    - AnimalShelter model
+    - Text employees
+    - Text date
+    - Text cages
+    - Text animals
+    + void initialize()
+    + void setDashboardValues()
+    - String getLocalDate()
+    + void setModel(AnimalShelter model)
+}
+
+
+
+@enduml
