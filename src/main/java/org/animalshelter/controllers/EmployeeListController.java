@@ -21,14 +21,11 @@ public class EmployeeListController {
     @FXML
     private TableColumn<Employee, String> nameColumn;
     @FXML
-    private TableColumn<Employee, String> titleColumn;
-    @FXML
     private TableColumn<Employee, Void> profileButtonColumn;
 
     public void initialize() {
         employeeIDColumn.setCellValueFactory(new PropertyValueFactory<>("employeeID"));
         nameColumn.setCellValueFactory(new PropertyValueFactory<>("name"));
-        titleColumn.setCellValueFactory(new PropertyValueFactory<>("title"));
 
         profileButtonColumn.setCellFactory(column -> new TableCell<Employee, Void>() {
             private final Button button = new Button("View"); {

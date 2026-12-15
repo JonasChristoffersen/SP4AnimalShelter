@@ -10,8 +10,7 @@
             <columns>
                 <TableColumn fx:id="employeeIDColumn" prefWidth="75.0" text="employeeID" />
                 <TableColumn fx:id="nameColumn" prefWidth="200.0" text="Name" />
-                <TableColumn fx:id="titleColumn" prefWidth="150.0" text="Title" />
-                <TableColumn fx:id="profileButtonColumn" prefWidth="50.0" text="Profile" />
+                <TableColumn fx:id="profileButtonColumn" prefWidth="100.0" text="Profile" />
             </columns>
         </TableView>
    </center>

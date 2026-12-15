@@ -12,8 +12,8 @@
                 <TableColumn fx:id="nameColumn" prefWidth="100.0" text="Name" />
                 <TableColumn fx:id="idColumn" prefWidth="75.0" text="ID" />
                 <TableColumn fx:id="breedColumn" prefWidth="150.0" text="Breed" />
-                <TableColumn fx:id="profileButtonColumn" prefWidth="50.0" text="Profile" />
-            <TableColumn fx:id="deleteButtonColumn" prefWidth="75.0" text="Delete" />
+                <TableColumn fx:id="profileButtonColumn" prefWidth="100.0" text="Profile" />
+            <TableColumn fx:id="deleteButtonColumn" prefWidth="100.0" text="Delete" />
             </columns>
         </TableView>
    </center>

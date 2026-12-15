@@ -8,13 +8,13 @@
    <center>
       <TableView fx:id="fosterFamilyTable" prefHeight="520.0" prefWidth="800.0" BorderPane.alignment="CENTER">
         <columns>
-          <TableColumn fx:id="familyIDColumn" prefWidth="75.0" text="FamilyID" />
-          <TableColumn fx:id="nameColumn" prefWidth="75.0" text="Name" />
-            <TableColumn fx:id="addressColumn" prefWidth="75.0" text="Address" />
-            <TableColumn fx:id="hasChildrenColumn" prefWidth="75.0" text="Has children" />
-            <TableColumn fx:id="hasAnimalColumn" prefWidth="75.0" text="Has animal" />
-            <TableColumn fx:id="animalIDColumn" prefWidth="75.0" text="AnimalID" />
-            <TableColumn fx:id="profileButtonColumn" prefWidth="75.0" text="Profile button" />
+          <TableColumn fx:id="familyIDColumn" prefWidth="100.0" text="Family ID" />
+          <TableColumn fx:id="nameColumn" prefWidth="100.0" text="Name" />
+            <TableColumn fx:id="addressColumn" prefWidth="100.0" text="Address" />
+            <TableColumn fx:id="hasChildrenColumn" prefWidth="100.0" text="Has children" />
+            <TableColumn fx:id="hasAnimalColumn" prefWidth="100.0" text="Has animal" />
+            <TableColumn fx:id="animalIDColumn" prefWidth="100.0" text="Animal ID" />
+            <TableColumn fx:id="profileButtonColumn" prefWidth="100.0" text="Profile" />
         </columns>
       </TableView>
    </center>

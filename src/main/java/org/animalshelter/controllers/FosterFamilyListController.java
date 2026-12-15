@@ -40,7 +40,7 @@ public class FosterFamilyListController {
 
 
         profileButtonColumn.setCellFactory(column -> new TableCell<FosterFamily, Void>() {
-            private final Button button = new Button("See profile");
+            private final Button button = new Button("View");
 
             {
                 button.setOnAction(event -> {
