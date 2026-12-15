@@ -3,12 +3,16 @@ package org.animalshelter.controllers;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.fxml.FXML;
+import javafx.geometry.Pos;
 import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.util.Duration;
 import org.animalshelter.*;
+import org.controlsfx.control.Notifications;
 import org.controlsfx.control.SearchableComboBox;
 
+import javax.swing.text.View;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -96,12 +100,32 @@ public class CreateAnimalController {
 
     @FXML
     protected void saveButtonClick() {
-        int animal_id = dataManager.getMaxAnimalID() + 1;
-        Animal dog = new Dog(name.getText(), Integer.parseInt(age.getText()), checkInDateTime.getValue(), Double.parseDouble(weight.getText()), childFriendly.getValue(), dogBreed.getValue(), animalType.getValue(), animal_id, model.getBreedMap().get(dogBreed.getValue()).getImagePath(), model.getBreedMap().get(dogBreed.getValue()).getDescription());
-        model.addToAnimalList(dog);
-        dataManager.saveAnimal(dog);
-        cageSelected.setOccupiedBy(dog);
-        dataManager.updateCage(cageSelected);
+        try {
+            int animal_id = dataManager.getMaxAnimalID() + 1;
+            Animal dog = new Dog(name.getText(), Integer.parseInt(age.getText()), checkInDateTime.getValue(), Double.parseDouble(weight.getText()), childFriendly.getValue(), dogBreed.getValue(), animalType.getValue(), animal_id, model.getBreedMap().get(dogBreed.getValue()).getImagePath(), model.getBreedMap().get(dogBreed.getValue()).getDescription());
+            model.addToAnimalList(dog);
+            dataManager.saveAnimal(dog);
+            cageSelected.setOccupiedBy(dog);
+            dataManager.updateCage(cageSelected);
+
+            Notifications.create()
+                    .owner(name.getScene().getWindow())
+                    .title("Saved")
+                    .text(name.getText() + " has been saved.")
+                    .position(Pos.BOTTOM_RIGHT)
+                    .hideAfter(Duration.seconds(4))
+                    .showInformation();
+
+            ViewController.showMainDashboard();
+        } catch (Exception e) {
+            Notifications.create()
+                    .owner(name.getScene().getWindow())
+                    .title("Error")
+                    .text("Please fill out all fields.")
+                    .position(Pos.BOTTOM_RIGHT)
+                    .hideAfter(Duration.seconds(4))
+                    .showError();
+        }
     }
 
     protected void setModel(AnimalShelter model) {
