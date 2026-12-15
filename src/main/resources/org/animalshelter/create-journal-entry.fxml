@@ -13,12 +13,12 @@
             <top>
                 <HBox prefHeight="100.0" prefWidth="800.0" BorderPane.alignment="CENTER">
                     <children>
-                        <Label alignment="CENTER" contentDisplay="CENTER" text="Create new cage">
+                        <Label alignment="CENTER" contentDisplay="CENTER" text="Register new Journal Entry">
                             <HBox.margin>
                                 <Insets bottom="50.0" left="50.0" right="50.0" top="50.0" />
                             </HBox.margin>
                             <font>
-                                <Font size="18.0" />
+                                <Font size="14.0" />
                             </font>
                         </Label>
                     </children>
@@ -30,7 +30,7 @@
                         <Insets bottom="300.0" left="80.0" right="50.0" />
                     </BorderPane.margin>
                     <image>
-                        <Image url="@Poteposten_icon_create_cage.png" />
+                        <Image url="@Poteposten_icon_create_journal_entry.png" />
                     </image>
                 </ImageView>
             </left>
@@ -38,34 +38,52 @@
         <Separator layoutX="408.0" layoutY="273.0" orientation="VERTICAL" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" />
         <VBox layoutX="399.0" layoutY="1.0" prefHeight="520.0" prefWidth="404.0" AnchorPane.bottomAnchor="-1.0" AnchorPane.leftAnchor="399.0" AnchorPane.rightAnchor="-3.0" AnchorPane.topAnchor="1.0">
             <children>
-                <HBox prefHeight="75.0" prefWidth="200.0">
+                <HBox prefHeight="14.0" prefWidth="404.0">
                     <children>
-                        <Label prefWidth="150.0" text="Animal">
+                        <Label prefHeight="17.0" prefWidth="42.0" text="Animal">
                             <HBox.margin>
-                                <Insets left="20.0" top="20.0" />
+                                <Insets left="20.0" right="30.0" top="20.0" />
                             </HBox.margin>
                         </Label>
-                  <SearchableComboBox fx:id="animalBox" prefHeight="24.0" prefWidth="126.0" />
+                  <SearchableComboBox fx:id="animalBox" prefHeight="50.0" prefWidth="126.0" />
                     </children>
+               <VBox.margin>
+                  <Insets bottom="50.0" top="20.0" />
+               </VBox.margin>
                 </HBox>
-                <HBox prefHeight="75.0" prefWidth="200.0">
+                <HBox prefHeight="24.0" prefWidth="404.0">
                     <children>
-                        <Label prefWidth="150.0" text="Type">
+                        <Label prefHeight="17.0" prefWidth="41.0" text="Type">
                             <HBox.margin>
-                                <Insets left="20.0" top="20.0" />
+                                <Insets left="20.0" right="30.0" top="20.0" />
                             </HBox.margin>
                         </Label>
-                  <SearchableComboBox fx:id="typeBox" prefWidth="150.0" />
+                  <SearchableComboBox fx:id="typeBox" prefWidth="150.0">
+                     <HBox.margin>
+                        <Insets right="20.0" />
+                     </HBox.margin></SearchableComboBox>
                     </children>
+               <VBox.margin>
+                  <Insets bottom="50.0" />
+               </VBox.margin>
                 </HBox>
                 <HBox prefHeight="75.0" prefWidth="200.0">
                <children>
-                  <Label text="Label" />
-                  <TextArea fx:id="textField" prefHeight="75.0" prefWidth="336.0" />
-               </children></HBox>
+                  <Label prefHeight="17.0" prefWidth="63.0" text="Description">
+                     <HBox.margin>
+                        <Insets left="20.0" right="10.0" />
+                     </HBox.margin></Label>
+                  <TextArea fx:id="textField" prefHeight="75.0" prefWidth="267.0" />
+               </children>
+               <VBox.margin>
+                  <Insets bottom="50.0" right="20.0" />
+               </VBox.margin></HBox>
             <HBox prefHeight="100.0" prefWidth="200.0">
                <children>
-                  <Label text="Label" />
+                  <Label prefHeight="17.0" prefWidth="38.0" text="Date">
+                     <HBox.margin>
+                        <Insets left="20.0" right="30.0" />
+                     </HBox.margin></Label>
                   <DatePicker fx:id="date" />
                </children>
             </HBox>
