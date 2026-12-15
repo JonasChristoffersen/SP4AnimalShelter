@@ -57,6 +57,7 @@ public class AnimalShelter {
             for (Cage cage : cageHashMap.values()) {
                 if (cage.getOccupiedBy() == animal) {
                     uncagedAnimals.remove(animal);
+                    break;
                 }
             }
         }
@@ -73,6 +74,7 @@ public class AnimalShelter {
             for (FosterFamily fosterFamily : fosterFamilyMap.values()) {
                 if (fosterFamily.getAnimalInCare() == animal) {
                     upForAdoptionAnimals.remove(animal);
+                    break;
                 }
             }
         }
